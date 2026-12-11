@@ -768,11 +768,11 @@ ul{margin:0;padding:0;list-style:none}
 .pg__eval i{position:absolute;left:0;top:0;bottom:0;width:50%;background:#F4F1EA;transition:width .5s}
 .pg__eval span{position:absolute;right:6px;top:0;font-size:10px;font-weight:900;line-height:14px;color:#fff;mix-blend-mode:difference}
 .pg__board{padding:4px 12px}
-.pg__moves{flex:none;display:flex;gap:2px;align-items:center;overflow-x:auto;white-space:nowrap;padding:4px 12px;font-size:12.5px;scrollbar-width:none}
+.pg__moves{flex:none;height:30px;display:flex;gap:2px;align-items:center;overflow-x:auto;white-space:nowrap;padding:4px 12px;font-size:12.5px;scrollbar-width:none}
 .pl-mn{color:var(--ink-3);font-weight:700;margin-left:4px}
 .pl-mv{padding:2px 5px;border-radius:6px;font-weight:700}.pl-mv.is-cur{background:var(--ink);color:#fff}
 .pl-mv sup{font-weight:900;margin-left:1px}
-.pg__coach{flex:none;max-height:28vh;overflow-y:auto;padding:0 12px;display:flex;flex-direction:column;gap:6px}
+.pg__coach{flex:none;height:clamp(92px,20dvh,180px);overflow-y:auto;overscroll-behavior:contain;padding:0 12px;display:flex;flex-direction:column;gap:6px}
 .pl-grade{display:flex;gap:10px;padding:10px;border-radius:var(--r-md);background:var(--surface);border:1px solid var(--line-2);box-shadow:var(--sh-1);border-left:4px solid var(--gc)}
 .pl-grade__chip{flex:none;width:38px;height:38px;border-radius:50%;background:var(--gc);color:#fff;font-weight:900;font-size:14px;display:grid;place-items:center}
 .pl-grade__body{flex:1;min-width:0}
@@ -795,8 +795,8 @@ ul{margin:0;padding:0;list-style:none}
 .pl-top>span{font-weight:800;color:var(--ink-3);text-transform:uppercase;font-size:10px;letter-spacing:.1em}
 .pl-top button{padding:4px 8px;border-radius:8px;background:var(--green-soft);font-size:12px}
 .pl-held{display:flex;gap:8px}.pl-held .btn{flex:1}
-.pg__skills{flex:none;display:flex;gap:6px;padding:6px 12px 0;justify-content:center}
-.pl-tile{position:relative;flex:1;max-width:72px;aspect-ratio:1;border-radius:var(--r-sm);background:var(--surface);border:1.5px solid var(--line);box-shadow:var(--sh-1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10px;font-weight:800;color:var(--ink-2)}
+.pg__skills{flex:none;height:66px;display:flex;gap:6px;padding:6px 12px 0;justify-content:center}
+.pl-tile{position:relative;flex:1;max-width:72px;height:60px;border-radius:var(--r-sm);background:var(--surface);border:1.5px solid var(--line);box-shadow:var(--sh-1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10px;font-weight:800;color:var(--ink-2)}
 .pl-tile__ic{width:22px;height:22px;color:var(--blue)}.pl-tile__ic svg{width:100%;height:100%}
 .pl-tile em{position:absolute;top:2px;right:4px;font-style:normal;font-size:9px;color:var(--blue)}
 .pl-tile kbd{position:absolute;top:2px;left:4px;font:800 9px var(--font);color:var(--ink-3)}
@@ -824,6 +824,8 @@ ul{margin:0;padding:0;list-style:none}
 .pl-cand{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;text-align:left;padding:8px 10px;border-radius:var(--r-sm);background:var(--surface-2);border:1px solid var(--line-2)}
 .pl-cand em{font-style:normal;font-weight:800;text-align:right}.pl-cand span{grid-column:1 / 3;font-size:11.5px;color:var(--ink-3)}
 .pl-cand.is-mine{border-color:var(--blue);background:var(--blue-soft)}
+.pl-resume{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px;margin-bottom:12px;border:2px solid var(--green)!important;background:var(--green-soft)!important}
+.pl-resume>div{flex:1}.pl-resume b{display:block;font-size:16px}.pl-resume span{display:block;font-size:12px;color:var(--ink-2)}
 .pl-result{text-align:center;padding:10px 0 4px}.pl-result__big{font-size:30px;font-weight:900}
 .pl-result.is-win .pl-result__big{color:var(--green)}.pl-result.is-loss .pl-result__big{color:var(--red)}
 /* Board overlays from skills and the coach. */
@@ -841,7 +843,9 @@ ul{margin:0;padding:0;list-style:none}
   .pg .pg__head{grid-area:head;padding:0}
   .pg .pg__strip:nth-of-type(2){grid-area:s1}
   .pg .pg__eval{grid-area:eval;margin:6px 0}
-  .pg .pg__coach{grid-area:coach;max-height:none;padding:6px 0}
+  .pg .pg__coach{grid-area:coach;height:auto;padding:6px 0}
+  .pg .pg__skills{height:auto}
+  .pg .pl-tile{height:auto;aspect-ratio:1}
   .pg .pg__moves{grid-area:moves;flex-wrap:wrap;white-space:normal;padding:6px 0}
   .pg .pg__strip:nth-of-type(5){grid-area:s2}
   .pg .pg__skills{grid-area:skills;padding:8px 0 0;justify-content:flex-start}
@@ -9510,6 +9514,11 @@ function renderPlaySetup(){
   const hist = PlayPrefs.history();
   const focusMax = PlaySkills.focusMax(s.attrs.focus);
   let html = '';
+  const cur = Play.inProgress() && Play.paused ? { s: Play.s, ucis: Play.g.moves } : Play.loadCurrent();
+  if (cur && cur.s){
+    html += '<button class="card pl-resume" data-act="pl-resume"><div><div class="eyebrow">Game in progress</div><b>vs ' + (cur.s.elo === 'max' ? 'Stockfish Max' : PLAY_STYLES[cur.s.style].label + ' bot ' + cur.s.elo) + '</b>' +
+            '<span>Move ' + (Math.floor(cur.ucis.length / 2) + 1) + ' · tap to resume</span></div>' + icon('play') + '</button>';
+  }
   html += '<h1 class="page-title">Play a bot</h1><p class="page-sub">A real game against a personality from 250 to full engine strength — with as much coaching as you want. Every move can be explained.</p>';
   html += '<div class="pl-presets">' + Object.keys(PLAY_PRESETS).map(k => '<button class="pl-preset' + (s.preset === k ? ' is-on' : '') + '" data-act="pl-preset" data-id="' + k + '"><b>' + PLAY_PRESETS[k].label + '</b><span>' + PLAY_PRESETS[k].blurb + '</span></button>').join('') + '</div>';
 
@@ -9616,6 +9625,8 @@ const Play = {
     $('#playGame').classList.add('is-active');
     $('#nav').classList.add('is-hidden');
     current = 'play-game';
+    try { if (!(window.history.state && window.history.state.pg)) window.history.pushState({ pg: 1 }, ''); } catch(e){}
+    this.areaKey = null;
     requestAnimationFrame(() => { this.board.fit(); this.board.render(); });
   },
   start(settings, from){
@@ -9630,6 +9641,7 @@ const Play = {
     this.undos = 0; this.assists = 0; this.intu = { cooldown: 0 }; this.conduct = PlayConduct.create();
     this.offerFromBot = null; this.lastThreats = false;
     this.gameId = Date.now().toString(36); this.lastRated = null; this.assistedThisMove = false; this.retryAt = {};
+    this.paused = false; this.held = false; this.clearCurrent();
     this.oppName = PLAY_STYLES[s.style].label + ' bot';
     const tc = s.time !== 'none' ? s.time.split('+').map(Number) : null;
     this.clock = tc ? { w: tc[0] * 60000, b: tc[0] * 60000, inc: tc[1] * 1000, running: null, t0: 0 } : null;
@@ -9869,6 +9881,7 @@ const Play = {
   /* -------- the end */
   finish(){
     this.tickStop();
+    this.paused = false; this.clearCurrent();
     this.board.interactive = false;
     this.held = false;
     const g = this.g;
@@ -10073,12 +10086,76 @@ const Play = {
     if (c !== this.g.user) this.clock[c] += this.clock.inc;
     this.clock.running = null; clearInterval(this.clock.iv);
   },
-  exit(){
+  /** Is there a game that leaving would interrupt? */
+  inProgress(){ return !!(this.g && this.mode === 'live' && !this.g.result); },
+  /** The back arrow, the phone's back gesture and the header buttons all come here. */
+  leave(){
+    if (!this.inProgress()) return this.exit();
+    Sheet.open('<div class="eyebrow">Leave the game?</div><p class="muted" style="margin:8px 0 4px">The game is saved. Resume it any time from the Play tab — the clock stops while you are away.</p>' +
+      '<div class="sheet__buttons"><button class="btn btn--primary" data-act="dismiss-sheet">Keep playing</button><button class="btn btn--ghost" data-act="pl-pause">Leave for now</button></div>' +
+      '<button class="btn btn--quiet btn--wide" style="margin-top:10px" data-act="pl-resign">Resign instead</button>', 'play-leave');
+  },
+  pause(){
     this.gen++; BotEngine.stop(); this.tickStop();
     if (this.clock) clearInterval(this.clock.iv);
+    this.paused = true;
+    this.saveCurrent();
     $('#playGame').classList.remove('is-active');
     Sheet.close();
     show('play');
+    toast('Game saved — tap Resume to continue.');
+  },
+  exit(){
+    this.gen++; BotEngine.stop(); this.tickStop();
+    if (this.clock) clearInterval(this.clock.iv);
+    if (this.inProgress()){ this.paused = true; this.saveCurrent(); }
+    $('#playGame').classList.remove('is-active');
+    Sheet.close();
+    show('play');
+  },
+  resume(){
+    if (!(this.g && this.paused && !this.g.result)){
+      const c = Play.loadCurrent();
+      if (!c) return toast('No saved game.');
+      this.restore(c);
+    }
+    this.paused = false;
+    this.gen++; this.pending = [];
+    this.board.set(this.g.pos, this.g.user === 'b');
+    const m = this.g.moves[this.g.moves.length - 1];
+    this.board.last = m ? { from: m.from, to: m.to } : null;
+    this.open();
+    this.say('Welcome back. ' + (this.isUserTurn() ? 'Your move.' : 'The bot is to move.'), null);
+    this.renderAll();
+    if (!this.held) this.next();
+  },
+  /* The game in progress survives leaving the screen, closing the tab and a reload. */
+  CURRENT: 'gambit.play.current',
+  saveCurrent(){
+    if (!this.inProgress()) return;
+    const c = this.clock;
+    const data = { s: this.s, user: this.g.user, startFen: this.g.startFen, ucis: this.g.moves.map(m => m.uci), gameId: this.gameId,
+                   focus: this.focus === Infinity ? null : this.focus, undos: this.undos, assists: this.assists, held: !!this.held,
+                   clock: c ? { w: c.running === 'w' ? c.w - (Date.now() - c.t0) : c.w, b: c.running === 'b' ? c.b - (Date.now() - c.t0) : c.b, inc: c.inc } : null,
+                   saved: Date.now() };
+    try { localStorage.setItem(this.CURRENT, JSON.stringify(data)); } catch(e){}
+  },
+  loadCurrent(){ try { return JSON.parse(localStorage.getItem(this.CURRENT) || 'null'); } catch(e){ return null; } },
+  clearCurrent(){ try { localStorage.removeItem(this.CURRENT); } catch(e){} },
+  restore(c){
+    this.mount();
+    this.s = c.s;
+    const g = this.g = PlayGame.create({ user: c.user, fen: c.startFen });
+    for (const u of c.ucis) PlayGame.play(g, Rules.coerce(g.pos, u));
+    this.bot = new PlayBot({ elo: c.s.elo, style: c.s.style, search: (game, o) => BotEngine.search(game, o) });
+    this.mode = 'live'; this.reviewing = false; this.analysis = []; this.pending = []; this.grades = []; this.feedback = null;
+    this.focus = c.focus == null ? Infinity : c.focus; this.undos = c.undos || 0; this.assists = c.assists || 0;
+    this.intu = { cooldown: 0 }; this.conduct = PlayConduct.create(); this.offerFromBot = null; this.lastThreats = false;
+    this.gameId = c.gameId || Date.now().toString(36); this.lastRated = null; this.assistedThisMove = false; this.retryAt = {};
+    this.oppName = PLAY_STYLES[c.s.style].label + ' bot';
+    this.clock = c.clock ? { w: c.clock.w, b: c.clock.b, inc: c.clock.inc, running: null, t0: 0 } : null;
+    this.held = !!c.held; this.overlay = { marks: {}, arrows: [] }; this.botNote = null; this.sense = null;
+    CoachEngine.boot(); BotEngine.boot();
   },
 
   /* -------- rendering */
@@ -10113,6 +10190,10 @@ const Play = {
     this.renderMoves();
     this.renderActions();
     paintIcons($('#playGame'));
+    const area = $('#pgBoardWrap').parentElement;
+    const key = area.clientWidth + 'x' + area.clientHeight;
+    if (key !== this.areaKey){ this.areaKey = key; this.board.fit(); }
+    if (this.mode === 'live' && !this.g.result) this.saveCurrent();
   },
   renderClocks(){
     const c = this.clock, me = this.g.user, opp = me === 'w' ? 'b' : 'w';
@@ -10125,7 +10206,7 @@ const Play = {
   renderEval(){
     const el = $('#pgEval');
     const show = this.mode === 'review' || (this.s.evalBar && this.s.guidance >= 1) || this.s.guidance >= 4;
-    el.style.display = show ? '' : 'none';
+    el.style.visibility = show ? '' : 'hidden';
     if (!show) return;
     const ply = this.mode === 'review' ? this.cursor : this.ply();
     const a = this.analysis[ply];
@@ -10165,7 +10246,6 @@ const Play = {
       }
     }
     if (this.coachLine && (!fbGrade || this.coachLine.kind === 'skill' || this.coachLine.kind === 'warn')) html += '<div class="pl-line pl-line--' + (this.coachLine.kind || 'info') + '">' + (this.coachLine.kind === 'think' ? '<i class="pl-spin"></i>' : icon(this.coachLine.kind === 'skill' ? 'target' : this.coachLine.kind === 'warn' ? 'warn' : 'flag')) + '<span>' + this.coachLine.html + '</span></div>';
-    if (this.held) html += '<div class="pl-held"><button class="btn btn--sm btn--primary" data-act="pl-retry">' + icon('undo') + 'Retry</button><button class="btn btn--sm btn--ghost" data-act="pl-continue">Continue</button></div>';
     box.innerHTML = html; paintIcons(box);
   },
   gradeCard(gr, review){
@@ -10201,8 +10281,8 @@ const Play = {
   },
   renderSkills(){
     const box = $('#pgSkills');
-    if (this.mode !== 'live' || this.g.result){ box.innerHTML = ''; box.style.display = 'none'; return; }
-    box.style.display = '';
+    if (this.mode !== 'live' || this.g.result){ box.innerHTML = ''; box.style.visibility = 'hidden'; return; }
+    box.style.visibility = '';
     const keys = ['threatVision', 'quickHint', 'attack', 'defence', 'deepThinking', 'undo'].filter(k => this.s.skills[k]);
     box.innerHTML = keys.map(k => {
       const c = this.canUse(k), sk = PLAY_SKILLS[k];
@@ -10228,6 +10308,10 @@ const Play = {
   },
   renderActions(){
     const box = $('#pgActions');
+    if (this.mode === 'live' && this.held && !this.g.result){
+      box.innerHTML = '<button class="btn btn--primary btn--sm" data-act="pl-retry">' + icon('undo') + 'Retry</button><button class="btn btn--ghost btn--sm" data-act="pl-continue">Continue</button>';
+      return;
+    }
     if (this.mode === 'review'){
       box.innerHTML = '<button class="btn btn--ghost btn--sm" data-act="pl-goto" data-id="0">' + icon('chevronLeft') + icon('chevronLeft') + '</button>' +
         '<button class="btn btn--ghost btn--sm" data-act="pl-step" data-id="-1">' + icon('chevronLeft') + '</button>' +
@@ -10368,14 +10452,23 @@ document.addEventListener('click', function(e){
     case 'pl-undo': S.undoLimit = +id; setupChange(); break;
     case 'pl-assist': S.assistLimit = +id; setupChange(); break;
     case 'pl-time': S.time = id; setupChange(); break;
-    case 'pl-start': PlayPrefs.save(S); Play.start(S); break;
+    case 'pl-start':
+      PlayPrefs.save(S);
+      if ((Play.inProgress() && Play.paused) || Play.loadCurrent()){
+        Sheet.open('<div class="eyebrow">Start a new game?</div><p class="muted" style="margin:8px 0">You have a game in progress. Starting a new one abandons it (it is not counted as a loss).</p>' +
+          '<div class="sheet__buttons"><button class="btn btn--primary" data-act="pl-resume">Resume it</button><button class="btn btn--ghost" data-act="pl-start-new">Start new</button></div>', 'play-new');
+      } else Play.start(S);
+      break;
+    case 'pl-start-new': Sheet.close(); Play.clearCurrent(); Play.start(S); break;
     case 'pl-history': Play.fromHistory(+id); break;
-    case 'pl-report': Sheet.close(); if (Play.active()) Play.exit(); PlaySetup.view = 'report'; renderPlaySetup(); { const sc = $('#screen-play .scroll'); if (sc) sc.scrollTop = 0; } break;
+    case 'pl-report': Sheet.close(); if (Play.active()){ if (Play.inProgress()){ Play.leave(); break; } Play.exit(); } PlaySetup.view = 'report'; renderPlaySetup(); { const sc = $('#screen-play .scroll'); if (sc) sc.scrollTop = 0; } break;
     case 'pl-report-close': PlaySetup.view = null; renderPlaySetup(); break;
     case 'pl-profile-clear': Sheet.open('<div class="eyebrow">Reset profile?</div><p class="muted" style="margin:8px 0">Deletes every rated move and game from this device.</p><div class="sheet__buttons"><button class="btn btn--orange" data-act="pl-profile-clear-yes">Reset</button><button class="btn btn--ghost" data-act="dismiss-sheet">Keep</button></div>'); break;
     case 'pl-profile-clear-yes': PlayStore.clear(); Sheet.close(); renderPlaySetup(); toast('Profile reset.'); break;
-    case 'pl-exit': Play.exit(); break;
-    case 'pl-again': Sheet.close(); Play.start(Play.s); break;
+    case 'pl-exit': Play.leave(); break;
+    case 'pl-pause': Play.pause(); break;
+    case 'pl-resume': Play.resume(); break;
+    case 'pl-again': Sheet.close(); Play.clearCurrent(); Play.start(Play.s); break;
     case 'pl-review': Play.review(); break;
     case 'pl-pgn': {
       const text = Play.pgn();
@@ -10424,6 +10517,14 @@ document.addEventListener('click', function(e){
       break;
     }
   }
+});
+window.addEventListener('popstate', function(){
+  if (!Play.active()) return;
+  if (Play.inProgress()){ try { window.history.pushState({ pg: 1 }, ''); } catch(e){} Play.leave(); }
+  else Play.exit();
+});
+window.addEventListener('beforeunload', function(e){
+  if (Play.inProgress()){ Play.saveCurrent(); e.preventDefault(); e.returnValue = ''; }
 });
 document.addEventListener('input', function(e){
   if (e.target.id !== 'plElo') return;
