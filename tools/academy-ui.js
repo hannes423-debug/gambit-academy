@@ -29,7 +29,7 @@ async function until(fn, ms){ const end = Date.now() + (ms || 3000); while (Date
   console.log('— academy screen —');
   $('[data-nav="academy"]').click(); await wait(80);
   t('academy screen active', !!$('#screen-academy.is-active'));
-  t('nav has six tabs', $$('.nav__btn').length === 6);
+  t('nav has seven tabs (Play added)', $$('.nav__btn').length === 7);
   t('hero shows an academy rating', /Academy rating/.test(txt('.ac-hero')), txt('.ac-hero__rating'));
   t('skill profile lists nine skills', $$('.ac-skill').length === 9);
   t('twelve branch filters plus All', $$('.ac-branch').length === 13);

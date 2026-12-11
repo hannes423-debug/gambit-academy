@@ -17,6 +17,8 @@ The app needs an **http origin**, not `file://`. Web Workers and WebAssembly are
 blocked on file URLs, so opening `index.html` by double-clicking will work for
 the lessons but silently disable the engine.
 
+**Live:** <https://hannes423-debug.github.io/gambit-academy/>
+
 **GitHub Pages** — Settings → Pages → deploy from `main` / root. Works on any
 phone, serves over HTTPS, and the engine works. Easiest option.
 
@@ -43,6 +45,45 @@ not automatically "wrong", and the same move gets different feedback at 600,
 order, *Winning → Drawn*, …), mastery needs spaced success over several days,
 and the learner has nine separate skill estimates instead of one number. All
 the design rules are in [`docs/ACADEMY.md`](docs/ACADEMY.md).
+
+**Play a bot.** A real game against an opponent from 250 to 2800 Elo, or
+Stockfish at full strength (Max). The strength ladder and the eight
+personalities (Balanced, Aggressive, Defensive, Tactical, Positional,
+Practical, Speed, Endgame) come from Pawn & Passport: strength decides how good
+the candidate pool is and how often the bot makes a human-looking error, and
+style decides which reasonable move it prefers. Elo is absolute, so a 1200 is
+the same bot whatever else you set. Before the game you choose:
+
+- **Guidance**, from Off to Maximum: grades only, a coach line after every
+  move, the better move after a mistake with a retry, a blunder check, the
+  evaluation bar, and at Maximum the engine's top moves live.
+- **Skills** (Pawn & Passport's set): Threat Vision, Quick Hint, Attack,
+  Defence, Deep Thinking (green/purple/gold rolls), Undo and passive Intuition,
+  with the Calculation, Intuition and Focus attributes.
+- **Limits**: skills free or paid from a Focus pool, undos per game, assists
+  per game, a clock (3+2 up to 30+0), and whether the bot may resign or offer a
+  draw.
+
+Every move gets a grade (Brilliant, Clutch, Best, Excellent, Good, Book,
+Inaccuracy, Miss, Mistake, Blunder, Forced) worked out in win probability, and
+**More** opens the full explanation: what the move does, what it allows, the
+punishment line, the better move and why, and every line the engine
+considered. After the game, Review grades both sides, gives accuracy and the
+key moments, and lets you step through with the better move drawn on the board.
+
+**Your chess profile.** Every move you make against the bots is rated and
+tagged with the skills it tested, including moves you undid, moves you
+retried, and moves the blunder check caught, because those are what you
+actually chose. The profile grades 17 skills on Roman Vidonyak's C− to A+
+scale. Vidonyak, the coach of Javokhir Sindarov, splits chess skill into 17
+parts. Five of the skills here are ones he has named in public: calculation
+and combinations, positional play, defence, concentration and endurance. The
+rest of his list is not published, so the other twelve are what an app can
+measure from moves and clocks: opening, development, tactics, threat
+awareness, attack, conversion, resourcefulness, endgame, complex positions,
+piece safety, time management and composure. The report gives an estimated
+strength, your three biggest weaknesses with what to train, your strengths,
+advice on time control, and the bot level to play next.
 
 **Guided lessons.** 24 missions across Foundations, Openings (Italian,
 Caro-Kann, Sicilian, Queen's Gambit), Tactics (forks, pins, skewers, discovered
@@ -131,6 +172,8 @@ Everything lives in `index.html` in numbered sections. The seams that matter:
 | `Academy` (§33) | Pure model: bands, skills, win-probability judgement, candidate analysis, illegal-move explanations, mastery, scheduling, mixed review, provenance validation, educational quality. No DOM, and loaded as-is by the Node tools. |
 | `ACADEMY_*` (§34) | Curriculum spine, lessons, exercises, rules of thumb. Data only. |
 | `AcademyRunner` (§35) | Academy view, topic sheets and the lesson runner. It borrows the lesson screen and gives it back. |
+| `Play*` model (§36) | Bot ladder (`PLAY_STRENGTH`), styles, `PlayBot`, game rules (`PlayGame`: repetition, fifty moves, insufficient material), `PlayGrade`, `PlayCoach` explanations, `PlaySkills`, `PlayProfile` (17 skills). Pure, so `tools/play.test.js` loads it as-is. |
+| Play screen (§37) | Setup, live game, review and profile report. Two Stockfish workers (`BotEngine`, `CoachEngine`) so the coach never waits for the bot. |
 
 Board sizing is done in JavaScript, not CSS. Some Android WebViews don't clamp
 an `aspect-ratio` box with `max-width`, which let the board size itself from the
@@ -151,6 +194,9 @@ npm install        # jsdom, for the two browser harnesses
 npm test
 ```
 
+- **`tools/play.test.js`**: the bot ladder, game rules, grading, the coach's
+  explanations, skills, the bot against a scripted engine (legal moves, greed,
+  book, strongest rows) and the 17-skill profile report.
 - **`tools/validate.js`** — replays every mission through the move generator.
   Every FEN, expected move, alternative, consequence line and recovery position
   is checked for legality and correct side to move, plus explicit assertions

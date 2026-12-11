@@ -192,7 +192,7 @@ ul{margin:0;padding:0;list-style:none}
    ========================================================================== */
 .nav{
   position:absolute;left:0;right:0;bottom:0;z-index:40;
-  display:grid;grid-template-columns:repeat(6,1fr);
+  display:grid;grid-template-columns:repeat(7,1fr);
   padding-bottom:var(--safe-b);
   background:rgba(255,255,255,.94);
   backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
@@ -686,6 +686,169 @@ ul{margin:0;padding:0;list-style:none}
   .sheet.is-open{transform:translate(-50%,0)}
   .done__inner{max-width:600px;margin-inline:auto;width:100%}
 }
+/* ============================================================================
+   SECTION 10e — PLAY (setup, game, review, profile)
+   ========================================================================== */
+.pl-presets{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.pl-preset{text-align:left;padding:10px 12px;border-radius:var(--r-md);background:var(--surface);border:1.5px solid var(--line-2);box-shadow:var(--sh-1)}
+.pl-preset b{display:block;font-size:14px}
+.pl-preset span{display:block;font-size:11.5px;line-height:1.35;color:var(--ink-2);margin-top:2px}
+.pl-preset.is-on{border-color:var(--green);background:var(--green-soft)}
+.pl-card{padding:14px;margin-bottom:12px}
+.pl-sub{font-size:12px;font-weight:800;color:var(--ink-2);margin:12px 0 6px}
+.pl-sub small{font-weight:600;color:var(--ink-3)}
+.pl-note{font-size:12px;line-height:1.45;color:var(--ink-3);margin-top:8px}
+.pl-elo{display:flex;align-items:baseline;gap:10px;margin:6px 0 4px}
+.pl-elo__num{font-size:34px;font-weight:900;letter-spacing:-.02em}
+.pl-elo__lab{font-size:13px;font-weight:700;color:var(--ink-2)}
+.pl-range{width:100%;accent-color:var(--green);margin:4px 0 8px}
+.pl-chips{display:flex;flex-wrap:wrap;gap:6px}
+.pl-chip{height:32px;padding:0 12px;border-radius:var(--r-pill);background:var(--bg-2);font-size:12.5px;font-weight:800;color:var(--ink-2)}
+.pl-chip.is-on{background:var(--green);color:#fff}
+.pl-seg{display:flex;background:var(--bg-2);border-radius:var(--r-pill);padding:3px;gap:2px;overflow-x:auto}
+.pl-seg button{flex:1;min-width:0;height:32px;border-radius:var(--r-pill);font-size:12.5px;font-weight:800;color:var(--ink-2);white-space:nowrap;padding:0 8px}
+.pl-seg button.is-on{background:var(--surface);color:var(--ink);box-shadow:var(--sh-1)}
+.pl-steps{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:8px}
+.pl-steps button{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10.5px;font-weight:800;color:var(--ink-3)}
+.pl-steps i{display:block;width:100%;height:8px;border-radius:4px;background:var(--line)}
+.pl-steps .is-below i,.pl-steps .is-on i{background:var(--green)}
+.pl-steps .is-on{color:var(--green-2)}
+.pl-toggle{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 0 0}
+.pl-toggle span{flex:1}.pl-toggle b{display:block;font-size:13.5px}.pl-toggle small{display:block;font-size:11.5px;color:var(--ink-3)}
+.pl-toggle i{flex:none;width:40px;height:24px;border-radius:12px;background:var(--line);position:relative;transition:background .15s}
+.pl-toggle i::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:var(--sh-1);transition:transform .15s}
+.pl-toggle.is-on i{background:var(--green)}.pl-toggle.is-on i::after{transform:translateX(16px)}
+.pl-skillgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.pl-skill{position:relative;text-align:left;padding:9px 10px;border-radius:var(--r-sm);border:1.5px solid var(--line-2);background:var(--surface-2);opacity:.6}
+.pl-skill.is-on{opacity:1;border-color:#CFE0FA;background:var(--blue-soft)}
+.pl-skill b{display:block;font-size:12.5px}.pl-skill span{display:block;font-size:11px;line-height:1.3;color:var(--ink-2);margin-top:2px}
+.pl-skill em{position:absolute;top:8px;right:8px;font-style:normal;font-size:10px;font-weight:800;color:var(--blue)}
+.pl-stepper{display:flex;align-items:center;gap:8px;padding:6px 0}
+.pl-stepper span{flex:1}.pl-stepper b{display:block;font-size:13px}.pl-stepper small{display:block;font-size:11px;color:var(--ink-3)}
+.pl-stepper button{width:32px;height:32px;border-radius:50%;background:var(--bg-2);font-weight:900;font-size:16px}
+.pl-stepper em{font-style:normal;font-weight:900;min-width:16px;text-align:center}
+.pl-start{margin:6px 0 4px}
+.pl-reportcard{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:14px;margin-bottom:12px}
+.pl-reportcard>div{flex:1}.pl-reportcard b{display:block;font-size:16px;margin-top:2px}.pl-reportcard span{display:block;font-size:12px;color:var(--ink-2)}
+.pl-reportcard svg{width:18px;height:18px}
+.pl-back{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:800;color:var(--ink-2);margin:4px 0 8px}
+.pl-overall{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.pl-overall b{display:block;font-size:26px;font-weight:900}.pl-overall span{font-size:11px;color:var(--ink-3);font-weight:700}
+.pl-weak__head{display:flex;justify-content:space-between;align-items:center}
+.pl-weak__head em,.pl-skillrow em{font-style:normal;font-weight:900;font-size:15px;color:var(--purple)}
+.pl-train{display:flex;gap:6px;font-size:12.5px;color:var(--green-2);font-weight:650;margin-top:6px;line-height:1.4}
+.pl-tcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.pl-tcs span{font-size:12px;background:var(--bg-2);padding:4px 8px;border-radius:8px}
+.pl-skillrow{display:grid;grid-template-columns:1fr 64px 28px;grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line-2)}
+.pl-skillrow:last-child{border-bottom:0}
+.pl-skillrow>div:first-child{grid-row:1 / 3}
+.pl-skillrow b{font-size:13px}.pl-skillrow sup{font-size:9px;font-weight:900;color:var(--purple);margin-left:3px}
+.pl-skillrow small{display:block;font-size:11px;color:var(--ink-3);line-height:1.3}
+.pl-skillrow__bar{height:6px;border-radius:3px;background:var(--line-2);overflow:hidden}.pl-skillrow__bar i{display:block;height:100%;background:var(--purple)}
+.pl-skillrow>span{grid-column:2 / 4;font-size:10.5px;color:var(--ink-3);text-align:right}
+.pl-skillrow.is-empty{opacity:.5}
+.pl-pgn{width:100%;height:180px;font:12px/1.4 ui-monospace,monospace;margin-top:8px;padding:8px;border-radius:8px;border:1px solid var(--line)}
+.pl-promo{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.pl-promo button{aspect-ratio:1;border-radius:var(--r-md);background:var(--sq-light);display:grid;place-items:center}
+.pl-promo .pc{width:80%;height:80%}
+
+/* The game screen: a column that never scrolls. */
+.pg{display:none;flex:1;min-height:0;flex-direction:column;background:var(--bg)}
+.pg.is-active{display:flex}
+.pg__head{flex:none;padding:calc(6px + var(--safe-t)) 10px 2px;display:flex;align-items:center;gap:6px}
+.pg__strip{flex:none;display:flex;align-items:center;gap:8px;padding:3px 14px;min-height:30px;font-size:13px}
+.pg__name{font-weight:800;white-space:nowrap}
+.pg__cap{flex:1;display:flex;flex-wrap:wrap;align-items:center;min-width:0;overflow:hidden;height:20px}
+.pg__cap i{display:inline-block;width:15px;height:15px;margin-right:-3px}.pg__cap .pc{width:100%;height:100%;filter:none}
+.pg__clock{font:800 15px ui-monospace,monospace;padding:2px 8px;border-radius:8px;background:var(--bg-2);min-width:0}
+.pg__clock:empty{display:none}.pg__clock.is-on{background:var(--ink);color:#fff}
+.pg__focus{display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;color:var(--blue)}
+.pg__focus b{display:block;width:56px;height:6px;border-radius:3px;background:var(--blue-soft);overflow:hidden}.pg__focus b i{display:block;height:100%;background:var(--blue)}
+.pg__focus em{font-style:normal}
+.pg__eval{flex:none;position:relative;height:14px;margin:2px 14px;border-radius:7px;background:#3B3F44;overflow:hidden}
+.pg__eval i{position:absolute;left:0;top:0;bottom:0;width:50%;background:#F4F1EA;transition:width .5s}
+.pg__eval span{position:absolute;right:6px;top:0;font-size:10px;font-weight:900;line-height:14px;color:#fff;mix-blend-mode:difference}
+.pg__board{padding:4px 12px}
+.pg__moves{flex:none;display:flex;gap:2px;align-items:center;overflow-x:auto;white-space:nowrap;padding:4px 12px;font-size:12.5px;scrollbar-width:none}
+.pl-mn{color:var(--ink-3);font-weight:700;margin-left:4px}
+.pl-mv{padding:2px 5px;border-radius:6px;font-weight:700}.pl-mv.is-cur{background:var(--ink);color:#fff}
+.pl-mv sup{font-weight:900;margin-left:1px}
+.pg__coach{flex:none;max-height:28vh;overflow-y:auto;padding:0 12px;display:flex;flex-direction:column;gap:6px}
+.pl-grade{display:flex;gap:10px;padding:10px;border-radius:var(--r-md);background:var(--surface);border:1px solid var(--line-2);box-shadow:var(--sh-1);border-left:4px solid var(--gc)}
+.pl-grade__chip{flex:none;width:38px;height:38px;border-radius:50%;background:var(--gc);color:#fff;font-weight:900;font-size:14px;display:grid;place-items:center}
+.pl-grade__body{flex:1;min-width:0}
+.pl-grade__head b{color:var(--gc);font-size:15px}.pl-grade__head span{font-size:12px;color:var(--ink-3);font-weight:700;margin-left:4px}
+.pl-grade p{font-size:13px;line-height:1.45;color:var(--ink-2);margin-top:3px}
+.pl-grade__pt{color:var(--ink)!important}
+.pl-more{display:inline-flex;align-items:center;gap:2px;font-size:12px;font-weight:800;color:var(--blue);margin-top:4px}.pl-more svg{width:12px;height:12px}
+.pl-line{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.45;color:var(--ink-2);padding:8px 10px;border-radius:var(--r-sm);background:var(--surface-2);border:1px solid var(--line-2)}
+.pl-line>span:first-child,.pl-line>svg{flex:none}
+.pl-line [data-icon]{flex:none;width:16px!important;height:16px!important;margin-top:2px}
+.pl-line--warn{background:var(--red-soft);color:#9B3A2E}
+.pl-line--skill{background:var(--blue-soft);color:#1F4F8F}
+.pl-line--sense{background:var(--purple-soft);color:#5A3FA0}
+.pl-line--bot{background:var(--bg-2)}
+.pl-spin{flex:none;width:14px;height:14px;margin-top:3px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--green);animation:plspin .8s linear infinite}
+@keyframes plspin{to{transform:rotate(360deg)}}
+.pl-q{display:inline-block;font-size:10px;font-weight:900;text-transform:uppercase;padding:1px 6px;border-radius:6px;background:var(--line);color:var(--ink-2)}
+.pl-q--green{background:var(--green);color:#fff}.pl-q--purple{background:var(--purple);color:#fff}.pl-q--gold{background:#D9A020;color:#fff}
+.pl-top{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12px}
+.pl-top>span{font-weight:800;color:var(--ink-3);text-transform:uppercase;font-size:10px;letter-spacing:.1em}
+.pl-top button{padding:4px 8px;border-radius:8px;background:var(--green-soft);font-size:12px}
+.pl-held{display:flex;gap:8px}.pl-held .btn{flex:1}
+.pg__skills{flex:none;display:flex;gap:6px;padding:6px 12px 0;justify-content:center}
+.pl-tile{position:relative;flex:1;max-width:72px;aspect-ratio:1;border-radius:var(--r-sm);background:var(--surface);border:1.5px solid var(--line);box-shadow:var(--sh-1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10px;font-weight:800;color:var(--ink-2)}
+.pl-tile__ic{width:22px;height:22px;color:var(--blue)}.pl-tile__ic svg{width:100%;height:100%}
+.pl-tile em{position:absolute;top:2px;right:4px;font-style:normal;font-size:9px;color:var(--blue)}
+.pl-tile kbd{position:absolute;top:2px;left:4px;font:800 9px var(--font);color:var(--ink-3)}
+.pl-tile.is-off{opacity:.4}
+@media (hover:none){ .pl-tile kbd{display:none} }
+.pg__actions{flex:none;display:flex;gap:8px;padding:8px 12px calc(10px + var(--safe-b))}
+.pg__actions .btn{flex:1;padding:0 10px;min-width:0}
+.pl-resign{color:var(--red)}
+.pl-progress{position:relative;height:20px;border-radius:10px;background:var(--line-2);overflow:hidden}
+.pl-progress b{position:absolute;left:0;top:0;bottom:0;background:var(--green-soft)}
+.pl-progress span{position:relative;font-size:11px;font-weight:800;line-height:20px;padding-left:10px;color:var(--green-2)}
+.pl-sum{padding:4px 2px}
+.pl-sum__acc{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center;margin-bottom:8px}
+.pl-sum__acc b{display:block;font-size:24px;font-weight:900}.pl-sum__acc span,.pl-sum__acc small{display:block;font-size:11px;color:var(--ink-3);font-weight:700}
+.pl-sumrow{display:grid;grid-template-columns:1fr 44px 44px;font-size:12.5px;padding:3px 0}
+.pl-sumrow em{font-style:normal;font-weight:800;text-align:center}
+.pl-sumrow--h em{color:var(--ink-3);font-size:11px}
+.pl-key{display:block;width:100%;text-align:left;font-size:13px;padding:6px 0;border-bottom:1px solid var(--line-2)}.pl-key span{color:var(--ink-3)}
+.pl-points{margin:12px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:7px}
+.pl-points li{font-size:13px;line-height:1.45;color:var(--ink-2)}
+.pl-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px;text-align:center}
+.pl-stats div{background:var(--surface-2);border:1px solid var(--line-2);border-radius:var(--r-sm);padding:8px 4px}
+.pl-stats b{display:block;font-size:14px}.pl-stats span{font-size:10.5px;color:var(--ink-3);font-weight:700}
+.pl-cands{display:flex;flex-direction:column;gap:6px}
+.pl-cand{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;text-align:left;padding:8px 10px;border-radius:var(--r-sm);background:var(--surface-2);border:1px solid var(--line-2)}
+.pl-cand em{font-style:normal;font-weight:800;text-align:right}.pl-cand span{grid-column:1 / 3;font-size:11.5px;color:var(--ink-3)}
+.pl-cand.is-mine{border-color:var(--blue);background:var(--blue-soft)}
+.pl-result{text-align:center;padding:10px 0 4px}.pl-result__big{font-size:30px;font-weight:900}
+.pl-result.is-win .pl-result__big{color:var(--green)}.pl-result.is-loss .pl-result__big{color:var(--red)}
+/* Board overlays from skills and the coach. */
+.sq.pl-att::after{content:"";position:absolute;inset:0;background:rgba(220,91,76,.18)}
+.sq.pl-ring::before{content:"";position:absolute;inset:6%;border-radius:50%;box-shadow:inset 0 0 0 3px rgba(220,91,76,.7);z-index:1}
+.sq.pl-danger::after{content:"";position:absolute;inset:0;background:rgba(220,91,76,.42);box-shadow:inset 0 0 0 3px rgba(190,50,40,.9);animation:pulseHint 1.2s ease-in-out infinite}
+.sq.pl-hint::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 4px rgba(46,128,232,.85);animation:pulseHint 1.2s ease-in-out infinite}
+.sq.pl-area::after{content:"";position:absolute;inset:0;background:rgba(138,107,209,.32)}
+@media (min-width:1000px){
+  .pg.is-active{display:grid;grid-template-columns:minmax(0,1fr) 400px;
+    grid-template-rows:auto auto auto 1fr auto auto auto auto;
+    grid-template-areas:"board head" "board s1" "board eval" "board coach" "board moves" "board s2" "board skills" "board actions";
+    column-gap:26px;padding:20px 24px calc(20px + var(--safe-b))}
+  .pg .pg__board{grid-area:board;padding:10px}
+  .pg .pg__head{grid-area:head;padding:0}
+  .pg .pg__strip:nth-of-type(2){grid-area:s1}
+  .pg .pg__eval{grid-area:eval;margin:6px 0}
+  .pg .pg__coach{grid-area:coach;max-height:none;padding:6px 0}
+  .pg .pg__moves{grid-area:moves;flex-wrap:wrap;white-space:normal;padding:6px 0}
+  .pg .pg__strip:nth-of-type(5){grid-area:s2}
+  .pg .pg__skills{grid-area:skills;padding:8px 0 0;justify-content:flex-start}
+  .pg .pg__actions{grid-area:actions;padding:12px 0 0}
+  .pg .pg__strip{padding:4px 0}
+  .nav{grid-template-columns:repeat(7,96px)!important}
+}
 </style>
 </head>
 <body>
@@ -717,6 +880,16 @@ ul{margin:0;padding:0;list-style:none}
       <div class="xp-chip" title="Academy stage"><span data-icon="cap"></span><span id="acChip">0</span></div>
     </header>
     <div class="scroll" data-scroll><div id="academyBody"></div></div>
+  </section>
+
+  <!-- ---------- PLAY: setup (opponent, guidance, skills, limits) and profile ---------- -->
+  <section class="screen" id="screen-play" data-screen="play">
+    <header class="appbar" data-appbar>
+      <button class="iconbtn" data-act="pl-report" aria-label="Your chess profile" data-icon="trend"></button>
+      <div class="appbar__title">Play<small>bots 250 → max · live coach</small></div>
+      <button class="iconbtn" data-act="pl-start" aria-label="Start game" data-icon="play"></button>
+    </header>
+    <div class="scroll" data-scroll><div id="playBody"></div></div>
   </section>
 
   <!-- ---------- LEARN ---------- -->
@@ -843,6 +1016,28 @@ ul{margin:0;padding:0;list-style:none}
     <div class="actions" id="lsActions"></div>
   </section>
 
+  <!-- ---------- PLAY: the game against a bot (full screen, no bottom nav) ---------- -->
+  <section class="pg" id="playGame">
+    <div class="pg__head">
+      <button class="iconbtn" data-act="pl-exit" aria-label="Leave game" data-icon="chevronLeft"></button>
+      <div class="lesson__titles"><div class="lesson__course" id="pgSub">Your move</div><div class="lesson__mission" id="pgTitle">Bot</div></div>
+      <button class="iconbtn" data-act="pl-report" aria-label="Your chess profile" data-icon="trend"></button>
+    </div>
+    <div class="pg__strip"><span class="pg__name" id="pgOppName">Bot</span><span class="pg__cap" id="pgOppCap"></span><span class="pg__clock" id="pgOppClock"></span></div>
+    <div class="pg__eval" id="pgEval"><i></i><span></span></div>
+    <div class="boardarea pg__board">
+      <div class="boardwrap" id="pgBoardWrap">
+        <div class="board" id="pgBoard"></div>
+        <svg class="arrows" id="pgArrows" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+      </div>
+    </div>
+    <div class="pg__strip"><span class="pg__name">You</span><span class="pg__cap" id="pgMeCap"></span><span class="pg__focus" id="pgFocus"></span><span class="pg__clock" id="pgMeClock"></span></div>
+    <div class="pg__moves" id="pgMoves"></div>
+    <div class="pg__coach" id="pgCoach"></div>
+    <div class="pg__skills" id="pgSkills"></div>
+    <div class="pg__actions" id="pgActions"></div>
+  </section>
+
   <!-- ---------- MISTAKE / RECOVERY SHEET ---------- -->
   <div class="scrim" id="scrim" data-act="dismiss-sheet"></div>
   <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Move feedback">
@@ -862,6 +1057,7 @@ ul{margin:0;padding:0;list-style:none}
   <nav class="nav" id="nav">
     <button class="nav__btn is-active" data-nav="path"><span data-icon="flag"></span>Path</button>
     <button class="nav__btn" data-nav="academy"><span data-icon="cap"></span>Academy</button>
+    <button class="nav__btn" data-nav="play"><span data-icon="knight"></span>Play</button>
     <button class="nav__btn" data-nav="learn"><span data-icon="book"></span>Learn</button>
     <button class="nav__btn" data-nav="explore"><span data-icon="path"></span>Explore</button>
     <button class="nav__btn" data-nav="review"><span data-icon="brain"></span>Review</button>
@@ -900,6 +1096,7 @@ const ICONS = {
   clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.2l3.2 2"/>',
   trend:'<path d="M3.5 16.5 9 11l3.5 3.5L20 7"/><path d="M15 7h5v5"/>',
   flag:'<path d="M5.5 21V4"/><path d="M5.5 5.2h11l-2 3.4 2 3.4h-11z"/>',
+  knight:'<path d="M8 20.5h10M9.5 20.5c0-3.2 1-5.4 3-7.2l-3.6.9-1.7 2.3a1.4 1.4 0 0 1-2.3-1.6l2-2.9c.4-3.4 2.6-6.2 6.4-7.5l1-1.5v2c3 1 4.7 4 4.7 8.3v7.2"/>',
   cap:'<path d="M2.5 9.2 12 4.5l9.5 4.7L12 14z"/><path d="M6.5 11.3v4.6c0 1.3 2.5 3 5.5 3s5.5-1.7 5.5-3v-4.6"/><path d="M21.5 9.2v5.3"/>'
 };
 function paintIcons(root){
@@ -8007,6 +8204,2241 @@ $$('[data-scroll]').forEach(function(sc){
   /* Build the transposition index quietly once the first screen is up. */
   setTimeout(() => Book.buildIndex(), 400);
 })();
+</script>
+<script>
+"use strict";
+/* ============================================================================
+   SECTION 36 — PLAY MODEL
+   Play against a bot, with a live coach. Pure: no DOM, loaded as-is by
+   tools/play.test.js. Ported from Pawn & Passport (v1.5) and adapted to this
+   app's Rules layer:
+
+     PLAY_STRENGTH   the opponent ladder, 250 to 2800, measured against real
+                     players (P&P config.BOT_STRENGTH, same rows, same notes)
+     PLAY_STYLES     the eight personalities (P&P botProfile.STYLE_SPECS)
+     PlayBot         the opponent: book, free material, unforced errors, then
+                     an engine candidate pool weighed by its personality
+     PlayGrade       one verdict per move, in win probability (P&P
+                     moveClassifier + grading: Brilliant … Blunder, Miss,
+                     Clutch, Book, Forced)
+     PlayCoach       a detailed explanation of any graded move
+     PlaySkills      Threat Vision, Quick Hint, Attack, Defence, Deep
+                     Thinking, Intuition (P&P's skills, board-side halves)
+
+   Elo is absolute, as in P&P: a 900 opponent is built from one row of one
+   table whatever else the player has set. Style reorders moves the engine
+   already called reasonable; it never makes a 900 play like an 1100.
+   ========================================================================== */
+
+/* elo  strength blunder severity wild pool maxLoss seesFree greed level [depth nodes movetime] */
+const PLAY_STRENGTH = [
+  { elo: 250,  strength: 0.020, blunderChance: 0.850, blunderSeverityCp: 1100, wildness: 0.620, candidatePool: 6, maxEvalLossCp: 2000, seesFreeMaterialCp: 320, greed: 0.72, level: 'novice' },
+  { elo: 400,  strength: 0.035, blunderChance: 0.780, blunderSeverityCp: 980,  wildness: 0.530, candidatePool: 6, maxEvalLossCp: 1800, seesFreeMaterialCp: 300, greed: 0.76, level: 'novice' },
+  { elo: 550,  strength: 0.055, blunderChance: 0.715, blunderSeverityCp: 860,  wildness: 0.450, candidatePool: 6, maxEvalLossCp: 1560, seesFreeMaterialCp: 280, greed: 0.79, level: 'novice' },
+  { elo: 700,  strength: 0.082, blunderChance: 0.650, blunderSeverityCp: 740,  wildness: 0.375, candidatePool: 5, maxEvalLossCp: 1300, seesFreeMaterialCp: 250, greed: 0.82, level: 'novice' },
+  { elo: 850,  strength: 0.115, blunderChance: 0.400, blunderSeverityCp: 640,  wildness: 0.305, candidatePool: 5, maxEvalLossCp: 1100, seesFreeMaterialCp: 220, greed: 0.85, level: 'novice' },
+  { elo: 1000, strength: 0.190, blunderChance: 0.180, blunderSeverityCp: 500,  wildness: 0.210, candidatePool: 5, maxEvalLossCp: 840,  seesFreeMaterialCp: 175, greed: 0.88, level: 'novice' },
+  { elo: 1150, strength: 0.330, blunderChance: 0.070, blunderSeverityCp: 330,  wildness: 0.100, candidatePool: 5, maxEvalLossCp: 600,  seesFreeMaterialCp: 125, greed: 0.915, level: 'novice' },
+  { elo: 1300, strength: 0.380, blunderChance: 0.060, blunderSeverityCp: 290,  wildness: 0.075, candidatePool: 4, maxEvalLossCp: 520,  seesFreeMaterialCp: 114, greed: 0.935, level: 'novice' },
+  { elo: 1400, strength: 0.480, blunderChance: 0.050, blunderSeverityCp: 250,  wildness: 0.050, candidatePool: 4, maxEvalLossCp: 420,  seesFreeMaterialCp: 100, greed: 0.95, level: 'club' },
+  { elo: 1500, strength: 0.560, blunderChance: 0.028, blunderSeverityCp: 200,  wildness: 0.030, candidatePool: 3, maxEvalLossCp: 340,  seesFreeMaterialCp: 90,  greed: 0.96, level: 'club' },
+  { elo: 1700, strength: 0.615, blunderChance: 0.027, blunderSeverityCp: 182,  wildness: 0.030, candidatePool: 3, maxEvalLossCp: 285,  seesFreeMaterialCp: 90,  greed: 0.60, level: 'advanced', depth: 9,  nodes: 80000,  movetime: 300 },
+  { elo: 1900, strength: 0.660, blunderChance: 0.024, blunderSeverityCp: 170,  wildness: 0.025, candidatePool: 3, maxEvalLossCp: 250,  seesFreeMaterialCp: 90,  greed: 0.40, level: 'advanced', depth: 10, nodes: 90000,  movetime: 300 },
+  { elo: 2100, strength: 0.690, blunderChance: 0.018, blunderSeverityCp: 155,  wildness: 0.015, candidatePool: 4, maxEvalLossCp: 200,  seesFreeMaterialCp: 90,  greed: 0.00, level: 'advanced', depth: 10, nodes: 120000, movetime: 350 },
+  { elo: 2300, strength: 0.700, blunderChance: 0.015, blunderSeverityCp: 150,  wildness: 0.010, candidatePool: 4, maxEvalLossCp: 180,  seesFreeMaterialCp: 90,  greed: 0.00, level: 'advanced', depth: 11, nodes: 150000, movetime: 350 },
+  { elo: 2500, strength: 0.740, blunderChance: 0.010, blunderSeverityCp: 130,  wildness: 0.005, candidatePool: 4, maxEvalLossCp: 150,  seesFreeMaterialCp: 90,  greed: 0.00, level: 'advanced', depth: 12, nodes: 200000, movetime: 400 },
+  { elo: 2700, strength: 0.740, blunderChance: 0.004, blunderSeverityCp: 100,  wildness: 0.000, candidatePool: 4, maxEvalLossCp: 120,  seesFreeMaterialCp: 90,  greed: 0.00, level: 'master',   depth: 14, nodes: 450000, movetime: 600 },
+  { elo: 2800, strength: 0.790, blunderChance: 0.0025, blunderSeverityCp: 85, wildness: 0.000, candidatePool: 4, maxEvalLossCp: 95,   seesFreeMaterialCp: 90,  greed: 0.00, level: 'master',   depth: 16, nodes: 700000, movetime: 800 }
+];
+/* 'max' is the top of the slider: Stockfish with no handicap and no
+   personality, its raw first choice (P&P BOT_DIFFICULTY.ENGINE). */
+const PLAY_ELO = { min: 250, max: 2800, step: 50, engine: 'max' };
+
+/* Search presets the strength rows name (P&P analysisLevels). Stockfish will
+   not limit itself below UCI_Elo 1320: under that the bot layer is the handicap. */
+const PLAY_LEVELS = {
+  novice:   { depth: 2,  nodes: 700,     movetime: 50,   skill: 0,  uciElo: 1320 },
+  beginner: { depth: 4,  nodes: 6000,    movetime: 120,  skill: 1,  uciElo: 1320 },
+  club:     { depth: 8,  nodes: 60000,   movetime: 300,  skill: 6,  uciElo: 1600 },
+  advanced: { depth: 12, nodes: 300000,  movetime: 600,  skill: 11, uciElo: 2000 },
+  master:   { depth: 16, nodes: 1200000, movetime: 1200, skill: 16, uciElo: 2400 },
+  maximum:  { depth: 22, nodes: null,    movetime: 2500, skill: null, uciElo: null }
+};
+
+const PLAY_STYLES = {
+  balanced:   { label: 'Balanced',   blurb: 'No strong leanings. Plays what the position asks for.',
+                t: { tacticalBias: .5, aggression: .5, riskTolerance: .5, simplificationPreference: .5, openingPreference: .5, complexityPreference: .5, endgamePreference: .5, timeManagement: .6 } },
+  aggressive: { label: 'Aggressive', blurb: 'Goes for your king, keeps pieces on, accepts risk.',
+                t: { tacticalBias: .8, aggression: .95, riskTolerance: .8, simplificationPreference: .15, openingPreference: .4, complexityPreference: .85, endgamePreference: .25, timeManagement: .45 } },
+  defensive:  { label: 'Defensive',  blurb: 'Safety first. Trades when attacked and waits for your mistake.',
+                t: { tacticalBias: .3, aggression: .15, riskTolerance: .15, simplificationPreference: .8, openingPreference: .6, complexityPreference: .2, endgamePreference: .7, timeManagement: .6 } },
+  tactical:   { label: 'Tactical',   blurb: 'Loves checks, forks and pins. Keeps the position sharp.',
+                t: { tacticalBias: .95, aggression: .7, riskTolerance: .7, simplificationPreference: .3, openingPreference: .35, complexityPreference: .9, endgamePreference: .3, timeManagement: .5 } },
+  positional: { label: 'Positional', blurb: 'Slow improvement, good squares, follows the book longer.',
+                t: { tacticalBias: .25, aggression: .35, riskTolerance: .3, simplificationPreference: .5, openingPreference: .8, complexityPreference: .3, endgamePreference: .65, timeManagement: .7 } },
+  practical:  { label: 'Practical',  blurb: 'Takes the simple, safe road and manages the clock well.',
+                t: { tacticalBias: .45, aggression: .45, riskTolerance: .35, simplificationPreference: .7, openingPreference: .55, complexityPreference: .25, endgamePreference: .6, timeManagement: .85 } },
+  speed:      { label: 'Speed',      blurb: 'Quick, active, a little reckless. Plays fast on the clock.',
+                t: { tacticalBias: .7, aggression: .6, riskTolerance: .65, simplificationPreference: .35, openingPreference: .45, complexityPreference: .6, endgamePreference: .35, timeManagement: .95 } },
+  endgame:    { label: 'Endgame',    blurb: 'Trades down at every chance and grinds the ending.',
+                t: { tacticalBias: .35, aggression: .3, riskTolerance: .25, simplificationPreference: .9, openingPreference: .5, complexityPreference: .2, endgamePreference: .95, timeManagement: .75 } }
+};
+
+/* Guidance: how much the coach says during the game. Each level includes
+   everything below it. */
+const PLAY_GUIDANCE = [
+  { id: 0, label: 'Off',      blurb: 'No help during the game. Everything waits for the review.' },
+  { id: 1, label: 'Grades',   blurb: 'A grade after each of your moves (Best, Mistake, …). Tap it for the why.' },
+  { id: 2, label: 'Coach',    blurb: 'Grade plus a short explanation after every move, and what the opponent is up to.' },
+  { id: 3, label: 'Teacher',  blurb: 'Shows the better move after a mistake, warns about the opponent\'s threats, and lets you retry.' },
+  { id: 4, label: 'Tutor',    blurb: 'Asks before you play a blunder, and shows the evaluation bar.' },
+  { id: 5, label: 'Maximum',  blurb: 'Everything: the engine\'s top moves live, threats always on, every explanation open.' }
+];
+
+/* P&P skills. Costs are Focus points (only spent when Focus is limited). */
+const PLAY_SKILLS = {
+  threatVision: { label: 'Threat Vision', short: 'Threats', cost: 3,  key: '1', blurb: 'Every square the opponent attacks; your attacked pieces ringed.' },
+  quickHint:    { label: 'Quick Hint',    short: 'Quick',   cost: 5,  key: '2', blurb: 'A nudge towards a square or a piece. Never the move.' },
+  attack:       { label: 'Attack',        short: 'Attack',  cost: 9,  key: '3', blurb: 'Up to three real attacking ideas, each with the reply and your follow-up.' },
+  defence:      { label: 'Defence',       short: 'Defence', cost: 9,  key: '4', blurb: 'Up to three moves that deal with what the opponent threatens.' },
+  deepThinking: { label: 'Deep Thinking', short: 'Deep',    cost: 14, key: '5', blurb: 'Rolls for the best moves. Green shows one move, purple two, gold three.' },
+  undo:         { label: 'Undo',          short: 'Undo',    cost: 30, key: '6', blurb: 'Take back your last move and the reply.' },
+  intuition:    { label: 'Intuition',     short: 'Intuition', cost: 0, key: '', blurb: 'Passive. Sometimes you sense an area that matters after their move.' }
+};
+const PLAY_FOCUS = { base: 30, perPoint: 17, regen: { BEST: 2, EXCELLENT: 1, BRILLIANT: 5, CLUTCH: 5 }, regenBonusEvery: 3 };
+const PLAY_CALC = {
+  /* P&P CALCULATION.search: what Deep Thinking / Attack / Defence search with. */
+  search: [
+    { from: 0, depth: 8,  movetime: 500,  multiPv: 3 }, { from: 1, depth: 10, movetime: 700,  multiPv: 3 },
+    { from: 2, depth: 11, movetime: 900,  multiPv: 4 }, { from: 3, depth: 12, movetime: 1100, multiPv: 4 },
+    { from: 4, depth: 14, movetime: 1300, multiPv: 5 }, { from: 5, depth: 15, movetime: 1500, multiPv: 5 },
+    { from: 6, depth: 16, movetime: 1800, multiPv: 6 }
+  ],
+  rolls: [{ from: 0, rolls: 1 }, { from: 2, rolls: 2 }, { from: 4, rolls: 3 }],
+  odds: [
+    { from: 0, fail: 0.10, green: 0.70, purple: 0.16, gold: 0.04 },
+    { from: 2, fail: 0.07, green: 0.60, purple: 0.24, gold: 0.09 },
+    { from: 4, fail: 0.04, green: 0.50, purple: 0.32, gold: 0.14 },
+    { from: 6, fail: 0.02, green: 0.40, purple: 0.38, gold: 0.20 }
+  ],
+  movesByQuality: { green: 1, purple: 2, gold: 3 }
+};
+const PLAY_INTUITION = { base: 0.12, perPoint: 0.08, cooldownMoves: 3, minPly: 8, minStake: 6 };
+const PLAY_CONDUCT = {
+  bluff: { cp: 500, turns: 3, chance: 0.4, max: 1, minPly: 30 },
+  resign: { cp: 900, turns: 3, minPly: 40, minElo: 600 },
+  fair: { cp: 30, turns: 4, max: 1, minPly: 60 },
+  offerGapPlies: 12
+};
+const byFrom = (rows, v) => rows.reduce((acc, r) => (v >= r.from ? r : acc), rows[0]);
+
+/* ------------------------------------------------------------ board helpers */
+const PlayChess = (function(){
+  const VAL = { p: 100, n: 300, b: 300, r: 500, q: 900, k: 10000 };
+  const NAME = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
+  const isW = p => !!p && p === p.toUpperCase();
+  const f = i => i & 7, r = i => i >> 3;
+  const DIRS = { b: [[1,1],[1,-1],[-1,1],[-1,-1]], r: [[1,0],[-1,0],[0,1],[0,-1]] };
+  const KN = [[1,2],[2,1],[2,-1],[1,-2],[-1,-2],[-2,-1],[-2,1],[-1,2]];
+  const KG = [[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1],[0,-1],[1,-1]];
+  const on = (x, y) => x >= 0 && x < 8 && y >= 0 && y < 8;
+
+  /** Squares holding pieces of `white` that attack `sq` (pins ignored, as an attack map should). */
+  function attackers(board, sq, white){
+    const out = [], x = f(sq), y = r(sq);
+    const pawn = white ? 'P' : 'p', dy = white ? 1 : -1;      // a white pawn attacking sq sits one rank below it (higher index)
+    for (const dx of [-1, 1]){ const px = x + dx, py = y + dy; if (on(px, py) && board[py * 8 + px] === pawn) out.push(py * 8 + px); }
+    const kn = white ? 'N' : 'n', kg = white ? 'K' : 'k';
+    for (const [dx, d2] of KN){ const px = x + dx, py = y + d2; if (on(px, py) && board[py * 8 + px] === kn) out.push(py * 8 + px); }
+    for (const [dx, d2] of KG){ const px = x + dx, py = y + d2; if (on(px, py) && board[py * 8 + px] === kg) out.push(py * 8 + px); }
+    for (const kind of ['b', 'r']){
+      for (const [dx, d2] of DIRS[kind]){
+        let px = x + dx, py = y + d2;
+        while (on(px, py)){
+          const p = board[py * 8 + px];
+          if (p){
+            if (isW(p) === white){ const t = p.toLowerCase(); if (t === kind || t === 'q') out.push(py * 8 + px); }
+            break;
+          }
+          px += dx; py += d2;
+        }
+      }
+    }
+    return out;
+  }
+  /** Static exchange: what `white` nets by starting captures on `sq` (0 = not worth it). */
+  function see(board, sq, white){
+    const target = board[sq];
+    if (!target || isW(target) === white) return 0;
+    const att = attackers(board, sq, white);
+    if (!att.length) return 0;
+    let from = att[0];
+    for (const a of att) if (VAL[board[a].toLowerCase()] < VAL[board[from].toLowerCase()]) from = a;
+    const mover = board[from];
+    board[sq] = mover; board[from] = null;
+    const value = Math.max(0, VAL[target.toLowerCase()] - see(board, sq, !white));
+    board[from] = mover; board[sq] = target;
+    return value;
+  }
+  function captured(pos, mv){
+    const t = pos.board[mv.to];
+    if (t) return t.toLowerCase();
+    const p = pos.board[mv.from];
+    if (p && p.toLowerCase() === 'p' && mv.to === pos.ep && f(mv.from) !== f(mv.to)) return 'p';
+    return null;
+  }
+  function material(board){
+    let w = 0, b = 0;
+    for (const p of board) if (p && p.toLowerCase() !== 'k'){ if (isW(p)) w += VAL[p.toLowerCase()]; else b += VAL[p.toLowerCase()]; }
+    return { w, b, total: w + b, diff: w - b };
+  }
+  function phase(board){
+    const m = material(board).total;
+    let minors = 0; for (const p of board) if (p && 'nbrqNBRQ'.indexOf(p) >= 0) minors++;
+    return m <= 2600 || minors <= 4 ? 'endgame' : minors >= 12 ? 'opening' : 'middlegame';
+  }
+  function kingSq(board, white){ const k = white ? 'K' : 'k'; return board.indexOf(k); }
+  const dist = (a, b) => Math.max(Math.abs(f(a) - f(b)), Math.abs(r(a) - r(b)));
+  /** Material a capture on `mv.to` simply wins (taken minus what recapture costs). */
+  function grabGain(pos, mv){
+    const cap = captured(pos, mv);
+    if (!cap) return 0;
+    const after = Rules.apply(pos, mv);
+    const mover = isW(pos.board[mv.from]);
+    return VAL[cap] - see(after.board.slice(), mv.to, !mover);
+  }
+  /** Centipawns a move hands over on the spot (the "you just hung that" a beginner misses). */
+  function moveRisk(pos, mv){
+    const after = Rules.apply(pos, mv);
+    const mover = isW(pos.board[mv.from]);
+    const cap = captured(pos, mv);
+    return Math.max(0, see(after.board.slice(), mv.to, !mover) - (cap ? VAL[cap] : 0));
+  }
+  function sacrifice(pos, mv){
+    const p = pos.board[mv.from];
+    if (!p || p.toLowerCase() === 'k') return { isSacrifice: false, offered: 0 };
+    const offered = moveRisk(pos, mv);
+    return { isSacrifice: offered >= 100, offered };
+  }
+  /** Pieces of `white` that lose material if simply taken. */
+  function hanging(board, white){
+    const out = [];
+    for (let i = 0; i < 64; i++){
+      const p = board[i];
+      if (!p || isW(p) !== white || p.toLowerCase() === 'k') continue;
+      const loss = see(board.slice(), i, !white);
+      if (loss > 0) out.push({ sq: i, piece: p.toLowerCase(), loss });
+    }
+    return out.sort((a, b) => b.loss - a.loss);
+  }
+  /** Every square `white` attacks. */
+  function attackMap(board, white){
+    const out = [];
+    for (let i = 0; i < 64; i++) if (attackers(board, i, white).length) out.push(i);
+    return out;
+  }
+  function complexity(pos){
+    const moves = Rules.allMoves(pos);
+    let caps = 0, checks = 0, pieces = 0;
+    for (const m of moves){
+      if (captured(pos, m)) caps++;
+      const a = Rules.apply(pos, m);
+      if (Rules.inCheck(a, a.turn === 'w')) checks++;
+    }
+    for (const p of pos.board) if (p && p.toLowerCase() !== 'k') pieces++;
+    const c = x => Math.max(0, Math.min(1, x));
+    return c(c(moves.length / 45) * 0.35 + c(caps / 8) * 0.25 + c(checks / 4) * 0.2 + c(pieces / 28) * 0.2);
+  }
+  /** Facts about one move, cheap and static. */
+  function facts(pos, mv){
+    const p = pos.board[mv.from];
+    const white = isW(p), t = p.toLowerCase();
+    const after = Rules.apply(pos, mv);
+    const cap = captured(pos, mv);
+    const replies = Rules.allMoves(after).length;
+    const check = Rules.inCheck(after, !white);
+    const out = { piece: t, white, captured: cap, check, mate: check && !replies, stalemate: !check && !replies,
+                  castle: t === 'k' && Math.abs(f(mv.to) - f(mv.from)) === 2, promo: t === 'p' && (r(mv.to) === 0 || r(mv.to) === 7),
+                  forkTargets: [], pin: null, threatens: [], kingZone: 0, develops: false, centre: false };
+    const b = after.board;
+    // What the moved piece now attacks.
+    const targets = [];
+    for (let i = 0; i < 64; i++){
+      const q = b[i];
+      if (!q || isW(q) === white) continue;
+      if (attackers(b, i, white).indexOf(mv.to) < 0) continue;
+      const qt = q.toLowerCase();
+      const defended = attackers(b, i, !white).length > 0;
+      if (qt === 'k' || VAL[qt] > VAL[t] || !defended) targets.push({ sq: i, piece: qt });
+    }
+    out.threatens = targets.filter(x => x.piece !== 'k');
+    if (targets.length >= 2 && !see(b.slice(), mv.to, !white)) out.forkTargets = targets;
+    // A slider lining up two enemy pieces: pin or skewer.
+    if ('brq'.indexOf(t) >= 0){
+      const dirs = t === 'b' ? DIRS.b : t === 'r' ? DIRS.r : DIRS.b.concat(DIRS.r);
+      for (const [dx, dy] of dirs){
+        let x = f(mv.to) + dx, y = r(mv.to) + dy, first = null;
+        while (on(x, y)){
+          const q = b[y * 8 + x];
+          if (q){
+            if (isW(q) === white) break;
+            if (!first){ first = { sq: y * 8 + x, piece: q.toLowerCase() }; }
+            else { const second = q.toLowerCase();
+                   if (second === 'k' || VAL[second] > VAL[first.piece]) out.pin = { kind: 'pin', front: first, back: { sq: y * 8 + x, piece: second } };
+                   else if (first.piece === 'k' || VAL[first.piece] > VAL[second]) out.pin = { kind: 'skewer', front: first, back: { sq: y * 8 + x, piece: second } };
+                   break; }
+          }
+          x += dx; y += dy;
+        }
+        if (out.pin) break;
+      }
+    }
+    const ek = kingSq(b, !white);
+    if (ek >= 0){
+      for (let i = 0; i < 64; i++) if (dist(i, ek) <= 1){ out.kingZone += attackers(b, i, white).length; }
+    }
+    const home = white ? 7 : 0;
+    out.develops = 'nb'.indexOf(t) >= 0 && r(mv.from) === home && r(mv.to) !== home;
+    out.centre = [27, 28, 35, 36].indexOf(mv.to) >= 0;
+    return out;
+  }
+  return { VAL, NAME, isW, attackers, see, captured, material, phase, kingSq, dist, grabGain, moveRisk, sacrifice,
+           hanging, attackMap, complexity, facts, file: f, rank: r };
+})();
+
+/* ------------------------------------------------------- game bookkeeping */
+const PlayGame = {
+  /** A fresh game record. */
+  create(opts){
+    const pos = Rules.parse(opts.fen || Rules.START);
+    return { startFen: Rules.toFEN(pos), pos, moves: [], fens: [Rules.toFEN(pos)], keys: [this.key(pos)],
+             halfmove: 0, result: null, reason: '', user: opts.user || 'w' };
+  },
+  key(pos){ const s = Rules.toFEN(pos).split(' '); return s[0] + ' ' + s[1] + ' ' + s[2] + ' ' + s[3]; },
+  uci(mv){ return Rules.name(mv.from) + Rules.name(mv.to) + (mv.promo || ''); },
+  play(g, mv){
+    const before = g.pos;
+    const piece = before.board[mv.from];
+    if (piece && piece.toLowerCase() === 'p' && (Rules.rank(mv.to) === 0 || Rules.rank(mv.to) === 7) && !mv.promo) mv = Object.assign({}, mv, { promo: 'q' });
+    const san = Rules.san(before, mv);
+    const cap = PlayChess.captured(before, mv);
+    const after = Rules.apply(before, mv);
+    g.halfmove = (cap || piece.toLowerCase() === 'p') ? 0 : g.halfmove + 1;
+    g.moves.push({ from: mv.from, to: mv.to, promo: mv.promo || null, san, uci: this.uci(mv), color: before.turn, captured: cap, halfmove: g.halfmove });
+    g.pos = after; g.fens.push(Rules.toFEN(after)); g.keys.push(this.key(after));
+    g.result = null; g.reason = '';
+    this.adjudicate(g);
+    return g.moves[g.moves.length - 1];
+  },
+  undo(g){
+    if (!g.moves.length) return null;
+    const mv = g.moves.pop(); g.fens.pop(); g.keys.pop();
+    g.pos = Rules.parse(g.fens[g.fens.length - 1]);
+    g.halfmove = g.moves.length ? g.moves[g.moves.length - 1].halfmove : 0;
+    g.result = null; g.reason = '';
+    return mv;
+  },
+  adjudicate(g){
+    const pos = g.pos, white = pos.turn === 'w';
+    if (!Rules.allMoves(pos).length){
+      if (Rules.inCheck(pos, white)){ g.result = white ? '0-1' : '1-0'; g.reason = 'checkmate'; }
+      else { g.result = '1/2-1/2'; g.reason = 'stalemate'; }
+      return g.result;
+    }
+    if (this.insufficient(pos.board)){ g.result = '1/2-1/2'; g.reason = 'insufficient material'; return g.result; }
+    if (g.halfmove >= 100){ g.result = '1/2-1/2'; g.reason = 'fifty-move rule'; return g.result; }
+    const k = g.keys[g.keys.length - 1];
+    if (g.keys.filter(x => x === k).length >= 3){ g.result = '1/2-1/2'; g.reason = 'threefold repetition'; return g.result; }
+    return null;
+  },
+  insufficient(board){
+    const rest = board.filter(p => p && p.toLowerCase() !== 'k');
+    if (!rest.length) return true;
+    if (rest.some(p => 'pPrRqQ'.indexOf(p) >= 0)) return false;
+    if (rest.length === 1) return true;                         // K+minor v K
+    if (rest.every(p => p.toLowerCase() === 'b')){              // bishops all on one colour
+      const cols = new Set(); board.forEach((p, i) => { if (p && p.toLowerCase() === 'b') cols.add((PlayChess.file(i) + PlayChess.rank(i)) & 1); });
+      return cols.size === 1;
+    }
+    return false;
+  },
+  /** Moves as a book path (only for games from the start position). */
+  path(g, upto){ return g.moves.slice(0, upto == null ? g.moves.length : upto).map(m => ({ from: m.from, to: m.to, promo: m.promo || undefined })); },
+  pgn(g, tags){
+    const t = Object.assign({ Event: 'Gambit Academy game', Site: 'Gambit Academy', Date: new Date().toISOString().slice(0, 10).replace(/-/g, '.'),
+                              Round: '-', White: '?', Black: '?', Result: g.result || '*' }, tags || {});
+    if (g.startFen !== Rules.START){ t.SetUp = '1'; t.FEN = g.startFen; }
+    let head = Object.keys(t).map(k => '[' + k + ' "' + String(t[k]).replace(/"/g, "'") + '"]').join('\n');
+    const startTurn = g.startFen.split(' ')[1];
+    let body = '', n = +(g.startFen.split(' ')[5] || 1);
+    g.moves.forEach((m, i) => {
+      const w = (startTurn === 'w') === (i % 2 === 0);
+      if (w) body += n + '. ';
+      else if (i === 0) body += n + '... ';
+      body += m.san + ' ';
+      if (!w) n++;
+    });
+    return head + '\n\n' + (body + (g.result || '*')).replace(/(.{1,78})(\s|$)/g, '$1\n').trim() + '\n';
+  }
+};
+
+/* ------------------------------------------------------------------ grades */
+const PlayGrade = (function(){
+  const META = {
+    BRILLIANT:  { label: 'Brilliant',  glyph: '!!', tone: 'brilliant', color: '#1BAFA6', regen: 'BRILLIANT' },
+    CLUTCH:     { label: 'Clutch',     glyph: '!★', tone: 'clutch',    color: '#2E80E8' },
+    BEST:       { label: 'Best',       glyph: '★',  tone: 'best',      color: '#3FA45B' },
+    EXCELLENT:  { label: 'Excellent',  glyph: '!',  tone: 'excellent', color: '#5DB36F' },
+    GOOD:       { label: 'Good',       glyph: '✓',  tone: 'good',      color: '#8BBF7A' },
+    BOOK:       { label: 'Book',       glyph: 'B',  tone: 'book',      color: '#A88458' },
+    FORCED:     { label: 'Forced',     glyph: '=',  tone: 'forced',    color: '#9AA6AE' },
+    INACCURACY: { label: 'Inaccuracy', glyph: '?!', tone: 'inaccuracy',color: '#E8B23A' },
+    MISS:       { label: 'Miss',       glyph: '×',  tone: 'miss',      color: '#EE6C2B' },
+    MISTAKE:    { label: 'Mistake',    glyph: '?',  tone: 'mistake',   color: '#E58A3A' },
+    BLUNDER:    { label: 'Blunder',    glyph: '??', tone: 'blunder',   color: '#DC5B4C' }
+  };
+  const ORDER = ['BRILLIANT', 'CLUTCH', 'BEST', 'EXCELLENT', 'GOOD', 'BOOK', 'FORCED', 'INACCURACY', 'MISS', 'MISTAKE', 'BLUNDER'];
+  const T = { best: 0.6, excellent: 2.5, good: 6, inaccuracy: 11, mistake: 20, complexityTolerance: 0.35,
+              missAdvantage: 250, missMateStillWinning: 500, cpLossDivisor: 20, cpLossCap: 800,
+              brilliantMinSacrifice: 200, brilliantWinningCp: 700, brilliantMinWinProb: 50,
+              clutchGap: 15, clutchMaxBefore: 62, clutchMinAfter: 30 };
+  const winProb = cp => 100 / (1 + Math.exp(-0.00368208 * cp));
+  /** {cp}|{mate} → centipawns, mates on a large finite scale. */
+  function toCp(s){
+    if (!s) return 0;
+    if (typeof s.mate === 'number' && s.mate !== null){ const m = 3000 - Math.min(Math.abs(s.mate), 20) * 40; return s.mate > 0 ? m : -m; }
+    return typeof s.cp === 'number' ? s.cp : 0;
+  }
+  /** The score after a move, from the mover's side, given the search of the next position. */
+  const flip = s => s ? (typeof s.mate === 'number' && s.mate !== null ? { mate: -s.mate } : { cp: -s.cp }) : null;
+  function bandsFor(complexity){
+    const w = 1 + complexity * T.complexityTolerance;
+    return { best: T.best, excellent: T.excellent * w, good: T.good * w, inaccuracy: T.inaccuracy * w, mistake: T.mistake * w };
+  }
+  function missedMate(best, played, playedCp){
+    const b = typeof best?.mate === 'number' && best.mate > 0 ? best.mate : null;
+    if (b === null) return null;
+    const p = typeof played?.mate === 'number' ? played.mate : null;
+    if (p !== null && p > 0){
+      const delay = p - b; if (delay <= 0) return null;
+      return { grade: b === 1 ? 'INACCURACY' : delay === 1 ? 'EXCELLENT' : delay === 2 ? 'GOOD' : 'INACCURACY', best: b, played: p,
+               reason: 'mate in ' + b + ' was available; it still mates in ' + p };
+    }
+    if (p !== null && p <= 0) return { grade: 'BLUNDER', best: b, reason: 'mate in ' + b + ' was available; now the other side mates' };
+    if (playedCp <= -T.missAdvantage) return { grade: 'BLUNDER', best: b, reason: 'mate in ' + b + ' was available; now the other side is winning' };
+    const live = playedCp >= T.missMateStillWinning ? 'INACCURACY' : playedCp >= T.missAdvantage ? 'MISTAKE' : 'BLUNDER';
+    return { grade: 'MISS', live, best: b, reason: 'mate in ' + b + ' was available; ' +
+             (live === 'INACCURACY' ? 'you are still clearly winning' : live === 'MISTAKE' ? 'still better, but no longer decisive' : 'the win is gone') };
+  }
+  /**
+   * Grade one move.
+   * @param {Object} o  pos (before), mv, lines (multipv of pos, mover's view),
+   *                    played (score after the move, mover's view), book (bool)
+   */
+  function classify(o){
+    const pos = o.pos, mv = o.mv, lines = o.lines || [];
+    const legal = Rules.allMoves(pos);
+    const uci = PlayGame.uci(mv).slice(0, 4);
+    const bestLine = lines[0] || null;
+    const bestScore = bestLine ? bestLine.score : o.played;
+    const inPool = lines.find(l => l.move.slice(0, 4) === uci);
+    const played = inPool ? inPool.score : o.played;
+    const bestCp = toCp(bestScore), playedCp = toCp(played);
+    const cpLoss = Math.max(0, bestCp - playedCp);
+    const rawLoss = Math.max(0, winProb(bestCp) - winProb(playedCp));
+    const bothMates = typeof bestScore?.mate === 'number' && typeof played?.mate === 'number' && Math.sign(bestScore.mate) === Math.sign(played.mate);
+    const loss = Math.max(rawLoss, bothMates ? 0 : Math.min(cpLoss, T.cpLossCap) / T.cpLossDivisor);
+    const complexity = PlayChess.complexity(pos);
+    const band = bandsFor(complexity);
+    const isBest = bestLine ? bestLine.move.slice(0, 4) === uci : loss <= T.best;
+    const sac = PlayChess.sacrifice(pos, mv);
+    const out = (grade, extra) => Object.assign({
+      grade, meta: META[grade], loss: Math.round(loss * 10) / 10, cpLoss: Math.round(cpLoss), bestCp, playedCp,
+      winBefore: Math.round(winProb(bestCp)), winAfter: Math.round(winProb(playedCp)), complexity: Math.round(complexity * 100) / 100,
+      isBest, bestMove: bestLine ? bestLine.move : null, played, bestScore, sacrifice: sac, bands: band
+    }, extra || {});
+
+    if (legal.length === 1) return out('FORCED', { why: 'the only legal move' });
+    const mm = !isBest ? missedMate(bestScore, played, playedCp) : null;
+    if (mm) return out(mm.grade, { why: mm.reason, missedMate: mm, live: mm.live || null });
+    // Brilliant: a real sacrifice, best or near-best, the game not already won, and it holds.
+    if ((isBest || loss <= band.excellent) && sac.isSacrifice && sac.offered >= T.brilliantMinSacrifice &&
+        toCp(o.before || bestScore) < T.brilliantWinningCp && winProb(playedCp) >= T.brilliantMinWinProb &&
+        !Rules.inCheck(pos, pos.turn === 'w') && !(lines[1] && winProb(toCp(lines[1].score)) >= 85)){
+      return out('BRILLIANT', { why: 'a sound sacrifice of ' + sac.offered + ' centipawns of material' });
+    }
+    if (o.book) return out('BOOK', { why: 'a main-line opening move' });
+    if (isBest || loss <= band.best){
+      if (lines.length >= 2){
+        const gap = winProb(bestCp) - winProb(toCp(lines[1].score));
+        if (gap >= T.clutchGap && winProb(bestCp) <= T.clutchMaxBefore && winProb(playedCp) >= T.clutchMinAfter)
+          return out('CLUTCH', { why: 'the only good move: the next best was ' + Math.round(gap) + '% worse' });
+      }
+      return out('BEST', { why: 'the engine\'s first choice' });
+    }
+    const hadMate = typeof bestScore?.mate === 'number' && bestScore.mate > 0;
+    const keptMate = typeof played?.mate === 'number' && played.mate > 0;
+    if (((hadMate && !keptMate) || (bestCp >= T.missAdvantage && playedCp < T.missAdvantage)) && loss > band.good)
+      return out('MISS', { why: hadMate ? 'a forced mate was available' : 'a decisive advantage was available',
+                            live: loss <= band.inaccuracy ? 'INACCURACY' : loss <= band.mistake ? 'MISTAKE' : 'BLUNDER' });
+    if (loss <= band.excellent) return out('EXCELLENT');
+    if (loss <= band.good) return out('GOOD');
+    if (loss <= band.inaccuracy) return out('INACCURACY');
+    if (loss <= band.mistake) return out('MISTAKE');
+    return out('BLUNDER');
+  }
+  /** Accuracy from win-probability loss (the usual 103·e^(−0.04354·loss) − 3 curve). */
+  function accuracy(losses){
+    if (!losses.length) return null;
+    const per = losses.map(l => Math.max(0, Math.min(100, 103.1668 * Math.exp(-0.04354 * l) - 3.1669)));
+    return Math.round(per.reduce((a, b) => a + b, 0) / per.length * 10) / 10;
+  }
+  /** A rough performance rating from accuracy (shown as a guide, not a rating). */
+  function perfElo(acc){
+    if (acc == null) return null;
+    const pts = [[40, 400], [55, 800], [65, 1100], [72, 1350], [78, 1600], [83, 1850], [87, 2100], [90, 2300], [93, 2550], [96, 2800]];
+    if (acc <= pts[0][0]) return pts[0][1];
+    for (let i = 1; i < pts.length; i++) if (acc <= pts[i][0]){
+      const [a0, e0] = pts[i - 1], [a1, e1] = pts[i];
+      return Math.round((e0 + (acc - a0) / (a1 - a0) * (e1 - e0)) / 25) * 25;
+    }
+    return 2800;
+  }
+  return { META, ORDER, T, winProb, toCp, flip, classify, accuracy, perfElo };
+})();
+
+/* ------------------------------------------------------------------ coach */
+const PlayCoach = (function(){
+  const N = PlayChess.NAME;
+  const sqn = i => Rules.name(i);
+  const pieceAt = (pos, i) => { const p = pos.board[i]; return p ? N[p.toLowerCase()] : 'square'; };
+  function worth(cp){
+    if (cp >= 800) return 'the queen';
+    if (cp >= 450) return 'a rook';
+    if (cp >= 250) return 'a piece';
+    if (cp >= 150) return 'a pawn and more';
+    if (cp >= 80) return 'a pawn';
+    return null;
+  }
+  /** "+1.2" / "−0.4" / "mate in 3" from White's or the mover's view. */
+  function evalText(score){
+    if (!score) return '?';
+    if (typeof score.mate === 'number' && score.mate !== null) return score.mate > 0 ? 'mate in ' + score.mate : 'mated in ' + (-score.mate);
+    const v = score.cp / 100;
+    return (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1);
+  }
+  /** Score in words, from the mover's view. */
+  function words(score){
+    if (!score) return 'unclear';
+    if (typeof score.mate === 'number' && score.mate !== null) return score.mate > 0 ? 'a forced mate' : 'being mated';
+    const c = score.cp;
+    if (c >= 500) return 'winning'; if (c >= 200) return 'clearly better'; if (c >= 70) return 'slightly better';
+    if (c > -70) return 'about equal'; if (c > -200) return 'slightly worse'; if (c > -500) return 'clearly worse';
+    return 'losing';
+  }
+  /** SAN of a UCI line from pos, stopping at the first illegal move. */
+  function sanLine(pos, uciList, max){
+    const out = []; let p = pos;
+    for (const u of (uciList || []).slice(0, max || 8)){
+      const mv = Rules.coerce(p, u);
+      if (!mv || !p.board[mv.from]) break;
+      if (Rules.moves(p, mv.from).indexOf(mv.to) < 0) break;
+      out.push({ san: Rules.san(p, mv), mv, white: p.turn === 'w' });
+      p = Rules.apply(p, mv);
+    }
+    return out;
+  }
+  function numbered(pos, list, fullmove){
+    let n = fullmove || 1, s = '';
+    list.forEach((x, i) => { if (x.white) s += n + '.' + x.san + ' '; else s += (i === 0 ? n + '…' : '') + x.san + ' '; if (!x.white) n++; });
+    return s.trim();
+  }
+  /** Material the mover gains along a line (mover's view), after `plies`. */
+  function swing(pos, uciList, plies){
+    const white = pos.turn === 'w';
+    const m0 = PlayChess.material(pos.board).diff;
+    let p = pos, best = null;
+    const line = sanLine(pos, uciList, plies);
+    line.forEach((x, i) => { p = Rules.apply(p, x.mv); if (i % 2 === 1 || i === line.length - 1) best = PlayChess.material(p.board).diff; });
+    if (best === null) return 0;
+    return (best - m0) * (white ? 1 : -1);
+  }
+  /** What the side NOT to move threatens right now (a null move). */
+  function threatOf(pos){
+    const flipped = { board: pos.board.slice(), turn: pos.turn === 'w' ? 'b' : 'w', castle: pos.castle, ep: -1 };
+    if (Rules.inCheck(flipped, flipped.turn !== 'w')) return null;   // illegal null move
+    let best = null;
+    for (const m of Rules.allMoves(flipped)){
+      const after = Rules.apply(flipped, m);
+      if (Rules.inCheck(after, after.turn === 'w') && !Rules.allMoves(after).length) return { kind: 'mate', mv: m, san: Rules.san(flipped, m) };
+      const g = PlayChess.grabGain(flipped, m);
+      if (g >= 80 && (!best || g > best.gain)) best = { kind: 'material', mv: m, gain: g, san: Rules.san(flipped, m), target: m.to, piece: PlayChess.captured(flipped, m) };
+    }
+    return best;
+  }
+  /** One-sentence description of what a move does. */
+  function describe(pos, mv){
+    const fx = PlayChess.facts(pos, mv);
+    const bits = [];
+    if (fx.mate) return 'delivers checkmate';
+    if (fx.castle) bits.push('castles the king to safety');
+    if (fx.promo) bits.push('promotes the pawn');
+    const gain = PlayChess.grabGain(pos, mv);
+    if (fx.captured && gain >= 80) bits.push('wins ' + (worth(gain) || 'material'));
+    else if (fx.captured) bits.push('trades on ' + sqn(mv.to));
+    if (fx.forkTargets.length >= 2) bits.push('forks the ' + fx.forkTargets.map(t => N[t.piece] + ' on ' + sqn(t.sq)).join(' and the '));
+    else if (fx.pin) bits.push((fx.pin.kind === 'pin' ? 'pins the ' : 'skewers the ') + N[fx.pin.front.piece] + ' to the ' + N[fx.pin.back.piece]);
+    else if (fx.threatens.length && !fx.captured) bits.push('attacks the ' + N[fx.threatens[0].piece] + ' on ' + sqn(fx.threatens[0].sq));
+    if (fx.check && !bits.length) bits.push('gives check');
+    else if (fx.check) bits.push('with check');
+    if (!bits.length){
+      if (fx.develops) bits.push('develops a piece');
+      else if (fx.centre && fx.piece === 'p') bits.push('takes space in the centre');
+      else if (fx.kingZone >= 3) bits.push('adds pressure around the king');
+      else if (fx.piece === 'p') bits.push('pushes a pawn to ' + sqn(mv.to));
+      else if (fx.piece === 'k') bits.push('moves the king');
+      else bits.push('repositions the ' + N[fx.piece]);
+    }
+    return bits.join(', ');
+  }
+  /**
+   * Explain a graded move in full.
+   * @param {Object} rec  { pos, mv, san, grade (PlayGrade result), lines (before), after (search of the next position), fullmove }
+   * @returns {{ headline, summary, points:string[], best, refutation, candidates }}
+   */
+  function explain(rec){
+    const g = rec.grade, pos = rec.pos, mv = rec.mv;
+    const meta = g.meta;
+    const points = [];
+    const played = describe(pos, mv);
+    const afterPos = Rules.apply(pos, mv);
+    const white = pos.turn === 'w';
+    let summary = '';
+    const bestUci = g.bestMove, bestMv = bestUci ? Rules.coerce(pos, bestUci) : null;
+    const bestSan = bestMv && pos.board[bestMv.from] ? Rules.san(pos, bestMv) : null;
+    const refut = rec.after && rec.after.lines && rec.after.lines[0] ? rec.after.lines[0] : null;
+    const refLine = refut ? sanLine(afterPos, refut.pv, 6) : [];
+    const lostOnBoard = refut ? -swing(afterPos, refut.pv, 4) : 0;   // what the reply line wins from me
+    const threatBefore = threatOf(pos);
+    const hangsAfter = PlayChess.hanging(afterPos.board.slice(), white).filter(h => h.loss >= 100);
+
+    switch (g.grade){
+      case 'BRILLIANT': summary = 'A brilliant sacrifice: you offer material and the position holds.'; break;
+      case 'CLUTCH':    summary = 'The only good move in a difficult moment, and you found it.'; break;
+      case 'BEST':      summary = 'The engine\'s top choice — it ' + played + '.'; break;
+      case 'EXCELLENT': summary = 'Very close to the best move. It ' + played + '.'; break;
+      case 'GOOD':      summary = 'A solid move that ' + played + ', but there was a little more.'; break;
+      case 'BOOK':      summary = 'A main-line opening move: it ' + played + '.'; break;
+      case 'FORCED':    summary = 'The only legal move.'; break;
+      case 'INACCURACY':summary = 'Playable, but it gives away part of your advantage.'; break;
+      case 'MISS':      summary = 'You missed ' + (g.missedMate ? 'a forced mate in ' + g.missedMate.best : 'a winning chance') + '.'; break;
+      case 'MISTAKE':   summary = 'A real mistake: the position gets noticeably worse.'; break;
+      case 'BLUNDER':   summary = 'A blunder — this changes the game.'; break;
+    }
+    const bad = ['INACCURACY', 'MISS', 'MISTAKE', 'BLUNDER'].indexOf(g.grade) >= 0;
+    const okay = g.grade === 'GOOD' || g.grade === 'EXCELLENT';
+
+    // 1. What the move itself does.
+    if (!['BEST', 'EXCELLENT', 'GOOD', 'BOOK', 'FORCED'].includes(g.grade)) points.push('Your move ' + rec.san + ' ' + played + '.');
+    // 2. The cost, in numbers a learner can read.
+    if (bad || okay){
+      points.push('Evaluation for you: ' + evalText(g.bestScore) + ' with the best move, ' + evalText(g.played) + ' after ' + rec.san +
+                  ' (' + words(g.bestScore) + ' → ' + words(g.played) + '). Winning chances ' + g.winBefore + '% → ' + g.winAfter + '%.');
+    }
+    // 3. Why it was bad: what it allows.
+    if (bad){
+      if (rec.after && rec.after.lines && rec.after.lines[0] && typeof rec.after.lines[0].score.mate === 'number' && rec.after.lines[0].score.mate > 0){
+        points.push('It allows a forced mate in ' + rec.after.lines[0].score.mate + ': ' + numbered(afterPos, refLine, rec.fullmove) + '.');
+      } else if (hangsAfter.length && refLine[0] && refLine[0].mv.to === hangsAfter[0].sq){
+        points.push('It leaves your ' + N[hangsAfter[0].piece] + ' on ' + sqn(hangsAfter[0].sq) + ' en prise: ' + refLine[0].san + ' wins it.');
+      } else if (lostOnBoard >= 80 && refLine.length){
+        points.push('The reply ' + refLine[0].san + ' wins ' + (worth(lostOnBoard) || 'material') + ': ' + numbered(afterPos, refLine.slice(0, 4), rec.fullmove + (white ? 0 : 1)) + '.');
+      } else if (refLine.length){
+        points.push('The opponent\'s best answer is ' + refLine[0].san + ', which ' + describe(afterPos, refLine[0].mv) + '.');
+      }
+      if (threatBefore && bestMv && threatBefore.kind === 'material'){
+        const stillThere = PlayChess.hanging(afterPos.board.slice(), white).some(h => h.sq === threatBefore.target);
+        if (stillThere) points.push('Before your move the opponent was already threatening ' + threatBefore.san + ' against your ' + N[threatBefore.piece] + '. Your move did not deal with it.');
+      } else if (threatBefore && threatBefore.kind === 'mate'){
+        points.push('The opponent was threatening mate with ' + threatBefore.san + '.');
+      }
+    }
+    // 4. What was better, and why.
+    if ((bad || okay) && bestSan && !g.isBest){
+      const bl = rec.lines && rec.lines[0] ? sanLine(pos, rec.lines[0].pv, 6) : [];
+      points.push('Better was ' + bestSan + ', which ' + describe(pos, bestMv) + '.' + (bl.length > 1 ? ' Main line: ' + numbered(pos, bl, rec.fullmove) + '.' : ''));
+    }
+    // 5. Praise with a reason.
+    if (g.grade === 'BRILLIANT') points.push('You gave up ' + (worth(g.sacrifice.offered) || 'material') + ', and the engine still rates the position ' + words(g.played) + ' for you.');
+    if (g.grade === 'CLUTCH') points.push(g.why.charAt(0).toUpperCase() + g.why.slice(1) + '.');
+    if ((g.grade === 'BEST' || g.grade === 'EXCELLENT') && rec.lines && rec.lines[0]) points.push('The position is now ' + words(g.played) + ' for you (' + evalText(g.played) + ').');
+    if (g.missedMate) points.push('Mate was on the board: ' + numbered(pos, sanLine(pos, rec.lines[0].pv, 2 * g.missedMate.best - 1), rec.fullmove) + '.');
+
+    const candidates = (rec.lines || []).map(l => {
+      const m = Rules.coerce(pos, l.move);
+      return { uci: l.move, san: m && pos.board[m.from] ? Rules.san(pos, m) : l.move, score: l.score, eval: evalText(l.score),
+               line: numbered(pos, sanLine(pos, l.pv, 6), rec.fullmove), mine: l.move.slice(0, 4) === PlayGame.uci(mv).slice(0, 4) };
+    });
+    return { headline: meta.label, glyph: meta.glyph, summary, points, bestSan, bestUci,
+             refutation: refLine.length ? numbered(afterPos, refLine, rec.fullmove + (white ? 0 : 1)) : '', refUci: refut ? refut.move : null,
+             candidates };
+  }
+  /** What the opponent's last move is about, for the coach line. */
+  function aboutOpponent(pos, mv){
+    const after = Rules.apply(pos, mv);
+    const meWhite = after.turn === 'w';
+    const t = threatOf(after);
+    const text = ['Their ' + PlayChess.NAME[pos.board[mv.from].toLowerCase()] + ' move ' + describe(pos, mv) + '.'];
+    const hangs = PlayChess.hanging(after.board.slice(), meWhite).filter(h => h.loss >= 100);
+    if (Rules.inCheck(after, meWhite)) text.push('You are in check.');
+    else if (hangs.length) text.push('Careful: your ' + N[hangs[0].piece] + ' on ' + sqn(hangs[0].sq) + ' is attacked and not defended well enough.');
+    return { text: text.join(' '), hangs, threat: t };
+  }
+  return { explain, describe, evalText, words, sanLine, numbered, threatOf, aboutOpponent, worth };
+})();
+
+/* --------------------------------------------------------------- the bot */
+function playStrengthFor(elo){
+  if (elo === PLAY_ELO.engine) return { elo: 'max', engine: true, level: 'maximum', strength: 1, blunderChance: 0, candidatePool: 1, maxEvalLossCp: 0 };
+  const target = Math.max(PLAY_ELO.min, Math.min(PLAY_ELO.max, +elo));
+  const S = PLAY_STRENGTH;
+  let lo = S[0], hi = S[S.length - 1];
+  for (let i = 0; i < S.length - 1; i++) if (target >= S[i].elo && target <= S[i + 1].elo){ lo = S[i]; hi = S[i + 1]; break; }
+  const t = hi.elo === lo.elo ? 0 : (target - lo.elo) / (hi.elo - lo.elo);
+  const L = (a, b) => a + (b - a) * t;
+  return {
+    elo: Math.round(target), strength: +L(lo.strength, hi.strength).toFixed(3), blunderChance: +L(lo.blunderChance, hi.blunderChance).toFixed(4),
+    blunderSeverityCp: Math.round(L(lo.blunderSeverityCp, hi.blunderSeverityCp)), wildness: +L(lo.wildness, hi.wildness).toFixed(3),
+    candidatePool: Math.round(L(lo.candidatePool, hi.candidatePool)), maxEvalLossCp: Math.round(L(lo.maxEvalLossCp, hi.maxEvalLossCp)),
+    seesFreeMaterialCp: Math.round(L(lo.seesFreeMaterialCp, hi.seesFreeMaterialCp)), greed: +L(lo.greed, hi.greed).toFixed(3),
+    level: t < 0.5 ? lo.level : hi.level,
+    depth: lo.depth && hi.depth ? Math.round(L(lo.depth, hi.depth)) : (t < 0.5 ? lo.depth : hi.depth) || null,
+    nodes: lo.nodes && hi.nodes ? Math.round(lo.nodes * Math.pow(hi.nodes / lo.nodes, t)) : (t < 0.5 ? lo.nodes : hi.nodes) || null,
+    movetime: lo.movetime && hi.movetime ? Math.round(L(lo.movetime, hi.movetime)) : (t < 0.5 ? lo.movetime : hi.movetime) || null
+  };
+}
+
+/** A rough label for an Elo, for the setup screen. */
+function playEloLabel(elo){
+  if (elo === PLAY_ELO.engine) return 'Engine — full strength';
+  const e = +elo;
+  return e < 500 ? 'Just learned the moves' : e < 800 ? 'Beginner' : e < 1100 ? 'Casual player' : e < 1400 ? 'Club novice' :
+         e < 1700 ? 'Club player' : e < 2000 ? 'Strong club player' : e < 2200 ? 'Expert' : e < 2400 ? 'Master' :
+         e < 2600 ? 'International master' : e < 2750 ? 'Grandmaster' : 'World elite';
+}
+
+/**
+ * PlayBot — chooses a move. `search(pos, opts)` is injected (the engine in
+ * the browser, a stub in tests) and resolves to { lines:[{move, score, pv}] }.
+ */
+function PlayBot(o){
+  this.elo = o.elo; this.style = PLAY_STYLES[o.style] ? o.style : 'balanced';
+  this.s = playStrengthFor(o.elo);
+  this.t = Object.assign({}, PLAY_STYLES[this.style].t);
+  this.random = o.random || Math.random;
+  this.search = o.search;
+  this.useBook = o.book !== false;
+  this.last = null;
+}
+PlayBot.prototype.choose = async function(game, ctx){
+  ctx = ctx || {};
+  const pos = game.pos, legal = Rules.allMoves(pos);
+  if (!legal.length) return null;
+  const done = (mv, reason, extra) => { this.last = Object.assign({ uci: PlayGame.uci(mv), reason }, extra || {}); return { mv, reason, extra: extra || {} }; };
+  if (legal.length === 1) return done(legal[0], 'only legal move');
+  const s = this.s;
+
+  // 1. Book, while the game is still in it.
+  if (this.useBook && !s.engine && typeof Book !== 'undefined' && game.startFen === Rules.START && game.moves.length < 24 &&
+      this.random() <= Math.max(0.35, this.t.openingPreference + 0.25)){
+    const node = Book.byPath(PlayGame.path(game));
+    const kids = node ? Book.childrenOfNode(node, pos) : [];
+    if (kids.length){
+      const pool = kids.slice().sort((a, b) => b.lines - a.lines).slice(0, 3);
+      const k = pool[Math.floor(this.random() * Math.min(pool.length, s.elo >= 1500 ? 2 : 3))];
+      const mv = legal.find(m => m.from === k.move.from && m.to === k.move.to);
+      if (mv) return done(mv, 'book' + (k.name ? ': ' + k.name : ''), { book: true });
+    }
+  }
+  // 2. Free material, before anything can talk it out of taking.
+  if (!s.engine && s.seesFreeMaterialCp && s.greed){
+    let best = null;
+    for (const m of legal){
+      if (!PlayChess.captured(pos, m)) continue;
+      const g = PlayChess.grabGain(pos, m);
+      if (g >= s.seesFreeMaterialCp && (!best || g > best.g)) best = { m, g };
+    }
+    if (best && this.random() < s.greed) return done(best.m, 'free material');
+  }
+  // 3. The unforced error, before the engine is asked.
+  if (!s.engine && this.random() < s.blunderChance) return done(this.humanError(pos, legal), 'unforced error', { error: true });
+
+  // 4. The engine's candidate pool.
+  const lv = PLAY_LEVELS[s.level] || PLAY_LEVELS.club;
+  const limit = !s.engine && (s.level === 'novice' || s.level === 'beginner' || s.level === 'club');
+  let movetime = s.movetime || lv.movetime;
+  if (ctx.clockMs != null){
+    const budget = ctx.clockMs / 30 + (ctx.incMs || 0) * 0.7;
+    movetime = Math.max(60, Math.round(Math.min(s.engine ? 2500 : movetime, budget * (0.5 + this.t.timeManagement * 0.5))));
+  }
+  const res = await this.search(game, {
+    multipv: Math.max(1, s.candidatePool), depth: s.depth || lv.depth, nodes: s.engine ? null : (s.nodes || lv.nodes), movetime,
+    limit: limit ? { elo: lv.uciElo, skill: lv.skill } : null
+  });
+  const lines = (res && res.lines) || [];
+  if (!lines.length){
+    const fb = res && res.best ? legal.find(m => PlayGame.uci(m).slice(0, 4) === res.best.slice(0, 4)) : null;
+    return done(fb || this.humanError(pos, legal), 'engine fallback');
+  }
+  const eng = mvUci => legal.find(m => PlayGame.uci(m).slice(0, 4) === mvUci.slice(0, 4));
+  if (s.engine){ const m = eng(lines[0].move); return done(m || legal[0], 'engine first choice', { lines, eval: lines[0].score }); }
+
+  // 5. Personality weighs the pool.
+  const top = PlayGrade.toCp(lines[0].score);
+  const cands = [];
+  for (const l of lines){
+    const m = eng(l.move); if (!m) continue;
+    const cp = PlayGrade.toCp(l.score), loss = top - cp;
+    if (loss > s.maxEvalLossCp) continue;
+    const st = this.styleScore(pos, m);
+    cands.push({ m, l, cp, loss, style: st, total: -loss * (0.6 + s.strength * 1.9) + st.total * (55 * (1.1 - s.strength)) });
+  }
+  if (!cands.length){ const m = eng(lines[0].move); return done(m || legal[0], 'no candidate survived', { lines, eval: lines[0].score }); }
+  const temp = 0.3 + (1 - s.strength) * 1.6;
+  const max = Math.max.apply(null, cands.map(c => c.total));
+  const w = cands.map(c => Math.exp((c.total - max) / (temp * 45)));
+  let roll = this.random() * w.reduce((a, b) => a + b, 0), pick = cands[0];
+  for (let i = 0; i < cands.length; i++){ roll -= w[i]; if (roll <= 0){ pick = cands[i]; break; } }
+  const why = pick.style.reasons.length ? PLAY_STYLES[this.style].label.toLowerCase() + ': ' + pick.style.reasons.slice(0, 2).join(', ')
+                                        : PLAY_STYLES[this.style].label.toLowerCase() + ' pick';
+  return done(pick.m, why, { lines, eval: lines[0].score, loss: pick.loss });
+};
+/** How much this personality WANTS a move, ignoring how good it is (P&P _styleScore). */
+PlayBot.prototype.styleScore = function(pos, mv){
+  const t = this.t, reasons = []; let total = 0;
+  const add = (a, why) => { if (Math.abs(a) >= 0.08){ total += a; if (a > 0 && why) reasons.push(why); } };
+  const fx = PlayChess.facts(pos, mv);
+  const white = fx.white, board = pos.board;
+  const ek = PlayChess.kingSq(board, !white);
+  if (fx.check || fx.mate || fx.captured) add((t.tacticalBias - 0.5) * 1.2, 'forcing move');
+  if (fx.forkTargets.length >= 2) add(t.tacticalBias * 0.9, 'double attack');
+  if (fx.pin) add(t.tacticalBias * 0.5, 'pin or skewer');
+  if (ek >= 0 && fx.piece !== 'p' && fx.piece !== 'k'){
+    const closer = PlayChess.dist(mv.from, ek) - PlayChess.dist(mv.to, ek);
+    if (closer > 0 && PlayChess.dist(mv.to, ek) <= 3) add((t.aggression - 0.4) * 0.45 * closer, 'moves toward the king');
+    if (fx.kingZone >= 3) add(t.aggression * 0.8 * Math.min(1, fx.kingZone / 5), 'builds an attack');
+  }
+  if (ek >= 0 && fx.piece === 'p' && PlayChess.dist(mv.to, ek) <= 3) add((t.aggression - 0.5) * 0.5, 'pawn storm');
+  const sac = PlayChess.sacrifice(pos, mv);
+  if (sac.isSacrifice) add((t.riskTolerance - 0.5) * 1.6 * Math.min(1, sac.offered / 500), 'offers material');
+  if (fx.captured && PlayChess.VAL[fx.captured] >= PlayChess.VAL[fx.piece] * 0.9) add((t.simplificationPreference - 0.5) * 0.9, 'trades pieces');
+  const after = Rules.apply(pos, mv);
+  const cx = PlayChess.complexity(after);
+  add((t.complexityPreference - 0.5) * (cx - 0.45) * 2.2, t.complexityPreference > 0.5 ? 'keeps it sharp' : 'keeps it simple');
+  const ph = PlayChess.phase(board);
+  if (fx.captured && ph !== 'endgame' && PlayChess.material(after.board).total < 3200) add((t.endgamePreference - 0.5) * 1.1, 'heads for the endgame');
+  if (ph === 'endgame') add((t.endgamePreference - 0.5) * 0.4, 'endgame comfort');
+  if (PlayChess.see(after.board.slice(), mv.to, !white) > 100 && !sac.isSacrifice) add(-1.5, '');
+  return { total, reasons };
+};
+/** A weak bot's error still looks like a move (P&P _humanLikeRandom). */
+PlayBot.prototype.humanError = function(pos, legal){
+  const s = this.s, budget = s.blunderSeverityCp || 100000;
+  const wild = this.random() < (s.wildness || 0);
+  const plausible = legal.filter(m => PlayChess.captured(pos, m) || pos.board[m.from].toLowerCase() !== 'p' || Rules.inCheck(Rules.apply(pos, m), pos.turn !== 'w'));
+  let pool = wild || !plausible.length ? legal : plausible;
+  const notKing = pool.filter(m => pos.board[m.from].toLowerCase() !== 'k');
+  if (notKing.length) pool = notKing;
+  const risks = pool.map(m => PlayChess.moveRisk(pos, m));
+  let idx = []; risks.forEach((r, i) => { if (r <= budget) idx.push(i); });
+  if (!idx.length) idx = pool.map((_, i) => i);
+  const careless = (s.wildness || 0) * 12;
+  const w = idx.map(i => 1 + (Math.min(risks[i], budget) / budget) * careless);
+  let roll = this.random() * w.reduce((a, b) => a + b, 0);
+  for (let k = 0; k < idx.length; k++){ roll -= w[k]; if (roll <= 0) return pool[idx[k]]; }
+  return pool[idx[idx.length - 1]];
+};
+
+/** P&P botConduct: hopeful draw offers and resignations, from the bot's own evals. */
+const PlayConduct = {
+  create(){ return { evals: [], bluffs: 0, fairs: 0, lastOfferPly: -Infinity }; },
+  step(st, o){
+    if (typeof o.evalCp === 'number' && isFinite(o.evalCp)) st.evals.push(o.evalCp);
+    if (st.evals.length > 40) st.evals.splice(0, st.evals.length - 40);
+    const c = PLAY_CONDUCT, ev = st.evals;
+    const streak = (n, test) => ev.length >= n && ev.slice(-n).every(test);
+    const canOffer = o.ply - st.lastOfferPly >= c.offerGapPlies;
+    const lost = streak(c.bluff.turns, e => e <= -c.bluff.cp);
+    const hopeless = streak(c.resign.turns, e => e <= -c.resign.cp);
+    const longHopeless = streak(c.resign.turns * 2, e => e <= -c.resign.cp);
+    const rnd = o.random || Math.random;
+    if (lost && canOffer && st.bluffs < c.bluff.max && o.ply >= c.bluff.minPly && rnd() < c.bluff.chance) return 'bluff';
+    if (hopeless && o.ply >= c.resign.minPly && (o.elo === 'max' || o.elo >= c.resign.minElo) && (st.bluffs >= c.bluff.max || longHopeless)) return 'resign';
+    if (streak(c.fair.turns, e => Math.abs(e) <= c.fair.cp) && o.phase === 'endgame' && canOffer && st.fairs < c.fair.max && o.ply >= c.fair.minPly) return 'fair';
+    return null;
+  },
+  noted(st, kind, ply){ if (kind === 'bluff') st.bluffs++; if (kind === 'fair') st.fairs++; st.lastOfferPly = ply; }
+};
+
+/* ----------------------------------------------------------------- skills */
+const PlaySkills = {
+  focusMax(points){ return PLAY_FOCUS.base + PLAY_FOCUS.perPoint * (points || 0); },
+  regen(grade, focusPoints){
+    const base = PLAY_FOCUS.regen[grade] || 0;
+    return base ? base + Math.floor((focusPoints || 0) / PLAY_FOCUS.regenBonusEvery) : 0;
+  },
+  /** Threat Vision: squares the opponent attacks, and my pieces among them. */
+  threats(pos){
+    const meWhite = pos.turn === 'w';
+    const squares = PlayChess.attackMap(pos.board, !meWhite);
+    const mine = squares.filter(i => pos.board[i] && PlayChess.isW(pos.board[i]) === meWhite);
+    const hanging = PlayChess.hanging(pos.board.slice(), meWhite).map(h => h.sq);
+    return { squares, mine, hanging };
+  },
+  /** Quick Hint: the piece the best move uses, or the square it goes to — never both. */
+  quickHint(pos, lines, random){
+    if (!lines || !lines[0]) return null;
+    const mv = Rules.coerce(pos, lines[0].move);
+    const fx = PlayChess.facts(pos, mv);
+    const N = PlayChess.NAME;
+    const rnd = (random || Math.random)();
+    if (fx.captured || fx.check || rnd < 0.5){
+      const msg = fx.mate ? 'There is a way to finish the game. Look at your ' + N[fx.piece] + '.' :
+                  fx.captured ? 'Something can be won. Look at your ' + N[fx.piece] + ' on ' + Rules.name(mv.from) + '.' :
+                  'Perhaps your ' + N[fx.piece] + ' on ' + Rules.name(mv.from) + ' could do more.';
+      return { square: mv.from, text: msg };
+    }
+    return { square: mv.to, text: 'The square ' + Rules.name(mv.to) + ' looks important.' };
+  },
+  /** Attack or Defence: candidates that genuinely fit the category (P&P attackDefence). */
+  ideas(pos, lines, kind){
+    const meWhite = pos.turn === 'w';
+    const best = lines && lines[0] ? PlayGrade.toCp(lines[0].score) : 0;
+    const hangBefore = PlayChess.hanging(pos.board.slice(), meWhite).reduce((a, h) => a + h.loss, 0);
+    const threat = PlayCoach.threatOf(pos);
+    const inCheck = Rules.inCheck(pos, meWhite);
+    const out = [];
+    for (const l of lines || []){
+      const mv = Rules.coerce(pos, l.move);
+      if (!mv || !pos.board[mv.from]) continue;
+      if (best - PlayGrade.toCp(l.score) > 180) continue;            // not playable
+      const fx = PlayChess.facts(pos, mv);
+      const after = Rules.apply(pos, mv);
+      let rel = 0; const why = [];
+      if (kind === 'attack'){
+        if (fx.mate){ rel += 5; why.push('mates'); }
+        if (fx.check){ rel += 2; why.push('gives check'); }
+        if (fx.captured && PlayChess.grabGain(pos, mv) >= 80){ rel += 2; why.push('wins material'); }
+        if (fx.forkTargets.length >= 2){ rel += 3; why.push('double attack'); }
+        if (fx.pin){ rel += 2; why.push(fx.pin.kind); }
+        if (fx.threatens.length && !fx.captured){ rel += 1; why.push('creates a threat'); }
+        if (fx.kingZone >= 3){ rel += 1; why.push('pressure on the king'); }
+        if (typeof l.score.mate === 'number' && l.score.mate > 0){ rel += 2; why.push('mating line'); }
+      } else {
+        if (inCheck){ rel += 3; why.push('gets out of check'); }
+        const hangAfter = PlayChess.hanging(after.board.slice(), meWhite).reduce((a, h) => a + h.loss, 0);
+        if (hangBefore - hangAfter >= 80){ rel += 2; why.push('saves material'); }
+        if (threat){
+          const t2 = PlayCoach.threatOf(after);
+          if (!t2 || (threat.kind === 'mate' && t2.kind !== 'mate') || (t2.gain || 0) + 80 <= (threat.gain || 0)){ rel += 2; why.push('stops the threat'); }
+        }
+        const myK = PlayChess.kingSq(after.board, meWhite);
+        if (fx.castle){ rel += 2; why.push('king safety'); }
+        else if (myK >= 0){
+          let pressure = 0; for (let i = 0; i < 64; i++) if (PlayChess.dist(i, myK) <= 1) pressure += PlayChess.attackers(after.board, i, !meWhite).length;
+          let pressureBefore = 0; const k0 = PlayChess.kingSq(pos.board, meWhite);
+          for (let i = 0; i < 64; i++) if (PlayChess.dist(i, k0) <= 1) pressureBefore += PlayChess.attackers(pos.board, i, !meWhite).length;
+          if (pressureBefore - pressure >= 2){ rel += 1; why.push('takes pressure off the king'); }
+        }
+        if (fx.check && threat){ rel += 1; why.push('counter-check'); }
+      }
+      if (rel >= 2) out.push({ uci: l.move, mv, rel, why, line: PlayCoach.sanLine(pos, l.pv, 3), score: l.score });
+    }
+    return out.sort((a, b) => b.rel - a.rel).slice(0, 3);
+  },
+  /** Deep Thinking: one roll per candidate; quality decides how far the idea reaches. */
+  deepThinking(pos, lines, calcPoints, random){
+    const rnd = random || Math.random;
+    const rolls = byFrom(PLAY_CALC.rolls, calcPoints).rolls;
+    const odds = byFrom(PLAY_CALC.odds, calcPoints);
+    const best = lines && lines[0] ? PlayGrade.toCp(lines[0].score) : 0;
+    const out = [];
+    (lines || []).slice(0, rolls).forEach((l, i) => {
+      if (i > 0 && best - PlayGrade.toCp(l.score) > 150) return;
+      const x = rnd();
+      const q = x < odds.fail ? null : x < odds.fail + odds.green ? 'green' : x < odds.fail + odds.green + odds.purple ? 'purple' : 'gold';
+      if (!q){ out.push({ rank: i + 1, quality: null }); return; }
+      const n = PLAY_CALC.movesByQuality[q] * 2 - 1;
+      out.push({ rank: i + 1, quality: q, uci: l.move, line: PlayCoach.sanLine(pos, l.pv, n), score: l.score });
+    });
+    return out;
+  },
+  /** Passive Intuition: an AREA that matters, when the engine says something is at stake. */
+  intuition(pos, lines, points, state, random){
+    const rnd = random || Math.random;
+    if (!lines || lines.length < 2) return null;
+    if (state.cooldown > 0){ state.cooldown--; return null; }
+    const gap = PlayGrade.winProb(PlayGrade.toCp(lines[0].score)) - PlayGrade.winProb(PlayGrade.toCp(lines[1].score));
+    const threat = PlayCoach.threatOf(pos);
+    if (gap < PLAY_INTUITION.minStake && !threat) return null;
+    if (rnd() > PLAY_INTUITION.base + PLAY_INTUITION.perPoint * (points || 0)) return null;
+    state.cooldown = PLAY_INTUITION.cooldownMoves;
+    const focus = threat && threat.kind === 'material' && gap < PLAY_INTUITION.minStake ? threat.target : Rules.coerce(pos, lines[0].move).to;
+    const fx = PlayChess.file(focus), ry = PlayChess.rank(focus);
+    const x0 = Math.max(0, Math.min(6, fx - (rnd() < 0.5 ? 0 : 1))), y0 = Math.max(0, Math.min(6, ry - (rnd() < 0.5 ? 0 : 1)));
+    const area = [y0 * 8 + x0, y0 * 8 + x0 + 1, (y0 + 1) * 8 + x0, (y0 + 1) * 8 + x0 + 1];
+    return { area, text: threat && focus === threat.target ? 'Something feels wrong around here.' : 'I should pay attention to this area.' };
+  }
+};
+/* ----------------------------------------------------------- player profile
+   Every move the player makes is rated and tagged with the skills it tested,
+   including moves later undone, moves taken back by a retry, and moves the
+   blunder check caught: they are what the player actually chose. Assisted
+   moves (a hint skill was used first) count for a third.
+
+   The 17 skills follow the shape of IM Roman Vidonyak's system (the coach of
+   Javokhir Sindarov): 17 separate skills, each graded C- to A+. Only five of
+   his are public (calculation/combinations, positional play, defence,
+   concentration, endurance); the other twelve here are what an app can
+   measure from moves and clocks. Over-the-board things (physical fitness,
+   nerves at the board) are left out because no move list can show them. */
+const PLAY_ABILITIES = [
+  { id: 'opening',     label: 'Opening play',        src: 'app',       blurb: 'The first ten moves: book moves, sound development, no early losses.', train: 'Academy → Opening principles; Explore the opening tree for your lines.' },
+  { id: 'development', label: 'Development & king safety', src: 'app', blurb: 'Pieces out, king castled, no pawn moves in front of your own king.', train: 'Academy → Opening development, then play with Guidance: Teacher.' },
+  { id: 'tactics',     label: 'Tactical vision',     src: 'app',       blurb: 'Seeing a win of material, a fork, a pin or a mate when it is there.', train: 'Academy tactics topics and Lichess puzzles (Settings → Puzzles), 15 a day.' },
+  { id: 'calculation', label: 'Calculation & combinations', src: 'vidonyak', blurb: 'Forcing lines several moves deep, in sharp positions.', train: 'Use Deep Thinking only after you have chosen your move, and compare. Academy → Calculation depth.' },
+  { id: 'threats',     label: 'Threat awareness',    src: 'app',       blurb: 'Asking "what does my opponent want?" before every move.', train: 'Play with Threat Vision on, then off. Academy → Their move.' },
+  { id: 'defence',     label: 'Defence',             src: 'vidonyak',  blurb: 'Meeting attacks and threats with the right move, not just any move.', train: 'Play the Aggressive style at your level and review every defensive moment.' },
+  { id: 'positional',  label: 'Positional play',     src: 'vidonyak',  blurb: 'Quiet positions with no tactics: improving pieces, pawns and squares.', train: 'Academy → Strategy, Pawn structures, Planning. Play the Positional bot.' },
+  { id: 'attack',      label: 'Attack',              src: 'app',       blurb: 'Finding and continuing attacks on the enemy king.', train: 'Use the Attack skill and study the lines it shows. Play the Defensive bot.' },
+  { id: 'conversion',  label: 'Converting advantages', src: 'app',     blurb: 'Turning a better or winning position into a win without letting it slip.', train: 'From a won position: trade pieces, not pawns; remove counterplay first.' },
+  { id: 'resourceful', label: 'Resourcefulness',     src: 'app',       blurb: 'Fighting on in worse positions: the move that sets the most problems.', train: 'Play a stronger bot (+300) and keep the game going; review the worse moments.' },
+  { id: 'endgame',     label: 'Endgame technique',   src: 'app',       blurb: 'Accuracy when few pieces are left: king activity, passed pawns, opposition.', train: 'Academy → Endgame basics; play the Endgame-style bot, which trades down.' },
+  { id: 'complexity',  label: 'Complex positions',   src: 'app',       blurb: 'Keeping the error rate down when many moves are possible.', train: 'Slow down in sharp positions: list checks, captures and threats first.' },
+  { id: 'safety',      label: 'Piece safety',        src: 'app',       blurb: 'Not leaving pieces where they can simply be taken.', train: 'Before you move: is the piece I move defended where it lands? Academy → Hanging pieces.' },
+  { id: 'concentration', label: 'Concentration',     src: 'vidonyak',  blurb: 'No cheap one-move blunders in easy positions; steady quality move after move.', train: 'A fixed checklist every move; play with Blunder check off to test it.' },
+  { id: 'endurance',   label: 'Endurance',           src: 'vidonyak',  blurb: 'Accuracy late in long games compared with early on.', train: 'Play full games against your level without resigning or undoing; longer clocks.' },
+  { id: 'time',        label: 'Time management',     src: 'app',       blurb: 'Spending time where the position needs it and not falling into time trouble.', train: 'Use a clock (10+5 or 15+10); spend more on complex moves, less on obvious ones.' },
+  { id: 'composure',   label: 'Composure',           src: 'app',       blurb: 'The move after a mistake: not tilting, not making a second error.', train: 'After a mistake, take one breath and re-check the whole board before moving.' }
+];
+const PLAY_LETTERS = [[600, 'C-'], [800, 'C'], [1000, 'C+'], [1200, 'B-'], [1450, 'B'], [1700, 'B+'], [2000, 'A-'], [2300, 'A'], [Infinity, 'A+']];
+
+const PlayProfile = (function(){
+  const score = loss => Math.max(0, Math.min(100, 103.1668 * Math.exp(-0.04354 * loss) - 3.1669));
+  /**
+   * Tag one rated move with the skills it tested.
+   * @param {Object} o  pos, mv, grade (PlayGrade result), lines, ply, prev (the player's previous rated move or null),
+   *                    thinkMs, clockLeftMs, clockStartMs, opening (bool: still in book)
+   * @returns {Object}  a compact record for the profile log
+   */
+  function tag(o){
+    const pos = o.pos, mv = o.mv, g = o.grade, white = pos.turn === 'w';
+    const tags = {};
+    const set = (id, s) => { tags[id] = Math.round(s); };
+    const s = g.grade === 'FORCED' ? null : score(g.loss);
+    if (s === null) return null;
+    const phase = PlayChess.phase(pos.board);
+    const fx = PlayChess.facts(pos, mv);
+    const bestMv = g.bestMove ? Rules.coerce(pos, g.bestMove) : null;
+    const bestFx = bestMv && pos.board[bestMv.from] ? PlayChess.facts(pos, bestMv) : null;
+    const moveNo = Math.floor(o.ply / 2) + 1;
+    const threat = PlayCoach.threatOf(pos);
+    const after = Rules.apply(pos, mv);
+    const hangAfter = PlayChess.hanging(after.board.slice(), white).filter(h => h.loss >= 100);
+    const before = g.bestCp;
+    if (moveNo <= 10) set('opening', o.book ? Math.max(s, 92) : s);
+    if (moveNo <= 14 && phase !== 'endgame'){
+      // Development: minor pieces off the back rank, king castled or safe, no early king walk.
+      let d = s;
+      if (fx.piece === 'k' && !fx.castle) d -= 25;
+      if (fx.castle || fx.develops) d = Math.max(d, 85);
+      if (fx.piece === 'q' && moveNo <= 6 && !fx.captured) d -= 10;
+      set('development', Math.max(0, d));
+    }
+    const tactical = bestFx && (bestFx.mate || bestFx.forkTargets.length >= 2 || bestFx.pin || (bestFx.captured && PlayChess.grabGain(pos, bestMv) >= 100) ||
+                     (o.lines && o.lines[0] && o.lines[1] && PlayGrade.winProb(PlayGrade.toCp(o.lines[0].score)) - PlayGrade.winProb(PlayGrade.toCp(o.lines[1].score)) >= 12));
+    if (tactical) set('tactics', s);
+    const forcingLine = o.lines && o.lines[0] && o.lines[0].pv && o.lines[0].pv.length >= 5 && (g.complexity >= 0.45 || (typeof o.lines[0].score.mate === 'number'));
+    if (forcingLine) set('calculation', s);
+    if (threat) set('threats', threat.kind === 'mate' || PlayChess.hanging(after.board.slice(), white).some(h => h.sq === threat.target) ? Math.min(s, 30) : Math.max(s, 70));
+    if (threat || Rules.inCheck(pos, white) || before <= -150) set('defence', s);
+    if (!tactical && !threat && Math.abs(before) < 200 && g.complexity < 0.5 && phase !== 'endgame') set('positional', s);
+    if ((bestFx && (bestFx.check || bestFx.kingZone >= 3)) || (fx.kingZone >= 3 && before > -100)) set('attack', s);
+    if (before >= 200) set('conversion', s);
+    if (before <= -200) set('resourceful', s);
+    if (phase === 'endgame') set('endgame', s);
+    if (g.complexity >= 0.5) set('complexity', s);
+    set('safety', hangAfter.length && !(bestMv && PlayChess.sacrifice(pos, mv).isSacrifice && g.loss < 6) ? Math.min(s, 25) : Math.max(s, 60));
+    if (g.complexity < 0.4) set('concentration', g.grade === 'BLUNDER' || (g.grade === 'MISTAKE' && hangAfter.length) ? 0 : Math.max(s, 50));
+    if (moveNo >= 30) set('endurance', s);
+    if (o.clockStartMs){
+      const frac = o.clockLeftMs / o.clockStartMs;
+      let t = s;
+      if (frac < 0.1) t -= 15;
+      if (o.thinkMs != null && g.complexity >= 0.5 && o.thinkMs < 3000 && g.loss > 6) t -= 15;     // rushed a hard move
+      if (o.thinkMs != null && g.complexity < 0.3 && o.thinkMs > 0.15 * o.clockStartMs) t -= 10;   // spent too long on an easy one
+      set('time', Math.max(0, t));
+    }
+    if (o.prev && ['MISTAKE', 'BLUNDER', 'MISS'].indexOf(o.prev.grade) >= 0 && o.prev.ply === o.ply - 2) set('composure', s);
+    return { ply: o.ply, grade: g.grade, loss: g.loss, score: Math.round(s), tags, phase, cx: g.complexity, think: o.thinkMs || null };
+  }
+  /** Letter on Vidonyak's scale, from a skill's playing-strength estimate. */
+  const letter = elo => PLAY_LETTERS.find(x => elo < x[0])[1];
+  /**
+   * Aggregate the log into the report.
+   * @param {Object[]} moves  profile move records ({ tags, score, w (weight), undone, guarded, assisted, game })
+   * @param {Object[]} games  finished games ({ elo, result, user, accuracy, tc, moves })
+   */
+  function report(moves, games){
+    const recent = moves.slice(-1500);
+    const per = {};
+    PLAY_ABILITIES.forEach(a => per[a.id] = { sum: 0, w: 0, n: 0, low: 0 });
+    let all = 0, allW = 0;
+    recent.forEach((m, i) => {
+      const age = Math.pow(0.998, recent.length - 1 - i);          // newer moves count more
+      const w = (m.w == null ? 1 : m.w) * age;
+      all += m.score * w; allW += w;
+      Object.keys(m.tags || {}).forEach(k => { if (!per[k]) return; per[k].sum += m.tags[k] * w; per[k].w += w; per[k].n++; if (m.tags[k] < 40) per[k].low++; });
+    });
+    const overallAcc = allW ? all / allW : null;
+    const accElo = PlayGrade.perfElo(overallAcc);
+    // Results against the bots: a performance rating.
+    const rated = games.filter(x => x.elo !== 'max' && typeof x.elo === 'number').slice(0, 30);
+    let perf = null;
+    if (rated.length >= 3){
+      const pts = rated.reduce((a, x) => a + (x.result === '1/2-1/2' ? 0.5 : ((x.result === '1-0') === (x.user === 'w') ? 1 : 0)), 0);
+      const avg = rated.reduce((a, x) => a + x.elo, 0) / rated.length;
+      const p = Math.max(0.03, Math.min(0.97, pts / rated.length));
+      perf = Math.round(avg + 400 * Math.log10(p / (1 - p)));
+    }
+    const estimate = accElo == null ? perf : perf == null ? accElo : Math.round((accElo * 0.5 + perf * 0.5) / 25) * 25;
+    const skills = PLAY_ABILITIES.map(a => {
+      const p = per[a.id];
+      const acc = p.w ? p.sum / p.w : null;
+      const elo = acc == null ? null : PlayGrade.perfElo(acc);
+      const conf = p.n >= 40 ? 'high' : p.n >= 12 ? 'medium' : p.n >= 4 ? 'low' : 'none';
+      const thin = p.n < 3;
+      return Object.assign({}, a, { acc: acc == null || thin ? null : Math.round(acc), elo: thin ? null : elo, letter: elo == null || thin ? '–' : letter(elo), n: p.n,
+                                    conf: thin ? 'none' : conf, rel: thin || elo == null || accElo == null ? null : elo - accElo });
+    });
+    const known = skills.filter(x => x.conf !== 'none' && x.rel != null);
+    const weaknesses = known.filter(x => x.conf !== 'low' || x.n >= 8).sort((a, b) => a.rel - b.rel).slice(0, 3).filter(x => x.rel < 0);
+    const strengths = known.filter(x => x.conf !== 'low').sort((a, b) => b.rel - a.rel).slice(0, 3).filter(x => x.rel > 0);
+    // Time control: accuracy by clock.
+    const byTc = {};
+    games.forEach(x => { if (x.accuracy == null) return; const k = x.tc || 'none'; (byTc[k] = byTc[k] || []).push(x.accuracy); });
+    const tc = Object.keys(byTc).map(k => ({ tc: k, games: byTc[k].length, acc: Math.round(byTc[k].reduce((a, b) => a + b, 0) / byTc[k].length * 10) / 10 }));
+    let tcAdvice = null;
+    const none = tc.find(x => x.tc === 'none');
+    const clocked = tc.filter(x => x.tc !== 'none' && x.games >= 2).sort((a, b) => a.acc - b.acc);
+    if (none && clocked.length && none.acc - clocked[0].acc >= 6) tcAdvice = 'You are ' + Math.round(none.acc - clocked[0].acc) + ' points less accurate with a ' + clocked[0].tc + ' clock than without one. Play longer time controls (15+10 or 30+0) until the gap closes.';
+    else if (skills.find(x => x.id === 'time').conf !== 'none' && skills.find(x => x.id === 'time').rel < -150) tcAdvice = 'Your time use costs points: you rush complex moves or burn time on easy ones. Try 15+10 and use the increment.';
+    else if (!clocked.length) tcAdvice = 'No clocked games yet. Try 15+10 to see how your play holds up with a clock.';
+    else tcAdvice = 'Your accuracy holds up on the clock. You can try a faster control (' + (clocked[0].tc === '15+10' ? '10+5' : '5+3') + ').';
+    const undone = recent.filter(m => m.undone);
+    const caught = recent.filter(m => m.guarded);
+    const retries = recent.filter(m => m.retryOf != null);
+    const retryBetter = retries.filter(m => m.score > (m.retryFrom || 0));
+    const suggestBot = estimate == null ? 800 : Math.max(250, Math.min(2800, Math.round((estimate + 50) / 50) * 50));
+    return { moves: recent.length, games: games.length, overallAcc: overallAcc == null ? null : Math.round(overallAcc * 10) / 10, accElo, perf, estimate,
+             letter: estimate == null ? '–' : letter(estimate), provisional: recent.length < 60 || games.length < 3, skills, weaknesses, strengths, tc, tcAdvice,
+             undone: undone.length, undoneAcc: undone.length ? Math.round(undone.reduce((a, m) => a + m.score, 0) / undone.length) : null,
+             caught: caught.length, retries: retries.length, retryBetter: retryBetter.length, suggestBot };
+  }
+  return { tag, report, letter, score };
+})();
+</script>
+<script>
+"use strict";
+/* ============================================================================
+   SECTION 37 — PLAY SCREEN
+   Setup (opponent, guidance, skills, limits), the live game with its coach,
+   and the post-game review. The chess judgement is all in SECTION 36.
+   ========================================================================== */
+
+/* ---------------------------------------------------------- UCI engines
+   Two workers: the bot thinks on one while the coach grades on the other, so
+   feedback never waits for the opponent and the opponent never waits for it. */
+function UciEngine(label){ this.label = label; this.worker = null; this.ready = false; this.failed = false; this.booting = null; this.q = Promise.resolve(); this.cur = null; this.opts = {}; }
+UciEngine.prototype.boot = function(){
+  if (this.ready) return Promise.resolve(true);
+  if (this.failed) return Promise.resolve(false);
+  if (this.booting) return this.booting;
+  const self = this;
+  this.booting = (async function(){
+    for (const url of Engine.sources()){
+      const w = await new Promise(resolve => {
+        let wk;
+        try {
+          if (/^https?:/.test(url)){
+            const blob = new Blob(['importScripts(' + JSON.stringify(url) + ');'], { type: 'text/javascript' });
+            wk = new Worker(URL.createObjectURL(blob));
+          } else wk = new Worker(url);
+        } catch(e){ return resolve(null); }
+        let settled = false;
+        const done = ok => { if (settled) return; settled = true; if (!ok){ try { wk.terminate(); } catch(e){} } resolve(ok ? wk : null); };
+        const timer = setTimeout(() => done(false), 12000);
+        wk.onerror = () => { clearTimeout(timer); done(false); };
+        wk.onmessage = e => { const line = typeof e.data === 'string' ? e.data : (e.data && e.data.data) || ''; if (line.indexOf('uciok') > -1){ clearTimeout(timer); done(true); } };
+        wk.postMessage('uci');
+      });
+      if (w){
+        self.worker = w; self.ready = true;
+        w.onmessage = e => self._line(typeof e.data === 'string' ? e.data : (e.data && e.data.data) || '');
+        w.postMessage('setoption name UCI_AnalyseMode value false');
+        w.postMessage('isready');
+        return true;
+      }
+    }
+    self.failed = true; return false;
+  })();
+  return this.booting;
+};
+UciEngine.prototype._set = function(name, value){
+  if (this.opts[name] === String(value)) return;
+  this.opts[name] = String(value);
+  this.worker.postMessage('setoption name ' + name + ' value ' + value);
+};
+UciEngine.prototype._line = function(line){
+  const c = this.cur; if (!c || !line) return;
+  if (line.indexOf('info ') === 0 && line.indexOf(' pv ') > -1){
+    const mp = /\bmultipv (\d+)/.exec(line), dp = /\bdepth (\d+)/.exec(line);
+    const cp = /\bscore cp (-?\d+)/.exec(line), mt = /\bscore mate (-?\d+)/.exec(line), pv = /\bpv (.+)$/.exec(line);
+    if (!pv || (!cp && !mt)) return;
+    const k = mp ? +mp[1] : 1;
+    const moves = pv[1].trim().split(/\s+/);
+    c.lines[k] = { move: moves[0], pv: moves, depth: dp ? +dp[1] : 0, score: mt ? { mate: +mt[1] } : { cp: +cp[1] } };
+  } else if (line.indexOf('bestmove') === 0){
+    const best = line.split(/\s+/)[1];
+    clearTimeout(c.timer); this.cur = null;
+    const lines = Object.keys(c.lines).map(Number).sort((a, b) => a - b).map(k => c.lines[k]).filter(Boolean);
+    c.resolve({ best: best && best !== '(none)' ? best : null, lines });
+  }
+};
+/** Search a game position. `game` = { startFen, moves } (so the engine sees repetitions) or a pos. */
+UciEngine.prototype.search = function(game, o){
+  o = o || {};
+  const self = this;
+  const run = async function(){
+    if (!await self.boot()) return null;
+    if (o.isStale && o.isStale()) return null;
+    self._set('MultiPV', Math.max(1, o.multipv || 1));
+    if (o.limit){ self._set('UCI_LimitStrength', 'true'); self._set('UCI_Elo', o.limit.elo); if (o.limit.skill != null) self._set('Skill Level', o.limit.skill); }
+    else { self._set('UCI_LimitStrength', 'false'); self._set('Skill Level', 20); }
+    let posCmd;
+    if (game && game.startFen){
+      const n = o.ply == null ? game.moves.length : o.ply;
+      const ms = game.moves.slice(0, n).map(m => m.uci);
+      posCmd = 'position fen ' + game.startFen + (ms.length ? ' moves ' + ms.join(' ') : '');
+    } else posCmd = 'position fen ' + Rules.toFEN(game);
+    const go = ['go'];
+    if (o.depth) go.push('depth', o.depth);
+    if (o.nodes) go.push('nodes', o.nodes);
+    if (o.movetime) go.push('movetime', o.movetime);
+    if (go.length === 1) go.push('movetime', 800);
+    return new Promise(resolve => {
+      const c = { resolve, lines: {} };
+      c.timer = setTimeout(() => { if (self.cur === c){ try { self.worker.postMessage('stop'); } catch(e){} } }, (o.movetime || 3000) + 8000);
+      self.cur = c;
+      self.worker.postMessage(posCmd);
+      self.worker.postMessage(go.join(' '));
+    });
+  };
+  const p = this.q.then(run, run);
+  this.q = p.catch(() => null);
+  return p;
+};
+UciEngine.prototype.stop = function(){ if (this.cur && this.worker){ try { this.worker.postMessage('stop'); } catch(e){} } };
+
+const BotEngine = new UciEngine('bot');
+const CoachEngine = new UciEngine('coach');
+
+/* ------------------------------------------------------------- settings */
+const PlayPrefs = {
+  KEY: 'gambit.play.v1',
+  defaults(){
+    return { elo: 800, style: 'balanced', color: 'w', guidance: 3,
+             skills: { threatVision: true, quickHint: true, attack: true, defence: true, deepThinking: true, undo: true, intuition: true },
+             attrs: { calculation: 3, intuition: 3, focus: 3 }, focusMode: 'free', undoLimit: -1, assistLimit: -1,
+             time: 'none', guard: true, evalBar: true, conduct: true, coachBot: true, preset: 'learn' };
+  },
+  load(){
+    let s = null; try { s = JSON.parse(localStorage.getItem(this.KEY) || 'null'); } catch(e){}
+    const d = this.defaults();
+    if (!s) return d;
+    return Object.assign(d, s, { skills: Object.assign(d.skills, s.skills || {}), attrs: Object.assign(d.attrs, s.attrs || {}) });
+  },
+  save(s){ try { localStorage.setItem(this.KEY, JSON.stringify(s)); } catch(e){} },
+  history(){ try { return JSON.parse(localStorage.getItem('gambit.play.games') || '[]'); } catch(e){ return []; } },
+  addHistory(h){ const list = this.history(); list.unshift(h); try { localStorage.setItem('gambit.play.games', JSON.stringify(list.slice(0, 30))); } catch(e){} }
+};
+/* The player's ability log: every rated move, across games (localStorage). */
+const PlayStore = {
+  KEY: 'gambit.play.profile',
+  get(){ try { const v = JSON.parse(localStorage.getItem(this.KEY) || 'null'); if (v && v.moves) return v; } catch(e){} return { moves: [], games: [] }; },
+  put(v){ v.moves = v.moves.slice(-3000); v.games = v.games.slice(0, 200); try { localStorage.setItem(this.KEY, JSON.stringify(v)); } catch(e){} },
+  add(rec){ const v = this.get(); v.moves.push(rec); this.put(v); },
+  mark(gameId, fromPly, patch){ const v = this.get(); v.moves.forEach(m => { if (m.game === gameId && m.ply >= fromPly && !m.undone && !m.guarded) Object.assign(m, patch); }); this.put(v); },
+  game(g){ const v = this.get(); v.games.unshift(g); this.put(v); },
+  report(){ const v = this.get(); return PlayProfile.report(v.moves, v.games); },
+  clear(){ try { localStorage.removeItem(this.KEY); } catch(e){} }
+};
+const PLAY_PRESETS = {
+  learn:    { label: 'Learn',     blurb: 'Maximum guidance, every skill free, unlimited undo.',
+              set: { guidance: 5, focusMode: 'free', undoLimit: -1, assistLimit: -1, guard: true, evalBar: true, time: 'none' } },
+  guided:   { label: 'Guided',    blurb: 'A teacher at your side: better moves after mistakes, retries allowed.',
+              set: { guidance: 3, focusMode: 'free', undoLimit: -1, assistLimit: -1, guard: true, evalBar: false, time: 'none' } },
+  practice: { label: 'Practice',  blurb: 'Pawn & Passport rules: skills cost Focus, one undo, grades only.',
+              set: { guidance: 1, focusMode: 'focus', undoLimit: 1, assistLimit: -1, guard: false, evalBar: false, time: 'none' } },
+  real:     { label: 'Real game', blurb: 'No help, no undo, a clock. The review waits for the end.',
+              set: { guidance: 0, focusMode: 'focus', undoLimit: 0, assistLimit: 0, guard: false, evalBar: false, time: '10+5' } }
+};
+const PLAY_TIMES = ['none', '3+2', '5+3', '10+5', '15+10', '30+0'];
+
+/* ----------------------------------------------------------- setup view */
+const PlaySetup = { s: PlayPrefs.load() };
+function plSeg(act, options, current){
+  return '<div class="pl-seg">' + options.map(o => '<button class="' + (String(o[0]) === String(current) ? 'is-on' : '') + '" data-act="' + act + '" data-id="' + o[0] + '">' + o[1] + '</button>').join('') + '</div>';
+}
+function renderPlaySetup(){
+  if (PlaySetup.view === 'report') return renderPlayReport();
+  const s = PlaySetup.s;
+  const eloVal = s.elo === 'max' ? 2850 : s.elo;
+  const st = PLAY_STYLES[s.style];
+  const G = PLAY_GUIDANCE[s.guidance];
+  const sk = Object.keys(PLAY_SKILLS);
+  const hist = PlayPrefs.history();
+  const focusMax = PlaySkills.focusMax(s.attrs.focus);
+  let html = '';
+  html += '<h1 class="page-title">Play a bot</h1><p class="page-sub">A real game against a personality from 250 to full engine strength — with as much coaching as you want. Every move can be explained.</p>';
+  html += '<div class="pl-presets">' + Object.keys(PLAY_PRESETS).map(k => '<button class="pl-preset' + (s.preset === k ? ' is-on' : '') + '" data-act="pl-preset" data-id="' + k + '"><b>' + PLAY_PRESETS[k].label + '</b><span>' + PLAY_PRESETS[k].blurb + '</span></button>').join('') + '</div>';
+
+  html += '<div class="card pl-card"><div class="eyebrow">Opponent</div>' +
+    '<div class="pl-elo"><div class="pl-elo__num" id="plEloNum">' + (s.elo === 'max' ? 'MAX' : s.elo) + '</div><div class="pl-elo__lab" id="plEloLab">' + playEloLabel(s.elo) + '</div></div>' +
+    '<input type="range" class="pl-range" id="plElo" min="250" max="2850" step="50" value="' + eloVal + '" aria-label="Opponent Elo">' +
+    '<div class="pl-chips">' + [400, 800, 1200, 1600, 2000, 2400, 2800, 'max'].map(e => '<button class="pl-chip' + (String(s.elo) === String(e) ? ' is-on' : '') + '" data-act="pl-elo" data-id="' + e + '">' + (e === 'max' ? 'Max' : e) + '</button>').join('') + '</div>' +
+    '<p class="pl-note">Elo here means FIDE-style playing strength, measured against real games (P&P strength table). Max is Stockfish with no handicap.</p>' +
+    '<div class="pl-sub">Style</div><div class="pl-chips">' + Object.keys(PLAY_STYLES).map(k => '<button class="pl-chip' + (s.style === k ? ' is-on' : '') + '" data-act="pl-style" data-id="' + k + '">' + PLAY_STYLES[k].label + '</button>').join('') + '</div>' +
+    '<p class="pl-note">' + st.blurb + (s.elo === 'max' ? ' (At Max there is no personality: the engine plays its first choice.)' : '') + '</p>' +
+    '<div class="pl-sub">You play</div>' + plSeg('pl-color', [['w', 'White'], ['random', 'Random'], ['b', 'Black']], s.color) +
+    '</div>';
+
+  html += '<div class="card pl-card"><div class="eyebrow">Guidance</div>' +
+    '<div class="pl-steps">' + PLAY_GUIDANCE.map(g => '<button class="' + (g.id === s.guidance ? 'is-on' : '') + (g.id < s.guidance ? ' is-below' : '') + '" data-act="pl-guidance" data-id="' + g.id + '"><i></i><span>' + g.label + '</span></button>').join('') + '</div>' +
+    '<p class="pl-note"><b>' + G.label + ':</b> ' + G.blurb + '</p>' +
+    plToggle('pl-tog', 'guard', 'Blunder check', 'Asks before you play a move that throws the game away.', s.guard) +
+    plToggle('pl-tog', 'evalBar', 'Evaluation bar', 'The engine\'s score beside the board.', s.evalBar) +
+    plToggle('pl-tog', 'coachBot', 'Explain the opponent\'s moves', 'What their move does and what it threatens.', s.coachBot) +
+    '</div>';
+
+  html += '<div class="card pl-card"><div class="eyebrow">Skills</div>' +
+    '<div class="pl-skillgrid">' + sk.map(k => '<button class="pl-skill' + (s.skills[k] ? ' is-on' : '') + '" data-act="pl-skill" data-id="' + k + '"><b>' + PLAY_SKILLS[k].label + '</b><span>' + PLAY_SKILLS[k].blurb + '</span>' +
+      (PLAY_SKILLS[k].cost && s.focusMode === 'focus' ? '<em>' + PLAY_SKILLS[k].cost + ' Focus</em>' : '') + '</button>').join('') + '</div>' +
+    '<div class="pl-sub">Attributes</div>' +
+    plStepper('calculation', 'Calculation', 'Deep Thinking rolls and how far Attack, Defence and Deep Thinking search.', s.attrs.calculation) +
+    plStepper('intuition', 'Intuition', 'How often you sense what matters (' + Math.round((PLAY_INTUITION.base + PLAY_INTUITION.perPoint * s.attrs.intuition) * 100) + '%).', s.attrs.intuition) +
+    plStepper('focus', 'Focus', 'Focus pool ' + focusMax + ', and more back for strong moves.', s.attrs.focus) +
+    '</div>';
+
+  html += '<div class="card pl-card"><div class="eyebrow">Limits</div>' +
+    '<div class="pl-sub">Skill cost</div>' + plSeg('pl-focusmode', [['free', 'Free'], ['focus', 'Focus pool (' + focusMax + ')']], s.focusMode) +
+    '<div class="pl-sub">Undo per game</div>' + plSeg('pl-undo', [[-1, '∞'], [0, '0'], [1, '1'], [2, '2'], [3, '3'], [5, '5']], s.undoLimit) +
+    '<div class="pl-sub">Assists per game <small>(Quick Hint, Attack, Defence, Deep Thinking)</small></div>' + plSeg('pl-assist', [[-1, '∞'], [0, '0'], [3, '3'], [5, '5'], [10, '10']], s.assistLimit) +
+    '<div class="pl-sub">Clock</div>' + plSeg('pl-time', PLAY_TIMES.map(t => [t, t === 'none' ? 'None' : t]), s.time) +
+    plToggle('pl-tog', 'conduct', 'Bot may resign or offer a draw', 'Like a club player when the game is decided.', s.conduct) +
+    '</div>';
+
+  const rep = PlayStore.report();
+  html += '<button class="card pl-reportcard" data-act="pl-report"><div><div class="eyebrow">Your chess profile</div><b>' + (rep.estimate ? '~' + rep.estimate + ' · ' + rep.letter : 'Not enough games yet') + '</b>' +
+    '<span>' + (rep.weaknesses.length ? 'Work on: ' + rep.weaknesses.map(w => w.label).join(', ') : rep.moves + ' rated moves · 17 skills · C− to A+') + '</span></div>' + icon('chevronRight') + '</button>';
+  html += '<button class="btn btn--primary btn--wide pl-start" data-act="pl-start">' + icon('play') + 'Start game</button>';
+  if (!Engine.ready && location.protocol === 'file:') html += '<p class="pl-note" style="text-align:center">The engine needs an http origin (see README). Without it the bot and the coach cannot run.</p>';
+
+  if (hist.length){
+    html += '<div class="eyebrow" style="margin:22px 0 8px">Recent games</div><div class="card">' + hist.slice(0, 10).map((h, i) =>
+      '<button class="mrow2" data-act="pl-history" data-id="' + i + '"><div style="flex:1;text-align:left"><b>' + (h.result === '1-0' ? (h.user === 'w' ? 'Won' : 'Lost') : h.result === '0-1' ? (h.user === 'b' ? 'Won' : 'Lost') : 'Draw') +
+      '</b> vs ' + (h.elo === 'max' ? 'Max' : h.elo) + ' ' + (PLAY_STYLES[h.style] ? PLAY_STYLES[h.style].label : '') + '<div class="muted" style="font-size:12px">' + h.date + ' · ' + h.moves + ' moves · ' + h.reason + (h.accuracy != null ? ' · accuracy ' + h.accuracy + '%' : '') + '</div></div>' + icon('chevronRight') + '</button>').join('') + '</div>';
+  }
+  $('#playBody').innerHTML = html;
+  paintIcons($('#playBody'));
+}
+function plToggle(act, key, label, sub, on){
+  return '<button class="pl-toggle' + (on ? ' is-on' : '') + '" data-act="' + act + '" data-id="' + key + '"><span><b>' + label + '</b><small>' + sub + '</small></span><i></i></button>';
+}
+function plStepper(key, label, sub, v){
+  return '<div class="pl-stepper"><span><b>' + label + '</b><small>' + sub + '</small></span>' +
+    '<button data-act="pl-attr" data-id="' + key + ':-1" aria-label="Less ' + label + '">−</button><em>' + v + '</em><button data-act="pl-attr" data-id="' + key + ':1" aria-label="More ' + label + '">+</button></div>';
+}
+function renderPlayReport(){
+  const r = PlayStore.report();
+  const conf = { high: 'solid', medium: 'fair', low: 'early', none: 'not enough data' };
+  let h = '<button class="pl-back" data-act="pl-report-close">' + icon('chevronLeft') + ' Setup</button>';
+  h += '<h1 class="page-title">Your chess profile</h1><p class="page-sub">Built from every move you have made against the bots — including moves you undid, retried, or that the blunder check caught. Assisted moves count for a third.</p>';
+  if (!r.moves){ $('#playBody').innerHTML = h + '<div class="card pl-card"><p class="muted">Play a game first. The profile fills in move by move.</p></div>'; paintIcons($('#playBody')); return; }
+  h += '<div class="card pl-card pl-overall"><div><b>' + (r.estimate || '–') + '</b><span>estimated strength' + (r.provisional ? ' (provisional)' : '') + '</span></div><div><b>' + r.letter + '</b><span>overall grade</span></div><div><b>' + (r.overallAcc == null ? '–' : r.overallAcc + '%') + '</b><span>accuracy</span></div></div>';
+  h += '<p class="pl-note">From ' + r.moves + ' rated moves in ' + r.games + ' games' + (r.perf ? '; results alone say ~' + r.perf : '') + (r.accElo ? '; move quality alone ~' + r.accElo : '') + '. Next opponent: <b>' + r.suggestBot + '</b>.</p>';
+  if (r.weaknesses.length){
+    h += '<div class="eyebrow" style="margin:18px 0 8px">What to improve</div>' + r.weaknesses.map((w, i) =>
+      '<div class="card pl-card pl-weak"><div class="pl-weak__head"><b>' + (i + 1) + '. ' + w.label + '</b><em>' + w.letter + '</em></div><p class="muted">' + w.blurb + ' Here you play about <b>' + Math.abs(w.rel) + ' points below</b> your overall level (' + w.n + ' moves).</p><p class="pl-train">' + icon('target') + ' ' + w.train + '</p></div>').join('');
+  }
+  if (r.strengths.length) h += '<div class="eyebrow" style="margin:18px 0 8px">Strengths</div><div class="card pl-card">' + r.strengths.map(x => '<p class="muted"><b>' + x.label + '</b> (' + x.letter + ') — about ' + x.rel + ' points above your overall level.</p>').join('') + '</div>';
+  h += '<div class="eyebrow" style="margin:18px 0 8px">Time control</div><div class="card pl-card"><p class="muted">' + r.tcAdvice + '</p>' +
+    (r.tc.length ? '<div class="pl-tcs">' + r.tc.map(x => '<span><b>' + (x.tc === 'none' ? 'No clock' : x.tc) + '</b> ' + x.acc + '% · ' + x.games + 'g</span>').join('') + '</div>' : '') + '</div>';
+  h += '<div class="eyebrow" style="margin:18px 0 8px">The 17 skills</div><div class="card pl-card">' + r.skills.map(x =>
+    '<div class="pl-skillrow' + (x.conf === 'none' ? ' is-empty' : '') + '"><div><b>' + x.label + '</b>' + (x.src === 'vidonyak' ? '<sup title="Named by Roman Vidonyak">V</sup>' : '') + '<small>' + x.blurb + '</small></div>' +
+    '<div class="pl-skillrow__bar"><i style="width:' + (x.acc || 0) + '%"></i></div><em>' + x.letter + '</em><span>' + (x.elo ? '~' + x.elo : '') + ' · ' + conf[x.conf] + '</span></div>').join('') + '</div>';
+  h += '<div class="eyebrow" style="margin:18px 0 8px">Second chances</div><div class="card pl-card"><p class="muted">Undone moves: <b>' + r.undone + '</b>' + (r.undoneAcc != null ? ' (they averaged ' + r.undoneAcc + '/100)' : '') +
+    ' · Caught by the blunder check: <b>' + r.caught + '</b> · Retries that improved on the first try: <b>' + r.retryBetter + ' of ' + r.retries + '</b>.</p></div>';
+  h += '<p class="pl-note">Grades use Roman Vidonyak\'s C− … A+ scale (the coach of Javokhir Sindarov splits chess skill into 17 parts; skills marked V are ones he has named publicly — the rest of his list is not published, so the others are what an app can measure). Each grade is the playing strength your moves show in that skill: C− below 600, B 1450–1700, A+ 2300 and up.</p>' +
+       '<button class="btn btn--quiet btn--wide" data-act="pl-profile-clear" style="margin-top:12px">Reset profile</button>';
+  $('#playBody').innerHTML = h; paintIcons($('#playBody'));
+}
+RENDER.play = renderPlaySetup;
+
+/* ------------------------------------------------------------ the game */
+const Play = {
+  g: null, bot: null, s: null, board: null, gen: 0, mode: 'live',
+  analysis: [], pending: [], grades: [], overlay: { marks: {}, arrows: [] },
+  focus: 0, undos: 0, assists: 0, intu: { cooldown: 0 }, conduct: null,
+  clock: null, cursor: 0, waitingCoach: false, feedback: null, reviewing: false,
+
+  mount(){
+    if (this.board) return;
+    this.board = makeBoard();
+    this.board.mount($('#pgBoard'), $('#pgArrows'));
+    this.board.onMove = mv => this.userMove(mv);
+    window.addEventListener('resize', () => { if (this.active()) this.board.fit(); });
+  },
+  active(){ return $('#playGame').classList.contains('is-active'); },
+  open(){
+    $$('.screen').forEach(s => s.classList.remove('is-active'));
+    $('#lesson').classList.remove('is-active');
+    $('#playGame').classList.add('is-active');
+    $('#nav').classList.add('is-hidden');
+    current = 'play-game';
+    requestAnimationFrame(() => { this.board.fit(); this.board.render(); });
+  },
+  start(settings, from){
+    this.mount();
+    const s = this.s = JSON.parse(JSON.stringify(settings));
+    const user = s.color === 'random' ? (Math.random() < 0.5 ? 'w' : 'b') : s.color;
+    this.gen++;
+    this.g = PlayGame.create({ user });
+    this.bot = new PlayBot({ elo: s.elo, style: s.style, search: (game, o) => BotEngine.search(game, o) });
+    this.analysis = []; this.pending = []; this.grades = []; this.feedback = null; this.mode = 'live'; this.reviewing = false;
+    this.focus = s.focusMode === 'focus' ? PlaySkills.focusMax(s.attrs.focus) : Infinity;
+    this.undos = 0; this.assists = 0; this.intu = { cooldown: 0 }; this.conduct = PlayConduct.create();
+    this.offerFromBot = null; this.lastThreats = false;
+    this.gameId = Date.now().toString(36); this.lastRated = null; this.assistedThisMove = false; this.retryAt = {};
+    this.oppName = PLAY_STYLES[s.style].label + ' bot';
+    const tc = s.time !== 'none' ? s.time.split('+').map(Number) : null;
+    this.clock = tc ? { w: tc[0] * 60000, b: tc[0] * 60000, inc: tc[1] * 1000, running: null, t0: 0 } : null;
+    this.board.flip = user === 'b';
+    this.board.last = null; this.board.marks = {};
+    this.board.set(this.g.pos, user === 'b');
+    this.open();
+    this.say(user === 'w' ? 'You have White. Make your first move.' : 'You have Black. The bot opens.', null);
+    this.renderAll();
+    CoachEngine.boot(); BotEngine.boot().then(ok => { if (!ok) this.say('No engine found — the bot needs Stockfish. Open the app over http (see README).', 'warn'); });
+    this.next();
+  },
+  isUserTurn(){ return this.g && !this.g.result && this.g.pos.turn === this.g.user; },
+  ply(){ return this.g.moves.length; },
+
+  /* -------- turn flow */
+  next(){
+    if (this.g.result) return this.finish();
+    this.tickStart();
+    if (this.isUserTurn()) this.userTurn(); else this.botTurn();
+  },
+  userTurn(){
+    const gen = this.gen, ply = this.ply();
+    this.turnStart = Date.now();
+    this.board.interactive = true;
+    this.renderAll();
+    this.analyse(ply).then(a => {
+      if (gen !== this.gen || ply !== this.ply()) return;
+      this.afterAnalysis(ply, a);
+    });
+  },
+  afterAnalysis(ply, a){
+    const s = this.s;
+    // Grade the opponent's move (it needed this position's search).
+    if (ply > 0) this.grade(ply - 1);
+    // Passive Intuition.
+    if (s.skills.intuition && a && ply >= PLAY_INTUITION.minPly){
+      const hit = PlaySkills.intuition(this.g.pos, a.lines, s.attrs.intuition, this.intu);
+      if (hit){ hit.area.forEach(i => this.overlay.marks[i] = 'pl-area'); this.sense = hit.text; }
+    }
+    if (s.guidance >= 5 && a && a.lines[0]){
+      const mv = Rules.coerce(this.g.pos, a.lines[0].move);
+      this.overlay.arrows = [[mv.from, mv.to, 'green']];
+    }
+    this.renderAll();
+  },
+  async botTurn(){
+    const gen = this.gen;
+    this.board.interactive = false;
+    this.renderAll();
+    const t0 = Date.now();
+    const col = this.g.pos.turn;
+    const res = await this.bot.choose(this.g, { clockMs: this.clock ? this.clock[col] : null, incMs: this.clock ? this.clock.inc : 0 });
+    if (gen !== this.gen) return;
+    if (!res){ return; }
+    // Conduct, from the bot's own view.
+    if (this.s.conduct && res.extra && res.extra.eval && this.s.elo !== 'max'){
+      const kind = PlayConduct.step(this.conduct, { evalCp: PlayGrade.toCp(res.extra.eval), ply: this.ply(), phase: PlayChess.phase(this.g.pos.board), elo: this.s.elo });
+      if (kind === 'resign'){ this.g.result = this.g.user === 'w' ? '1-0' : '0-1'; this.g.reason = 'the bot resigned'; return this.finish(); }
+      if (kind){ PlayConduct.noted(this.conduct, kind, this.ply()); this.offerFromBot = kind; }
+    }
+    const wait = Math.max(0, (this.s.elo === 'max' ? 250 : 450) + Math.random() * 300 - (Date.now() - t0));
+    await new Promise(r => setTimeout(r, wait));
+    if (gen !== this.gen) return;
+    this.commit(res.mv, { bot: res });
+  },
+  commit(mv, meta){
+    const gen = this.gen;
+    const before = this.g.pos;
+    this.tickStop();
+    this.board.interactive = false;
+    this.board.pos = before;
+    this.board.play(mv, () => {
+      if (gen !== this.gen) return;
+      const rec = PlayGame.play(this.g, mv);
+      this.board.set(this.g.pos);
+      this.board.last = { from: mv.from, to: mv.to };
+      this.overlay = { marks: {}, arrows: [] }; this.sense = null;
+      PlaySound.move(rec);
+      if (meta && meta.bot){
+        rec.botReason = meta.bot.reason;
+        if (this.s.coachBot && this.s.guidance >= 2){
+          const about = PlayCoach.aboutOpponent(before, mv);
+          this.botNote = about.text;
+          if (this.s.guidance >= 3 && about.hangs.length) about.hangs.slice(0, 2).forEach(h => this.overlay.marks[h.sq] = 'pl-danger');
+        } else this.botNote = null;
+        if (this.offerFromBot){ const k = this.offerFromBot; this.offerFromBot = null; setTimeout(() => this.botOffersDraw(k), 400); }
+      } else this.botNote = null;
+      if (this.s.guidance >= 5 || this.lastThreats) this.showThreats(false);
+      this.renderAll();
+      this.next();
+    });
+  },
+
+  /* -------- the player's move */
+  async userMove(mv){
+    if (!this.isUserTurn()) return;
+    const pos = this.g.pos;
+    const piece = pos.board[mv.from];
+    if (piece && piece.toLowerCase() === 'p' && (Rules.rank(mv.to) === 0 || Rules.rank(mv.to) === 7) && !mv.promo){
+      return this.askPromotion(mv);
+    }
+    const gen = this.gen, ply = this.ply();
+    if (this.s.guard && this.s.guidance >= 1){
+      this.board.interactive = false;
+      this.say('Checking your move…', 'think');
+      const grade = await this.previewGrade(ply, mv);
+      if (gen !== this.gen) return;
+      const live = grade && (grade.grade === 'MISS' ? grade.live : grade.grade);
+      if (grade && (live === 'BLUNDER' || (this.s.guidance >= 5 && live === 'MISTAKE'))){
+        this.board.interactive = true;
+        this.board.render();
+        return this.guardSheet(mv, grade);
+      }
+    }
+    this.commitUser(mv);
+  },
+  commitUser(mv){
+    const gen = this.gen, ply = this.ply();
+    const pauseOnMistake = this.s.guidance >= 3;
+    const meta = { thinkMs: this.turnStart ? Date.now() - this.turnStart : null, assisted: this.assistedThisMove,
+                   clockLeftMs: this.clock ? this.clock[this.g.user] - (this.clock.running ? Date.now() - this.clock.t0 : 0) : null,
+                   clockStartMs: this.clock ? +this.s.time.split('+')[0] * 60000 : null };
+    this.assistedThisMove = false;
+    this.commitHold = pauseOnMistake;      // next() waits for the grade before the bot replies
+    this.tickStop();
+    this.board.interactive = false;
+    const before = this.g.pos;
+    this.board.play(mv, () => {
+      if (gen !== this.gen) return;
+      const rec = PlayGame.play(this.g, mv);
+      this.board.set(this.g.pos); this.board.last = { from: mv.from, to: mv.to };
+      this.overlay = { marks: {}, arrows: [] }; this.sense = null; this.botNote = null;
+      PlaySound.move(rec);
+      if (this.clock){ this.clock[before.turn] += this.clock.inc; }
+      this.renderAll();
+      const rate = () => { const gr = this.grade(ply); if (gr) this.rate(ply, gr, meta); return gr; };
+      if (this.s.guidance === 0 && !pauseOnMistake){ this.analyse(ply + 1).then(() => { if (gen === this.gen) rate(); }); return this.next(); }
+      this.say('…', 'think');
+      this.analyse(ply + 1).then(() => {
+        if (gen !== this.gen) return;
+        const gr = rate();
+        if (gr && this.s.focusMode === 'focus' && !meta.assisted){ this.focus = Math.min(PlaySkills.focusMax(this.s.attrs.focus), this.focus + PlaySkills.regen(gr.grade, this.s.attrs.focus)); }
+        this.feedback = ply;
+        this.renderAll();
+        const bad = gr && ['MISTAKE', 'BLUNDER', 'MISS'].indexOf(gr.grade) >= 0;
+        if (pauseOnMistake && bad && !this.g.result){ this.held = true; this.renderAll(); return; }
+        if (pauseOnMistake) this.next();
+      });
+      if (!pauseOnMistake) this.next();
+    });
+  },
+  continueGame(){ if (!this.held) return; this.held = false; this.renderAll(); this.next(); },
+  /** Put one of the player's moves into the ability log. */
+  rate(ply, gr, meta, extra){
+    const g = this.g;
+    const m = g.moves[ply] || {};
+    const pos = Rules.parse(g.fens[ply]);
+    const mv = extra && extra.mv ? extra.mv : { from: m.from, to: m.to, promo: m.promo || undefined };
+    const rec = PlayProfile.tag({ pos, mv, grade: gr, lines: (this.analysis[ply] || {}).lines, ply, prev: this.lastRated,
+                                  thinkMs: meta && meta.thinkMs, clockLeftMs: meta && meta.clockLeftMs, clockStartMs: meta && meta.clockStartMs,
+                                  book: gr.grade === 'BOOK' });
+    if (!rec) return;
+    rec.game = this.gameId; rec.t = Date.now(); rec.tc = this.s.time; rec.opp = this.s.elo;
+    rec.san = extra && extra.san ? extra.san : m.san;
+    if (meta && meta.assisted){ rec.assisted = true; rec.w = 1 / 3; }
+    if (extra && extra.guarded){ rec.guarded = true; }
+    if (this.retryAt[ply] != null){ rec.retryOf = ply; rec.retryFrom = this.retryAt[ply]; delete this.retryAt[ply]; }
+    PlayStore.add(rec);
+    if (!(extra && extra.guarded)) this.lastRated = { ply, grade: gr.grade, score: rec.score };
+  },
+  /** Grade a move before it is played (blunder check), using the coach. */
+  async previewGrade(ply, mv){
+    const a = await this.analyse(ply);
+    if (!a) return null;
+    const uci = PlayGame.uci(mv);
+    const inPool = a.lines.find(l => l.move.slice(0, 4) === uci.slice(0, 4));
+    let played;
+    if (inPool) played = inPool.score;
+    else {
+      const tmp = { startFen: this.g.startFen, moves: this.g.moves.concat([{ uci }]) };
+      const after = Rules.apply(this.g.pos, mv);
+      if (!Rules.allMoves(after).length) played = Rules.inCheck(after, after.turn === 'w') ? { mate: 1 } : { cp: 0 };
+      else { const r = await CoachEngine.search(tmp, { multipv: 1, depth: 11, movetime: 500 }); played = r && r.lines[0] ? PlayGrade.flip(r.lines[0].score) : null; }
+    }
+    if (!played) return null;
+    const g = PlayGrade.classify({ pos: this.g.pos, mv, lines: a.lines, played });
+    g._after = null;
+    return g;
+  },
+
+  /* -------- coach analysis per position */
+  analyse(ply){
+    if (this.analysis[ply]) return Promise.resolve(this.analysis[ply]);
+    if (this.pending[ply]) return this.pending[ply];
+    const gen = this.gen, g = this.g;
+    const pos = Rules.parse(g.fens[ply]);
+    if (!Rules.allMoves(pos).length){
+      const a = { lines: [], terminal: Rules.inCheck(pos, pos.turn === 'w') ? 'mate' : 'stalemate' };
+      this.analysis[ply] = a; return Promise.resolve(a);
+    }
+    const deep = this.reviewing ? { depth: 13, movetime: 900 } : { depth: 12, movetime: 650 };
+    const p = CoachEngine.search(g, Object.assign({ multipv: this.s && this.s.guidance >= 5 ? 4 : 3, ply }, deep)).then(r => {
+      delete this.pending[ply];
+      if (gen !== this.gen || !r) return null;
+      const a = { lines: r.lines.filter(l => l && l.move) };
+      this.analysis[ply] = a;
+      if (this.isUserTurn() && ply === this.ply()) this.renderEval();
+      return a;
+    });
+    this.pending[ply] = p;
+    return p;
+  },
+  /** Grade move `ply` from the searches of the positions before and after it. */
+  grade(ply){
+    if (this.grades[ply]) return this.grades[ply];
+    const a = this.analysis[ply], b = this.analysis[ply + 1];
+    if (!a || !b) return null;
+    const g = this.g, m = g.moves[ply];
+    const pos = Rules.parse(g.fens[ply]);
+    const mv = { from: m.from, to: m.to, promo: m.promo || undefined };
+    let played;
+    if (b.terminal === 'mate') played = { mate: 1 };
+    else if (b.terminal === 'stalemate') played = { cp: 0 };
+    else if (b.lines[0]) played = PlayGrade.flip(b.lines[0].score);
+    else return null;
+    if (g.result && g.reason !== 'checkmate' && g.result === '1/2-1/2' && ply === g.moves.length - 1) played = { cp: 0 };
+    const book = g.startFen === Rules.START && ply < 30 && !!Book.byPath(PlayGame.path(g, ply + 1));
+    const gr = PlayGrade.classify({ pos, mv, lines: a.lines, played, book });
+    const fullmove = Math.floor(ply / 2) + 1 + (g.startFen.split(' ')[1] === 'b' ? 0 : 0);
+    gr.explain = PlayCoach.explain({ pos, mv, san: m.san, grade: gr, lines: a.lines, after: b, fullmove: +(g.startFen.split(' ')[5] || 1) + Math.floor((ply + (g.startFen.split(' ')[1] === 'b' ? 1 : 0)) / 2) });
+    gr.ply = ply; gr.san = m.san; gr.color = m.color;
+    this.grades[ply] = gr;
+    return gr;
+  },
+
+  /* -------- the end */
+  finish(){
+    this.tickStop();
+    this.board.interactive = false;
+    this.held = false;
+    const g = this.g;
+    const win = (g.result === '1-0' && g.user === 'w') || (g.result === '0-1' && g.user === 'b');
+    const draw = g.result === '1/2-1/2';
+    this.resultText = (draw ? 'Draw' : win ? 'You won' : 'You lost') + ' — ' + g.reason;
+    PlayPrefs.addHistory({ date: new Date().toISOString().slice(0, 10), elo: this.s.elo, style: this.s.style, user: g.user, result: g.result,
+                           reason: g.reason, moves: Math.ceil(g.moves.length / 2), pgn: this.pgn(), settings: this.s, startFen: g.startFen,
+                           ucis: g.moves.map(m => m.uci), accuracy: this.accuracyOf(g.user) });
+    PlayStore.game({ id: this.gameId, date: new Date().toISOString().slice(0, 10), elo: this.s.elo, style: this.s.style, user: g.user, result: g.result,
+                     reason: g.reason, tc: this.s.time, moves: Math.ceil(g.moves.length / 2), accuracy: this.accuracyOf(g.user), undos: this.undos, assists: this.assists });
+    this.renderAll();
+    // Finish grading what is already searched, then offer the review.
+    if (g.moves.length) this.analyse(g.moves.length).then(() => { this.grade(g.moves.length - 1); this.renderAll(); });
+    setTimeout(() => this.resultSheet(win, draw), 500);
+  },
+  resultSheet(win, draw){
+    Sheet.open('<div class="pl-result ' + (win ? 'is-win' : draw ? 'is-draw' : 'is-loss') + '"><div class="pl-result__big">' + (win ? 'Victory' : draw ? 'Draw' : 'Defeat') + '</div>' +
+      '<div class="muted">' + this.g.reason + ' · ' + Math.ceil(this.g.moves.length / 2) + ' moves</div></div>' +
+      '<div class="sheet__buttons"><button class="btn btn--primary" data-act="pl-review">' + icon('bulb') + 'Review game</button>' +
+      '<button class="btn btn--ghost" data-act="pl-again">' + icon('refresh') + 'Play again</button></div>' +
+      '<div class="sheet__buttons"><button class="btn btn--quiet" data-act="pl-pgn">Copy PGN</button><button class="btn btn--quiet" data-act="pl-report">Your report</button></div>' +
+      '<button class="btn btn--quiet btn--wide" style="margin-top:10px" data-act="pl-exit">Back to setup</button>', 'play-result');
+  },
+  accuracyOf(color){
+    const losses = this.grades.filter(x => x && x.color === color && x.grade !== 'FORCED').map(x => x.loss);
+    return PlayGrade.accuracy(losses);
+  },
+  pgn(){
+    const me = 'You', bot = (this.s.elo === 'max' ? 'Stockfish (max)' : this.oppName + ' ' + this.s.elo);
+    return PlayGame.pgn(this.g, { White: this.g.user === 'w' ? me : bot, Black: this.g.user === 'b' ? me : bot });
+  },
+
+  /* -------- review */
+  async review(){
+    Sheet.close();
+    this.mode = 'review'; this.reviewing = true; this.held = false;
+    this.cursor = this.g.moves.length;
+    this.renderAll();
+    const gen = this.gen, n = this.g.moves.length;
+    for (let i = 0; i <= n; i++){
+      if (gen !== this.gen) return;
+      await this.analyse(i);
+      if (i > 0) this.grade(i - 1);
+      this.reviewProgress = Math.round(i / n * 100);
+      if (i % 2 === 0 || i === n) this.renderAll();
+    }
+    this.reviewProgress = 100;
+    this.renderAll();
+  },
+  goto(ply){
+    const n = this.g.moves.length;
+    this.cursor = Math.max(0, Math.min(n, ply));
+    const pos = Rules.parse(this.g.fens[this.cursor]);
+    const m = this.g.moves[this.cursor - 1];
+    this.board.set(pos);
+    this.board.last = m ? { from: m.from, to: m.to } : null;
+    this.overlay = { marks: {}, arrows: [] };
+    const gr = this.grades[this.cursor - 1];
+    if (gr && gr.bestMove && !gr.isBest && ['BOOK', 'FORCED'].indexOf(gr.grade) < 0){
+      const bm = Rules.coerce(Rules.parse(this.g.fens[this.cursor - 1]), gr.bestMove);
+      this.overlay.arrows.push([bm.from, bm.to, 'green']);
+    }
+    this.renderAll();
+  },
+
+  /* -------- skills */
+  canUse(key){
+    const s = this.s;
+    if (!s.skills[key]) return { ok: false, why: 'Turned off in setup.' };
+    if (this.mode !== 'live') return { ok: false, why: 'Game over.' };
+    if (key === 'undo'){
+      if (!this.g.moves.some(m => m.color === this.g.user)) return { ok: false, why: 'Nothing to undo yet.' };
+      if (s.undoLimit >= 0 && this.undos >= s.undoLimit) return { ok: false, why: 'No undos left this game.' };
+    } else {
+      if (!this.isUserTurn() && key !== 'threatVision') return { ok: false, why: 'Wait for your turn.' };
+      if (key !== 'threatVision' && s.assistLimit >= 0 && this.assists >= s.assistLimit) return { ok: false, why: 'No assists left this game.' };
+    }
+    if (s.focusMode === 'focus' && this.focus < PLAY_SKILLS[key].cost) return { ok: false, why: 'Not enough Focus (' + PLAY_SKILLS[key].cost + ' needed).' };
+    return { ok: true };
+  },
+  pay(key){
+    if (this.s.focusMode === 'focus') this.focus -= PLAY_SKILLS[key].cost;
+    if (key !== 'undo' && key !== 'threatVision') this.assists++;
+    if (key !== 'threatVision' && key !== 'undo') this.assistedThisMove = true;
+  },
+  async useSkill(key){
+    const c = this.canUse(key);
+    if (!c.ok){ toast(c.why); return; }
+    const gen = this.gen, ply = this.ply(), pos = this.g.pos, calc = this.s.attrs.calculation;
+    if (key === 'threatVision'){ this.pay(key); this.showThreats(true); this.lastThreats = true; return this.renderAll(); }
+    if (key === 'undo'){ this.pay(key); this.undos++; return this.takeBack(); }
+    if (key === 'quickHint'){
+      this.pay(key);
+      const a = await this.analyse(ply); if (gen !== this.gen || ply !== this.ply()) return;
+      const h = PlaySkills.quickHint(pos, a && a.lines);
+      if (!h) return toast('Nothing to point at.');
+      this.overlay.marks[h.square] = 'pl-hint';
+      this.say(h.text, 'skill');
+      return this.renderAll();
+    }
+    const sr = byFrom(PLAY_CALC.search, calc);
+    this.pay(key);
+    this.say((key === 'deepThinking' ? 'Thinking deeply' : key === 'attack' ? 'Looking for attacking ideas' : 'Looking for defensive moves') + '…', 'think');
+    const extra = key === 'deepThinking' ? 0 : 3;
+    const r = await CoachEngine.search(this.g, { multipv: sr.multiPv + extra, depth: sr.depth, movetime: sr.movetime });
+    if (gen !== this.gen || ply !== this.ply()) return;
+    const lines = r ? r.lines : [];
+    const col = { green: 'green', purple: 'blue', gold: 'red' };
+    if (key === 'deepThinking'){
+      const rolls = PlaySkills.deepThinking(pos, lines, calc);
+      const shown = rolls.filter(x => x.quality);
+      this.overlay.arrows = shown.map(x => { const m = Rules.coerce(pos, x.uci); return [m.from, m.to, x.quality === 'green' ? 'green' : 'blue']; });
+      this.say(rolls.map(x => x.quality ? '<span class="pl-q pl-q--' + x.quality + '">' + x.quality + '</span> ' + PlayCoach.numbered(pos, x.line, this.fullmove()) + ' <small>(' + PlayCoach.evalText(x.score) + ')</small>'
+                                        : '<span class="pl-q">miss</span> roll ' + x.rank + ' failed').join('<br>'), 'skill');
+      return this.renderAll();
+    }
+    const ideas = PlaySkills.ideas(pos, lines, key);
+    if (!ideas.length){
+      if (this.s.focusMode === 'focus') this.focus += Math.round(PLAY_SKILLS[key].cost * 0.75);
+      this.say('No real ' + (key === 'attack' ? 'attacking' : 'defensive') + ' idea here. (Most of the cost refunded.)', 'skill');
+      return this.renderAll();
+    }
+    this.overlay.arrows = ideas.map(x => [x.mv.from, x.mv.to, key === 'attack' ? 'red' : 'blue']);
+    this.say(ideas.map(x => '<b>' + PlayCoach.numbered(pos, x.line, this.fullmove()) + '</b> — ' + x.why.join(', ')).join('<br>'), 'skill');
+    this.renderAll();
+  },
+  fullmove(){ return +(this.g.startFen.split(' ')[5] || 1) + Math.floor((this.ply() + (this.g.startFen.split(' ')[1] === 'b' ? 1 : 0)) / 2); },
+  showThreats(announce){
+    const t = PlaySkills.threats(this.g.pos.turn === this.g.user ? this.g.pos : this.g.pos);
+    const meWhite = this.g.user === 'w';
+    const pos = this.g.pos;
+    const map = pos.turn === this.g.user ? t : { squares: PlayChess.attackMap(pos.board, !meWhite), mine: [], hanging: PlayChess.hanging(pos.board.slice(), meWhite).map(h => h.sq) };
+    map.squares.forEach(i => { if (!this.overlay.marks[i]) this.overlay.marks[i] = 'pl-att'; });
+    (map.mine || []).forEach(i => this.overlay.marks[i] = 'pl-att pl-ring');
+    map.hanging.forEach(i => this.overlay.marks[i] = 'pl-danger');
+    if (announce) this.say(map.hanging.length ? 'Red squares are attacked. Your piece on ' + map.hanging.map(Rules.name).join(', ') + ' is not safe.' : 'Red squares are attacked. Nothing of yours is hanging.', 'skill');
+  },
+  takeBack(){
+    this.gen++;
+    BotEngine.stop();
+    this.held = false;
+    const g = this.g;
+    const undoneFrom = (() => { let n = g.moves.length - 1; while (n >= 0 && g.moves[n].color !== g.user) n--; return n; })();
+    if (undoneFrom >= 0){
+      PlayStore.mark(this.gameId, undoneFrom, { undone: true });
+      const last = this.grades[undoneFrom];
+      if (last) this.retryAt[undoneFrom] = Math.round(PlayProfile.score(last.loss));
+    }
+    // Back to the last position where it was the player's move.
+    do { const m = PlayGame.undo(g); if (!m) break; this.analysis.length = Math.min(this.analysis.length, g.moves.length + 1); this.grades.length = Math.min(this.grades.length, g.moves.length); }
+    while (g.moves.length && g.pos.turn !== g.user);
+    if (g.pos.turn !== g.user && !g.moves.length){ /* user is Black at the start: let the bot open again */ }
+    this.pending = [];
+    this.feedback = null; this.botNote = null; this.overlay = { marks: {}, arrows: [] };
+    this.board.set(g.pos); this.board.last = g.moves.length ? { from: g.moves[g.moves.length - 1].from, to: g.moves[g.moves.length - 1].to } : null;
+    this.say('Taken back. Your move.', null);
+    this.renderAll();
+    this.next();
+  },
+  resign(){ if (this.mode !== 'live' || this.g.result) return; this.gen++; BotEngine.stop(); this.g.result = this.g.user === 'w' ? '0-1' : '1-0'; this.g.reason = 'you resigned'; Sheet.close(); this.finish(); },
+  async offerDraw(){
+    if (this.mode !== 'live' || this.g.result) return;
+    const a = this.analysis[this.ply()] || await this.analyse(this.ply());
+    const cpUser = a && a.lines[0] ? PlayGrade.toCp(a.lines[0].score) * (this.isUserTurn() ? 1 : -1) : 0;
+    // The bot accepts when it is worse, or level late in the game.
+    const accept = this.s.elo !== 'max' && (cpUser >= 150 || (Math.abs(cpUser) <= 40 && this.ply() >= 60));
+    if (accept){ this.gen++; BotEngine.stop(); this.g.result = '1/2-1/2'; this.g.reason = 'draw agreed'; this.finish(); }
+    else toast('The bot declines the draw.');
+  },
+  botOffersDraw(kind){
+    if (this.g.result || this.mode !== 'live') return;
+    Sheet.open('<div class="eyebrow">Draw offer</div><p class="muted" style="margin:8px 0 4px">' + (kind === 'fair' ? 'The bot offers a draw: the ending looks level.' : 'The bot offers a draw.') +
+      (this.s.guidance >= 3 ? ' <b>Coach:</b> ' + (kind === 'bluff' ? 'you are clearly better — play on.' : 'it really is level; a draw is fair.') : '') + '</p>' +
+      '<div class="sheet__buttons"><button class="btn btn--primary" data-act="pl-draw-accept">Accept</button><button class="btn btn--ghost" data-act="pl-draw-decline">Play on</button></div>', 'play-offer');
+  },
+
+  /* -------- clocks */
+  tickStart(){
+    if (!this.clock || this.g.result) return;
+    this.clock.running = this.g.pos.turn; this.clock.t0 = Date.now();
+    clearInterval(this.clock.iv);
+    this.clock.iv = setInterval(() => {
+      if (!this.clock.running) return;
+      const c = this.clock.running, left = this.clock[c] - (Date.now() - this.clock.t0);
+      if (left <= 0){
+        this.clock[c] = 0; this.tickStop(); this.gen++; BotEngine.stop();
+        const other = c === 'w' ? 'b' : 'w';
+        const otherMat = this.g.pos.board.filter(p => p && p.toLowerCase() !== 'k' && PlayChess.isW(p) === (other === 'w'));
+        const cannotMate = !otherMat.length || (otherMat.length === 1 && 'nNbB'.indexOf(otherMat[0]) >= 0);
+        this.g.result = cannotMate ? '1/2-1/2' : (c === 'w' ? '0-1' : '1-0');
+        this.g.reason = cannotMate ? 'time out vs insufficient material' : (c === this.g.user ? 'you lost on time' : 'the bot lost on time');
+        return this.finish();
+      }
+      this.renderClocks(left);
+    }, 200);
+  },
+  tickStop(){
+    if (!this.clock || !this.clock.running) return;
+    const c = this.clock.running;
+    this.clock[c] -= Date.now() - this.clock.t0;
+    if (c !== this.g.user) this.clock[c] += this.clock.inc;
+    this.clock.running = null; clearInterval(this.clock.iv);
+  },
+  exit(){
+    this.gen++; BotEngine.stop(); this.tickStop();
+    if (this.clock) clearInterval(this.clock.iv);
+    $('#playGame').classList.remove('is-active');
+    Sheet.close();
+    show('play');
+  },
+
+  /* -------- rendering */
+  say(html, kind){ this.coachLine = { html, kind }; this.renderCoach(); },
+  renderAll(){
+    if (!this.g) return;
+    const s = this.s, g = this.g, live = this.mode === 'live';
+    const me = g.user, opp = me === 'w' ? 'b' : 'w';
+    $('#pgTitle').textContent = live ? (s.elo === 'max' ? 'Stockfish · Max' : this.oppName + ' · ' + s.elo) : 'Game review';
+    $('#pgSub').textContent = live ? (g.result ? this.resultText : (this.isUserTurn() ? 'Your move' : 'Bot is thinking…')) : (this.resultText || '');
+    // Overlays.
+    this.board.marks = Object.assign({}, this.overlay.marks);
+    this.board.render();
+    this.board.arrows(this.overlay.arrows);
+    // Strips.
+    const capd = (color) => {
+      const lost = { p: 8, n: 2, b: 2, r: 2, q: 1 };
+      const pos = live ? g.pos : Rules.parse(g.fens[this.cursor]);
+      pos.board.forEach(p => { if (p && PlayChess.isW(p) === (color === 'w') && lost[p.toLowerCase()] != null) lost[p.toLowerCase()]--; });
+      let h = ''; ['q', 'r', 'b', 'n', 'p'].forEach(t => { for (let i = 0; i < Math.max(0, lost[t]); i++) h += '<i>' + miniPiece(color === 'w' ? t.toUpperCase() : t) + '</i>'; });
+      return h;
+    };
+    $('#pgOppName').textContent = s.elo === 'max' ? 'Stockfish' : this.oppName + ' (' + s.elo + ')';
+    $('#pgOppCap').innerHTML = capd(me);
+    $('#pgMeCap').innerHTML = capd(opp);
+    const fmax = PlaySkills.focusMax(s.attrs.focus);
+    $('#pgFocus').innerHTML = s.focusMode === 'focus' ? '<span>Focus</span><b><i style="width:' + Math.round(this.focus / fmax * 100) + '%"></i></b><em>' + Math.round(this.focus) + '</em>' : '';
+    this.renderClocks();
+    this.renderEval();
+    this.renderCoach();
+    this.renderSkills();
+    this.renderMoves();
+    this.renderActions();
+    paintIcons($('#playGame'));
+  },
+  renderClocks(){
+    const c = this.clock, me = this.g.user, opp = me === 'w' ? 'b' : 'w';
+    const fmt = ms => { ms = Math.max(0, ms); const s = Math.ceil(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+    const val = col => !c ? '' : fmt(c.running === col ? c[col] - (Date.now() - c.t0) : c[col]);
+    $('#pgOppClock').textContent = val(opp); $('#pgMeClock').textContent = val(me);
+    $('#pgOppClock').classList.toggle('is-on', !!c && c.running === opp);
+    $('#pgMeClock').classList.toggle('is-on', !!c && c.running === me);
+  },
+  renderEval(){
+    const el = $('#pgEval');
+    const show = this.mode === 'review' || (this.s.evalBar && this.s.guidance >= 1) || this.s.guidance >= 4;
+    el.style.display = show ? '' : 'none';
+    if (!show) return;
+    const ply = this.mode === 'review' ? this.cursor : this.ply();
+    const a = this.analysis[ply];
+    if (!a) return;
+    const pos = Rules.parse(this.g.fens[ply]);
+    let score = a.terminal === 'mate' ? { mate: -0.5 } : a.terminal ? { cp: 0 } : a.lines[0] ? a.lines[0].score : null;
+    if (!score) return;
+    const white = pos.turn === 'w' ? score : PlayGrade.flip(score);
+    const cp = a.terminal === 'mate' ? (pos.turn === 'w' ? -3000 : 3000) : PlayGrade.toCp(white);
+    const w = PlayGrade.winProb(cp);
+    const pct = this.g.user === 'w' ? w : 100 - w;
+    el.querySelector('i').style.width = pct + '%';
+    el.querySelector('span').textContent = a.terminal === 'mate' ? '#' : (typeof white.mate === 'number' ? '#' + (white.mate > 0 ? '' : '−') + Math.abs(white.mate) : PlayCoach.evalText(white).replace('mate in ', '#'));
+  },
+  renderCoach(){
+    const box = $('#pgCoach'); if (!box || !this.g) return;
+    const s = this.s;
+    let html = '';
+    if (this.mode === 'review'){
+      const gr = this.grades[this.cursor - 1];
+      if (this.reviewProgress < 100) html += '<div class="pl-progress"><b style="width:' + (this.reviewProgress || 0) + '%"></b><span>Analysing ' + (this.reviewProgress || 0) + '%</span></div>';
+      if (!this.cursor) html += this.summaryHTML();
+      else if (gr) html += this.gradeCard(gr, true);
+      else html += '<p class="muted">' + this.g.moves[this.cursor - 1].san + ' — analysing…</p>';
+      box.innerHTML = html; paintIcons(box); return;
+    }
+    const fbGrade = this.feedback != null ? this.grades[this.feedback] : null;
+    if (fbGrade && s.guidance >= 1) html += this.gradeCard(fbGrade, false);
+    if (this.botNote && this.isUserTurn()) html += '<div class="pl-line pl-line--bot">' + icon('user') + '<span>' + this.botNote + '</span></div>';
+    if (this.sense && this.isUserTurn()) html += '<div class="pl-line pl-line--sense">' + icon('bulb') + '<span><b>Intuition:</b> ' + this.sense + '</span></div>';
+    if (s.guidance >= 5 && this.isUserTurn()){
+      const a = this.analysis[this.ply()];
+      if (a && a.lines.length){
+        html += '<div class="pl-top"><span>Engine</span>' + a.lines.slice(0, 3).map((l, i) => {
+          const m = Rules.coerce(this.g.pos, l.move); const pov = l.score;
+          return '<button data-act="pl-arrow" data-id="' + l.move + '"><b>' + Rules.san(this.g.pos, m) + '</b> ' + PlayCoach.evalText(pov) + '</button>'; }).join('') + '</div>';
+      }
+    }
+    if (this.coachLine && (!fbGrade || this.coachLine.kind === 'skill' || this.coachLine.kind === 'warn')) html += '<div class="pl-line pl-line--' + (this.coachLine.kind || 'info') + '">' + (this.coachLine.kind === 'think' ? '<i class="pl-spin"></i>' : icon(this.coachLine.kind === 'skill' ? 'target' : this.coachLine.kind === 'warn' ? 'warn' : 'flag')) + '<span>' + this.coachLine.html + '</span></div>';
+    if (this.held) html += '<div class="pl-held"><button class="btn btn--sm btn--primary" data-act="pl-retry">' + icon('undo') + 'Retry</button><button class="btn btn--sm btn--ghost" data-act="pl-continue">Continue</button></div>';
+    box.innerHTML = html; paintIcons(box);
+  },
+  gradeCard(gr, review){
+    const s = this.s, m = gr.meta, ex = gr.explain;
+    const level = review ? 5 : s.guidance;
+    const liveGrade = !review && gr.grade === 'MISS' && gr.live ? PlayGrade.META[gr.live] : m;   // a missed win is named in the review
+    const who = gr.color === this.g.user ? 'You' : 'Bot';
+    let h = '<div class="pl-grade" style="--gc:' + liveGrade.color + '"><button class="pl-grade__chip" data-act="pl-more" data-id="' + gr.ply + '"><b>' + liveGrade.glyph + '</b></button>' +
+      '<div class="pl-grade__body"><div class="pl-grade__head"><b>' + liveGrade.label + '</b> <span>' + who + ': ' + gr.san + '</span></div>';
+    if (level >= 2) h += '<p>' + (gr.grade === 'MISS' && !review ? 'You could have done better here.' : ex.summary) + '</p>';
+    if (level >= 3 && ex.points.length){
+      const why = ex.points.find(p => /allows|en prise|wins|best answer|threatening|Better was|Mate was/.test(p)) || ex.points[ex.points.length - 1];
+      h += '<p class="pl-grade__pt">' + why + '</p>';
+    }
+    h += '<button class="pl-more" data-act="pl-more" data-id="' + gr.ply + '">More ' + icon('chevronRight') + '</button></div></div>';
+    if (!review && level >= 3 && gr.color === this.g.user && ex.bestSan && !gr.isBest && ['INACCURACY', 'MISTAKE', 'BLUNDER', 'MISS'].indexOf(gr.grade) >= 0){
+      const pos = Rules.parse(this.g.fens[gr.ply]); const bm = Rules.coerce(pos, ex.bestUci);
+      if (!this.overlay.arrows.length) { this.overlay.arrows = [[bm.from, bm.to, 'green']]; this.board.arrows(this.overlay.arrows); }
+    }
+    return h;
+  },
+  summaryHTML(){
+    const g = this.g, me = g.user, opp = me === 'w' ? 'b' : 'w';
+    const accMe = this.accuracyOf(me), accBot = this.accuracyOf(opp);
+    const count = (col, k) => this.grades.filter(x => x && x.color === col && x.grade === k).length;
+    const rows = PlayGrade.ORDER.filter(k => count(me, k) || count(opp, k)).map(k => '<div class="pl-sumrow"><span style="color:' + PlayGrade.META[k].color + '"><b>' + PlayGrade.META[k].glyph + '</b> ' + PlayGrade.META[k].label + '</span><em>' + count(me, k) + '</em><em>' + count(opp, k) + '</em></div>').join('');
+    const swings = this.grades.filter(x => x && x.color === me && x.loss >= 6).sort((a, b) => b.loss - a.loss).slice(0, 3);
+    return '<div class="pl-sum"><div class="pl-sum__acc"><div><b>' + (accMe == null ? '–' : accMe + '%') + '</b><span>Your accuracy</span>' + (accMe != null ? '<small>plays like ~' + PlayGrade.perfElo(accMe) + '</small>' : '') + '</div>' +
+      '<div><b>' + (accBot == null ? '–' : accBot + '%') + '</b><span>Bot accuracy</span></div></div>' +
+      '<div class="pl-sumrow pl-sumrow--h"><span></span><em>You</em><em>Bot</em></div>' + rows +
+      (swings.length ? '<div class="pl-sub">Key moments</div>' + swings.map(x => '<button class="pl-key" data-act="pl-goto" data-id="' + (x.ply + 1) + '"><b style="color:' + x.meta.color + '">' + x.meta.glyph + '</b> ' + Math.floor(x.ply / 2 + 1) + (x.color === 'w' ? '. ' : '… ') + x.san + ' <span>' + x.meta.label + ' (−' + x.loss + '%)</span></button>').join('') : '') +
+      '<p class="muted" style="margin-top:8px">Step through with ◀ ▶ or tap a move. Green arrows show the better move.</p></div>';
+  },
+  renderSkills(){
+    const box = $('#pgSkills');
+    if (this.mode !== 'live' || this.g.result){ box.innerHTML = ''; box.style.display = 'none'; return; }
+    box.style.display = '';
+    const keys = ['threatVision', 'quickHint', 'attack', 'defence', 'deepThinking', 'undo'].filter(k => this.s.skills[k]);
+    box.innerHTML = keys.map(k => {
+      const c = this.canUse(k), sk = PLAY_SKILLS[k];
+      return '<button class="pl-tile' + (c.ok ? '' : ' is-off') + '" data-act="pl-skilluse" data-id="' + k + '" title="' + sk.label + ' — ' + sk.blurb + (c.ok ? '' : ' (' + c.why + ')') + '" aria-label="' + sk.label + '">' +
+        '<span class="pl-tile__ic">' + PLAY_SKILL_ICON[k] + '</span><span>' + sk.short + '</span>' +
+        (this.s.focusMode === 'focus' ? '<em>' + sk.cost + '</em>' : '') + (sk.key ? '<kbd>' + sk.key + '</kbd>' : '') + '</button>';
+    }).join('');
+  },
+  renderMoves(){
+    const box = $('#pgMoves'), g = this.g;
+    const showGrades = this.mode === 'review' || this.s.guidance >= 1;
+    let h = '', n = +(g.startFen.split(' ')[5] || 1);
+    g.moves.forEach((m, i) => {
+      const gr = this.grades[i];
+      if (m.color === 'w') h += '<span class="pl-mn">' + n + '.</span>'; else if (i === 0) h += '<span class="pl-mn">' + n + '…</span>';
+      const cur = this.mode === 'review' ? this.cursor === i + 1 : i === g.moves.length - 1;
+      h += '<button class="pl-mv' + (cur ? ' is-cur' : '') + '" data-act="' + (this.mode === 'review' ? 'pl-goto' : 'pl-more') + '" data-id="' + (this.mode === 'review' ? i + 1 : i) + '">' + m.san +
+        (gr && showGrades && (m.color === g.user || this.mode === 'review' || this.s.guidance >= 2) ? '<sup style="color:' + gr.meta.color + '">' + (this.mode === 'review' || gr.grade !== 'MISS' ? gr.meta.glyph : PlayGrade.META[gr.live || 'MISTAKE'].glyph) + '</sup>' : '') + '</button>';
+      if (m.color === 'b') n++;
+    });
+    box.innerHTML = h || '<span class="muted">No moves yet</span>';
+    const cur = box.querySelector('.is-cur'); if (cur) box.scrollLeft = cur.offsetLeft - box.clientWidth / 2;
+  },
+  renderActions(){
+    const box = $('#pgActions');
+    if (this.mode === 'review'){
+      box.innerHTML = '<button class="btn btn--ghost btn--sm" data-act="pl-goto" data-id="0">' + icon('chevronLeft') + icon('chevronLeft') + '</button>' +
+        '<button class="btn btn--ghost btn--sm" data-act="pl-step" data-id="-1">' + icon('chevronLeft') + '</button>' +
+        '<button class="btn btn--ghost btn--sm" data-act="pl-step" data-id="1">' + icon('chevronRight') + '</button>' +
+        '<button class="btn btn--ghost btn--sm" data-act="pl-pgn">PGN</button>' +
+        '<button class="btn btn--primary btn--sm" data-act="pl-again">New</button>';
+    } else if (this.g.result){
+      box.innerHTML = '<button class="btn btn--primary btn--sm" data-act="pl-review">' + icon('bulb') + 'Review</button><button class="btn btn--ghost btn--sm" data-act="pl-again">Again</button><button class="btn btn--ghost btn--sm" data-act="pl-exit">Setup</button>';
+    } else {
+      box.innerHTML = '<button class="btn btn--ghost btn--sm" data-act="pl-flip" aria-label="Flip board">' + icon('refresh') + '</button>' +
+        '<button class="btn btn--ghost btn--sm" data-act="pl-drawoffer">½ Draw</button>' +
+        '<button class="btn btn--ghost btn--sm pl-resign" data-act="pl-resign">' + icon('flag') + 'Resign</button>';
+    }
+  },
+
+  /* -------- sheets */
+  moreSheet(ply){
+    const gr = this.grades[ply];
+    if (!gr){ toast('Still analysing that move…'); return; }
+    if (this.mode === 'live' && this.s.guidance === 0){ toast('Explanations are off (Guidance: Off). Review the game at the end.'); return; }
+    const ex = gr.explain, m = (this.mode === 'live' && gr.grade === 'MISS' && gr.live) ? PlayGrade.META[gr.live] : gr.meta;
+    const who = gr.color === this.g.user ? 'You' : 'The bot';
+    const pos = Rules.parse(this.g.fens[ply]);
+    let h = '<div class="verdict" style="background:color-mix(in srgb,' + m.color + ' 12%, white)"><div class="verdict__icon" style="background:' + m.color + ';font-weight:900">' + m.glyph + '</div>' +
+      '<div style="flex:1"><div class="verdict__label" style="color:' + m.color + '">' + m.label + '</div><div class="verdict__move">' + who + ' played ' + gr.san + '</div>' +
+      '<p class="verdict__text">' + ex.summary + '</p></div></div>';
+    h += '<ul class="pl-points">' + ex.points.map(p => '<li>' + p + '</li>').join('') + '</ul>';
+    h += '<div class="pl-stats"><div><b>' + PlayCoach.evalText(gr.bestScore) + '</b><span>best move</span></div><div><b>' + PlayCoach.evalText(gr.played) + '</b><span>after ' + gr.san + '</span></div>' +
+      '<div><b>' + gr.winBefore + '→' + gr.winAfter + '%</b><span>win chance</span></div><div><b>' + gr.loss + '</b><span>points lost</span></div></div>';
+    if (ex.candidates.length){
+      h += '<div class="pl-sub">What the engine considered</div><div class="pl-cands">' + ex.candidates.map((c, i) =>
+        '<button class="pl-cand' + (c.mine ? ' is-mine' : '') + '" data-act="pl-showline" data-id="' + ply + ':' + i + '"><b>' + (i + 1) + '. ' + c.san + '</b><em>' + c.eval + '</em><span>' + c.line + '</span></button>').join('') + '</div>';
+    }
+    if (ex.refutation && ['INACCURACY', 'MISTAKE', 'BLUNDER', 'MISS'].indexOf(gr.grade) >= 0) h += '<div class="pl-sub">The punishment</div><p class="muted">' + ex.refutation + '</p>';
+    h += '<p class="pl-note">Grades use win probability: the same centipawn loss matters more in a level position than in a won one. Bands widen a little in complicated positions. Complexity here: ' + Math.round(gr.complexity * 100) + '%.</p>';
+    const canRetry = this.mode === 'live' && gr.color === this.g.user && ply >= this.ply() - 2 && this.canUse('undo').ok;
+    h += '<div class="sheet__buttons">' +
+      (ex.bestUci && !gr.isBest ? '<button class="btn btn--blue" data-act="pl-arrow" data-id="' + ex.bestUci + '@' + ply + '">' + icon('target') + 'Show best</button>' : '') +
+      (ex.refUci ? '<button class="btn btn--ghost" data-act="pl-arrow" data-id="' + ex.refUci + '@' + (ply + 1) + ':red">Their reply</button>' : '') +
+      (canRetry ? '<button class="btn btn--orange" data-act="pl-retry">' + icon('undo') + 'Retry</button>' : '') +
+      '<button class="btn btn--ghost" data-act="dismiss-sheet">Close</button></div>';
+    Sheet.open(h, 'play-more');
+  },
+  guardBack(){
+    const gr = this.guardGrade, mv = this.guardMove;
+    if (gr && mv) this.rate(this.ply(), gr, { thinkMs: this.turnStart ? Date.now() - this.turnStart : null }, { mv, san: Rules.san(this.g.pos, mv), guarded: true });
+    this.say('Good — take another look. (The move you nearly played still counts in your profile.)', null);
+  },
+  guardSheet(mv, gr){
+    this.guardMove = mv; this.guardGrade = gr;
+    const pos = this.g.pos;
+    const san = Rules.san(pos, mv);
+    gr.explain = PlayCoach.explain({ pos, mv, san, grade: gr, lines: (this.analysis[this.ply()] || {}).lines || [], after: null, fullmove: this.fullmove() });
+    Sheet.open('<div class="verdict bg-red"><div class="verdict__icon" style="background:var(--red)">' + icon('warn') + '</div><div style="flex:1"><div class="verdict__label t-red">Are you sure?</div>' +
+      '<div class="verdict__move">' + san + ' looks like a ' + (gr.grade === 'MISS' ? 'missed win' : gr.meta.label.toLowerCase()) + '</div>' +
+      '<p class="verdict__text">Your winning chances would drop from ' + gr.winBefore + '% to ' + gr.winAfter + '%. ' + (this.s.guidance >= 5 && gr.explain.bestSan ? 'Consider ' + gr.explain.bestSan + '.' : 'Look again for what the opponent can do next.') + '</p></div></div>' +
+      '<div class="sheet__buttons"><button class="btn btn--primary" data-act="pl-guard-back">Think again</button><button class="btn btn--ghost" data-act="pl-guard-play">Play it anyway</button></div>', 'play-guard');
+    this.say('Blunder check: ' + san + ' would lose a lot. Look again.', 'warn');
+  },
+  askPromotion(mv){
+    const white = this.g.pos.turn === 'w';
+    this.promoMove = mv;
+    Sheet.open('<div class="eyebrow">Promote to</div><div class="pl-promo">' + ['q', 'r', 'b', 'n'].map(p => '<button data-act="pl-promo" data-id="' + p + '">' + pieceSVG(white ? p.toUpperCase() : p) + '</button>').join('') + '</div>', 'play-promo');
+  },
+  async fromHistory(i){
+    const h = PlayPrefs.history()[i];
+    if (!h || !h.ucis) return toast('That game cannot be reopened.');
+    this.mount();
+    this.s = Object.assign(PlayPrefs.load(), h.settings || {});
+    this.gen++;
+    const g = this.g = PlayGame.create({ user: h.user, fen: h.startFen });
+    for (const u of h.ucis) PlayGame.play(g, Rules.coerce(g.pos, u));
+    g.result = h.result; g.reason = h.reason;
+    this.oppName = PLAY_STYLES[this.s.style] ? PLAY_STYLES[this.s.style].label + ' bot' : 'Bot';
+    this.analysis = []; this.pending = []; this.grades = []; this.clock = null; this.overlay = { marks: {}, arrows: [] };
+    const win = (g.result === '1-0' && g.user === 'w') || (g.result === '0-1' && g.user === 'b');
+    this.resultText = (g.result === '1/2-1/2' ? 'Draw' : win ? 'You won' : 'You lost') + ' — ' + g.reason;
+    this.board.set(g.pos, g.user === 'b');
+    this.open();
+    this.review();
+  }
+};
+
+/* Small inline icons for the skill tiles (stroke, like SECTION 12). */
+const PLAY_SKILL_ICON = (function(){
+  const svg = d => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>';
+  return {
+    threatVision: svg('<path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>'),
+    quickHint: svg('<path d="M9 17.5h6M10 21h4"/><path d="M12 3a6 6 0 0 1 3.6 10.8c-.6.5-.9 1-.9 1.7H9.3c0-.7-.3-1.2-.9-1.7A6 6 0 0 1 12 3z"/>'),
+    attack: svg('<path d="M14.5 3.5 20.5 3.5 20.5 9.5"/><path d="M20.5 3.5 10 14"/><path d="M6 14l4 4-2.5 2.5-4-4z"/>'),
+    defence: svg('<path d="M12 2.8 20 6v6c0 4.8-3.4 8.2-8 9.2-4.6-1-8-4.4-8-9.2V6z"/>'),
+    deepThinking: svg('<path d="M9.5 3.5A3 3 0 0 0 6.6 7 3 3 0 0 0 5 9.8a3 3 0 0 0 1.2 2.4A3 3 0 0 0 6 14.5a3 3 0 0 0 2.4 2.9A2.6 2.6 0 0 0 12 19.6V4.6a2.5 2.5 0 0 0-2.5-1.1z"/><path d="M14.5 3.5A3 3 0 0 1 17.4 7 3 3 0 0 1 19 9.8a3 3 0 0 1-1.2 2.4A3 3 0 0 1 18 14.5a3 3 0 0 1-2.4 2.9A2.6 2.6 0 0 1 12 19.6"/>'),
+    undo: svg('<path d="M4 9h9a5.5 5.5 0 0 1 0 11h-3"/><path d="M7.5 5.5 4 9l3.5 3.5"/>')
+  };
+})();
+
+/* A soft tick for moves and captures (WebAudio, no files). Silent if unavailable. */
+const PlaySound = {
+  ctx: null,
+  move(rec){
+    try {
+      if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const c = this.ctx, o = c.createOscillator(), g = c.createGain();
+      o.type = 'triangle'; o.frequency.value = rec.captured ? 220 : 330;
+      g.gain.setValueAtTime(0.0001, c.currentTime); g.gain.exponentialRampToValueAtTime(0.12, c.currentTime + 0.005);
+      g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + (rec.captured ? 0.16 : 0.09));
+      o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + 0.2);
+    } catch(e){}
+  }
+};
+
+/* -------- the screen swap: leaving the game screen through any route */
+(function(){
+  const base = show;
+  show = function(name, param){
+    if (name !== 'play-game' && $('#playGame')) $('#playGame').classList.remove('is-active');
+    return base(name, param);
+  };
+})();
+
+/* -------- events */
+document.addEventListener('click', function(e){
+  const el = e.target.closest('[data-act]');
+  if (!el || el.disabled) return;
+  const act = el.dataset.act, id = el.dataset.id, S = PlaySetup.s;
+  if (act.indexOf('pl-') !== 0) return;
+  const setupChange = () => { S.preset = null; PlayPrefs.save(S); renderPlaySetup(); };
+  switch (act){
+    case 'pl-preset': Object.assign(S, PLAY_PRESETS[id].set); S.preset = id; PlayPrefs.save(S); renderPlaySetup(); break;
+    case 'pl-elo': S.elo = id === 'max' ? 'max' : +id; PlayPrefs.save(S); renderPlaySetup(); break;
+    case 'pl-style': S.style = id; PlayPrefs.save(S); renderPlaySetup(); break;
+    case 'pl-color': S.color = id; PlayPrefs.save(S); renderPlaySetup(); break;
+    case 'pl-guidance': S.guidance = +id; setupChange(); break;
+    case 'pl-tog': S[id] = !S[id]; setupChange(); break;
+    case 'pl-skill': S.skills[id] = !S.skills[id]; setupChange(); break;
+    case 'pl-attr': { const [k, d] = id.split(':'); S.attrs[k] = clamp(S.attrs[k] + +d, 0, 6); setupChange(); break; }
+    case 'pl-focusmode': S.focusMode = id; setupChange(); break;
+    case 'pl-undo': S.undoLimit = +id; setupChange(); break;
+    case 'pl-assist': S.assistLimit = +id; setupChange(); break;
+    case 'pl-time': S.time = id; setupChange(); break;
+    case 'pl-start': PlayPrefs.save(S); Play.start(S); break;
+    case 'pl-history': Play.fromHistory(+id); break;
+    case 'pl-report': Sheet.close(); if (Play.active()) Play.exit(); PlaySetup.view = 'report'; renderPlaySetup(); { const sc = $('#screen-play .scroll'); if (sc) sc.scrollTop = 0; } break;
+    case 'pl-report-close': PlaySetup.view = null; renderPlaySetup(); break;
+    case 'pl-profile-clear': Sheet.open('<div class="eyebrow">Reset profile?</div><p class="muted" style="margin:8px 0">Deletes every rated move and game from this device.</p><div class="sheet__buttons"><button class="btn btn--orange" data-act="pl-profile-clear-yes">Reset</button><button class="btn btn--ghost" data-act="dismiss-sheet">Keep</button></div>'); break;
+    case 'pl-profile-clear-yes': PlayStore.clear(); Sheet.close(); renderPlaySetup(); toast('Profile reset.'); break;
+    case 'pl-exit': Play.exit(); break;
+    case 'pl-again': Sheet.close(); Play.start(Play.s); break;
+    case 'pl-review': Play.review(); break;
+    case 'pl-pgn': {
+      const text = Play.pgn();
+      const ok = () => toast('PGN copied.');
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, () => Sheet.open('<div class="eyebrow">PGN</div><textarea class="pl-pgn" readonly>' + text + '</textarea>'));
+      else Sheet.open('<div class="eyebrow">PGN</div><textarea class="pl-pgn" readonly>' + text + '</textarea>');
+      break;
+    }
+    case 'pl-more': Play.moreSheet(+id); break;
+    case 'pl-goto': Sheet.close(); Play.goto(+id); break;
+    case 'pl-step': Play.goto(Play.cursor + +id); break;
+    case 'pl-flip': Play.board.flip = !Play.board.flip; Play.renderAll(); break;
+    case 'pl-resign': Sheet.open('<div class="eyebrow">Resign?</div><p class="muted" style="margin:8px 0">The game ends as a loss. You can still review it.</p><div class="sheet__buttons"><button class="btn btn--orange" data-act="pl-resign-yes">Resign</button><button class="btn btn--ghost" data-act="dismiss-sheet">Play on</button></div>', 'play-resign'); break;
+    case 'pl-resign-yes': Play.resign(); break;
+    case 'pl-drawoffer': Play.offerDraw(); break;
+    case 'pl-draw-accept': Sheet.close(); Play.gen++; BotEngine.stop(); Play.g.result = '1/2-1/2'; Play.g.reason = 'draw agreed'; Play.finish(); break;
+    case 'pl-draw-decline': Sheet.close(); break;
+    case 'pl-skilluse': Play.useSkill(id); break;
+    case 'pl-continue': Play.continueGame(); break;
+    case 'pl-retry': Sheet.close(); if (Play.canUse('undo').ok || Play.s.guidance >= 3 && Play.s.undoLimit < 0){ Play.pay('undo'); Play.undos++; Play.takeBack(); } else toast(Play.canUse('undo').why); break;
+    case 'pl-guard-back': Sheet.close(); Play.guardBack(); break;
+    case 'pl-guard-play': Sheet.close(); Play.commitUser(Play.guardMove); break;
+    case 'pl-promo': { Sheet.close(); const mv = Object.assign({}, Play.promoMove, { promo: id }); Play.userMove(mv); break; }
+    case 'pl-arrow': {
+      Sheet.close();
+      const [mvAt, colour] = id.split(':');
+      const [uci, at] = mvAt.split('@');
+      const pos = at != null ? Rules.parse(Play.g.fens[+at]) : Play.g.pos;
+      const m = Rules.coerce(pos, uci);
+      if (Play.mode === 'review' && at != null) { Play.goto(+at); }
+      Play.overlay.arrows = [[m.from, m.to, colour || 'green']];
+      Play.board.arrows(Play.overlay.arrows);
+      break;
+    }
+    case 'pl-showline': {
+      const [ply, i] = id.split(':').map(Number);
+      const gr = Play.grades[ply]; const c = gr && gr.explain.candidates[i];
+      if (!c) break;
+      Sheet.close();
+      if (Play.mode === 'review') Play.goto(ply);
+      const pos = Rules.parse(Play.g.fens[ply]);
+      const line = PlayCoach.sanLine(pos, (Play.analysis[ply].lines[i] || {}).pv, 3);
+      Play.overlay.arrows = line.map((x, k) => [x.mv.from, x.mv.to, k === 0 ? 'green' : k === 1 ? 'red' : 'blue']);
+      Play.board.arrows(Play.overlay.arrows);
+      Play.say('Line: ' + c.line + ' (' + c.eval + ')', 'skill');
+      break;
+    }
+  }
+});
+document.addEventListener('input', function(e){
+  if (e.target.id !== 'plElo') return;
+  const v = +e.target.value;
+  PlaySetup.s.elo = v >= 2850 ? 'max' : v;
+  $('#plEloNum').textContent = PlaySetup.s.elo === 'max' ? 'MAX' : v;
+  $('#plEloLab').textContent = playEloLabel(PlaySetup.s.elo);
+});
+document.addEventListener('change', function(e){ if (e.target.id === 'plElo'){ PlayPrefs.save(PlaySetup.s); renderPlaySetup(); } });
+document.addEventListener('keydown', function(e){
+  if (!Play.active() || e.target.closest('input,textarea')) return;
+  const k = Object.keys(PLAY_SKILLS).find(x => PLAY_SKILLS[x].key === e.key);
+  if (k && Play.mode === 'live'){ Play.useSkill(k); e.preventDefault(); }
+  if (Play.mode === 'review'){ if (e.key === 'ArrowLeft') Play.goto(Play.cursor - 1); if (e.key === 'ArrowRight') Play.goto(Play.cursor + 1); }
+});
 </script>
 </body>
 </html>
