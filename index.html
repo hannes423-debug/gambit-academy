@@ -870,6 +870,8 @@ ul{margin:0;padding:0;list-style:none}
       <div class="xp-chip"><span data-icon="crown"></span><span id="xpChip">0</span> XP</div>
     </header>
     <div class="scroll" data-scroll>
+      <a href="kids/" id="kidsLink" style="display:flex;align-items:center;gap:10px;margin:4px 0 14px;padding:10px 14px;border-radius:16px;background:linear-gradient(180deg,#5FA8FF,#2F7BF6);color:#fff;font-weight:800;text-decoration:none;box-shadow:0 4px 0 #1C55C7">
+        <img src="kids/assets/sprites/av-owl.png" alt="" width="40" height="40"><span style="flex:1">Lasten shakkiakatemia<br><small id="kidsLinkSub" style="font-weight:600;opacity:.9">Erillinen sovellus 4–8-vuotiaille · suomeksi</small></span><span aria-hidden="true">›</span></a>
       <div id="pathHero"></div>
       <div id="pathBody"></div>
       <p class="muted" style="text-align:center;margin:22px 0 4px">Learn the idea, play it, understand the misses.</p>
@@ -8196,11 +8198,25 @@ $$('[data-scroll]').forEach(function(sc){
 /* ============================================================================
    SECTION 26 — BOOT
    ========================================================================== */
+/* The children's academy (kids/) is a separate app on the same site. The one
+   thing shared is read-only: its progress record, so a parent opening this app
+   can see how the child is doing. Contract documented in kids/README.md. */
+function kidsBridge(){
+  const sub = $('#kidsLinkSub');
+  if (!sub) return;
+  let k = null;
+  try { k = JSON.parse(localStorage.getItem('gambit-kids-v1')); } catch(e){}
+  if (!k || !k.lessons) return;
+  const done = Object.keys(k.lessons).filter(id => k.lessons[id] && k.lessons[id].done).length;
+  sub.textContent = 'Lapsen edistyminen: ' + done + '/7 oppituntia · ' + (k.stars || 0) + ' tähteä · ' + (k.games || 0) + ' peliä';
+}
 (function boot(){
   paintIcons(document);
   Board.mount($('#board'), $('#arrows'));
   streakTouch();
-  show('path');
+  /* Deep links from the children's app, e.g. kids/ → ../#academy when a child graduates. */
+  show(location.hash === '#academy' ? 'academy' : 'path');
+  kidsBridge();
   if (P.resume && IDX.mission[P.resume.missionId]){
     setTimeout(() => toast('You have a mission in progress — tap Resume.'), 700);
   }

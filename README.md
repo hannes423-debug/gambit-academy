@@ -9,6 +9,12 @@ No build step, no framework, no npm at runtime. `index.html` is the whole app.
 > **Don't just tell me I made a bad move. Teach me why it was bad, show me what
 > happened, and give me the chance to fight my way back.**
 
+**Two apps live here.** The root `index.html` is Gambit Academy, the adult
+trainer described below. [`kids/`](kids/README.md) is **Gambit-akatemia**, a
+separate Finnish chess school for ages 4–8 with an owl tutor, at
+<https://hannes423-debug.github.io/gambit-academy/kids/>. They are linked
+(and the adult app shows the child's progress), but each runs on its own.
+
 ---
 
 ## Running it
