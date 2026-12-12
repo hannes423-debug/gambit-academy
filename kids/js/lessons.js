@@ -70,7 +70,7 @@ const LESSONS = [
     ]
   },
   {
-    id: 'queen', title: 'Kuningatar', icon: 'char-queen', cheer: 'cel-queen', piece: 'q', sticker: 'char-queen', color: '#EC4899',
+    id: 'queen', title: 'Kuningatar', icon: 'face-queen', cheer: 'cel-queen', piece: 'q', sticker: 'char-queen', color: '#EC4899',
     steps: [
       { type: 'meet', char: 'char-queen', name: 'Kuningatar', say: 'l6_meet' },
       { type: 'demo', fen: '8/8/8/8/8/8/8/3Q4 w - - 0 1', moves: ['d1d5', 'd5h1', 'h1a8'], say: 'l6_demo' },

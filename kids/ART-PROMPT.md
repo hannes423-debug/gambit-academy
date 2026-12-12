@@ -1,8 +1,9 @@
 # Art brief: artwork for Gambit-akatemia
 
-Sheet 2 (`assets/source/sprite-sheet-2.png`) delivered most of this brief and is
-now in the app. The gaps that remain are covered by the **follow-up prompt** at
-the end of this file.
+Sheets 2 and 3 (`assets/source/sprite-sheet-2.png`, `sprite-sheet-3.png`) delivered
+this brief and the follow-up below; everything is in the app. The only thing
+still worth redoing is the backgrounds and icon at full size, as separate files
+(sheet 3's are about 400 px wide).
 
 Paste the prompt below into the image generator, together with the existing
 sprite sheet (`assets/source/sprite-sheet.png`) as the style reference. Each

@@ -118,6 +118,9 @@ Board pieces are drawn at real chess proportions (a pawn is shorter than a
 king): see `.kb__pc--p` … `.kb__pc--k` in the CSS. Old saves keep their
 stickers through `STICKER_RENAMES`.
 
+**Sheet 3** adds the sad and sleepy owl, the queen face sticker, and slightly
+larger backgrounds and icon (they replace sheet 2's).
+
 **Sheet 1** has a real alpha channel, with faint glow noise in its empty
 areas. `cut-sprites.py` crops each sprite, removes that noise and any slivers
 of neighbouring sprites, and trims without scaling. The sheet has **no queen

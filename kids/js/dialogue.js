@@ -33,7 +33,7 @@ const Dialogue = (function(){
     'star_collected', 'stars_done', 'tap_right', 'tap_wrong',
     'lesson_done', 'lesson', 'sticker', 'game_over'
   ];
-  const EXPRESSIONS = ['teach', 'neutral', 'explain', 'listen', 'happy', 'celebrate', 'giggle', 'wow', 'think', 'wink'];
+  const EXPRESSIONS = ['teach', 'neutral', 'explain', 'listen', 'happy', 'celebrate', 'giggle', 'wow', 'think', 'wink', 'sad', 'sleepy'];
 
   const store = {};            /* language → entries */
   const recent = [];           /* last ids spoken, to avoid repeats */

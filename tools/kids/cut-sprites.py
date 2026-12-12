@@ -85,6 +85,15 @@ RECTS2 = {
 }
 OPAQUE = {'bg-home', 'bg-map', 'bg-class'}
 
+# Third sheet (follow-up prompt): the last owl faces, the queen face sticker,
+# and larger backgrounds and icon, which replace sheet 2's.
+SRC3 = os.path.join(ROOT, 'kids', 'assets', 'source', 'sprite-sheet-3.png')
+RECTS3 = {
+    'owl-sad': (76, 62, 489, 512), 'owl-sleepy': (562, 63, 1000, 515), 'face-queen': (1089, 73, 1472, 508),
+    'bg-home': (14, 593, 419, 932), 'bg-map': (432, 593, 804, 932), 'bg-class': (818, 594, 1245, 932),
+    'app-icon': (1258, 622, 1526, 908),
+}
+
 def key_magenta(img):
     """Soft key: alpha from how magenta a pixel is, then remove the magenta
     that anti-aliased edges were blended with."""
@@ -98,7 +107,7 @@ def key_magenta(img):
     out = np.dstack([rgb, alpha * 255]).astype(np.uint8)
     return Image.fromarray(out, 'RGBA')
 
-def clean(img):
+def clean(img, keep=0.012):
     a = np.array(img)
     alpha = a[..., 3].astype(np.int32)
     alpha[alpha < 24] = 0
@@ -107,7 +116,7 @@ def clean(img):
     lab, n = ndimage.label(alpha > 0, structure=np.ones((3, 3)))
     if n > 1:
         sizes = ndimage.sum(np.ones_like(alpha), lab, range(1, n + 1))
-        keep = [i + 1 for i, sz in enumerate(sizes) if sz >= 0.012 * sizes.max()]
+        keep = [i + 1 for i, sz in enumerate(sizes) if sz >= keep * sizes.max()]
         alpha[~np.isin(lab, keep)] = 0
     a[..., 3] = alpha.astype(np.uint8)
     out = Image.fromarray(a)
@@ -168,6 +177,12 @@ def main():
                 made[name] = key_magenta(crop)
             else:
                 made[name] = clean(key_magenta(crop))
+    if os.path.exists(SRC3):
+        sheet3 = Image.open(SRC3)
+        for name, r in RECTS3.items():
+            crop = sheet3.crop(r)
+            made[name] = key_magenta(crop) if name in OPAQUE else clean(key_magenta(crop), 0.002 if name == 'owl-sleepy' else 0.012)
+    if 'app-icon' in made:
         icon = made['app-icon']
         for size in (192, 512):
             c = Image.new('RGBA', (size, size), (0, 0, 0, 0))

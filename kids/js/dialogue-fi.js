@@ -5,7 +5,7 @@
    changing anything else. Keep lines short: a child of 4–8 should be able to
    hear one in a breath.
    Expressions (all head-and-shoulders busts): neutral, explain (finger up), listen,
-   happy, celebrate, giggle, wow, think, wink. ('teach' is the full-body owl.)
+   happy, celebrate, giggle, wow, think, wink, sad (gentle "oops"), sleepy. ('teach' is the full-body owl.)
    ========================================================================== */
 "use strict";
 (function(){
@@ -70,14 +70,14 @@
     L('capture_1', 'capture', 'Nam! Söit nappulan!', 'giggle', { priority: 2 }),
     L('capture_2', 'capture', 'Hienoa, nappula kiinni!', 'giggle', { priority: 2 }),
     L('capture_q', 'capture', 'Vau! Söit kuningattaren!', 'wow', P('q', { priority: 3 })),
-    L('captured_by_opp_1', 'captured_by_opponent', 'Hups, vastustaja söi nappulasi. Ei haittaa, jatketaan!', 'think', { priority: 2 }),
-    L('captured_by_opp_2', 'captured_by_opponent', 'Oho! Nappula meni. Katsotaan, mitä nyt tehdään.', 'think', { priority: 2 }),
+    L('captured_by_opp_1', 'captured_by_opponent', 'Hups, vastustaja söi nappulasi. Ei haittaa, jatketaan!', 'sad', { priority: 2 }),
+    L('captured_by_opp_2', 'captured_by_opponent', 'Oho! Nappula meni. Katsotaan, mitä nyt tehdään.', 'sad', { priority: 2 }),
     L('check_given_1', 'check_given', 'Shakki! Uhkaat vastustajan kuningasta!', 'wow', { priority: 4 }),
     L('check_received_1', 'check_received', 'Shakki! Kuninkaasi on vaarassa. Pelasta se!', 'wow', { priority: 5 }),
     L('check_received_2', 'check_received', 'Varo! Kuninkaasi on uhattuna. Etsitään turvallinen siirto.', 'wow', { priority: 5 }),
     L('checkmate_win_1', 'checkmate_win', 'Shakkimatti! Sinä voitit! Huhuu, hienoa!', 'celebrate', { priority: 5 }),
     L('checkmate_friend', 'checkmate_win', 'Shakkimatti! Peli on ohi. Hienoa peliä molemmat!', 'celebrate', { reason: 'friend', priority: 5 }),
-    L('checkmate_loss_1', 'checkmate_loss', 'Matti. Tällä kertaa vastustaja voitti. Pelataanko uudestaan?', 'wink', { priority: 5 }),
+    L('checkmate_loss_1', 'checkmate_loss', 'Matti. Tällä kertaa vastustaja voitti. Pelataanko uudestaan?', 'sad', { priority: 5 }),
     L('stalemate_1', 'stalemate', 'Patti! Kukaan ei voi siirtää, peli päättyi tasan.', 'think', { priority: 5 }),
     L('promotion_1', 'promotion', 'Vau! Sotilas pääsi perille ja muuttui kuningattareksi!', 'celebrate', { priority: 4 }),
     L('castle_1', 'castle', 'Linnoitus! Kuningas meni turvaan tornin taakse.', 'wow', { priority: 3 }),
@@ -128,14 +128,14 @@
     /* ---------- inactivity ---------- */
     L('idle_none_1', 'idle_none', 'Mietitkö? Kosketa jotain omaa nappulaasi!', 'listen'),
     L('idle_none_2', 'idle_none', 'Paina vilkkuvaa vinkkinappia, niin näytän, mitkä nappulat voivat liikkua!', 'wink'),
-    L('idle_none_3', 'idle_none', 'Ei kiirettä! Kun olet valmis, valitse nappula.', 'listen'),
+    L('idle_none_3', 'idle_none', 'Ei kiirettä! Kun olet valmis, valitse nappula.', 'sleepy'),
     L('idle_sel_p', 'idle_selected', 'Muistatko, miten sotilas liikkuu? Paina vilkkuvaa vinkkinappia!', 'think', P('p')),
     L('idle_sel_n', 'idle_selected', 'Muistatko, miten ratsu liikkuikaan? Paina vilkkuvaa vinkkinappia, niin näet sallitut liikkeet!', 'think', P('n')),
     L('idle_sel_b', 'idle_selected', 'Lähetti liukuu vinottain. Vinkkinappi näyttää reitit!', 'think', P('b')),
     L('idle_sel_r', 'idle_selected', 'Torni kulkee suoraan. Kosketa vihreää pistettä!', 'think', P('r')),
     L('idle_sel_q', 'idle_selected', 'Kuningatar pääsee moneen paikkaan. Valitse yksi vihreistä pisteistä!', 'think', P('q')),
     L('idle_sel_k', 'idle_selected', 'Kuningas ottaa yhden askeleen. Minne se menisi?', 'think', P('k')),
-    L('idle_after_illegal_1', 'idle_after_illegal', 'Ei haittaa! Kokeillaan uudestaan. Vinkkinappi auttaa.', 'wink'),
+    L('idle_after_illegal_1', 'idle_after_illegal', 'Ei haittaa! Kokeillaan uudestaan. Vinkkinappi auttaa.', 'sad'),
 
     /* ---------- lessons: generic reactions ---------- */
     L('star_1', 'star_collected', 'Tähti!', 'happy', { priority: 1 }),
@@ -145,7 +145,7 @@
     L('stars_done_2', 'stars_done', 'Huhuu! Teit sen!', 'celebrate', { priority: 4 }),
     L('tap_right_1', 'tap_right', 'Oikein!', 'happy', { priority: 1 }),
     L('tap_right_2', 'tap_right', 'Jes!', 'giggle', { priority: 1 }),
-    L('tap_wrong_1', 'tap_wrong', 'Melkein! Kokeile toista.', 'think', { priority: 2 }),
+    L('tap_wrong_1', 'tap_wrong', 'Melkein! Kokeile toista.', 'sad', { priority: 2 }),
     L('lesson_done_1', 'lesson_done', 'Oppitunti valmis! Sait tähtiä ja uuden tarran!', 'celebrate', { priority: 5 }),
     L('sticker_1', 'sticker', 'Uusi tarra tarrakirjaan!', 'celebrate', { priority: 4 }),
 
