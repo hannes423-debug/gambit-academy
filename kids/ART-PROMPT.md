@@ -1,4 +1,8 @@
-# Art brief: remaining artwork for Gambit-akatemia
+# Art brief: artwork for Gambit-akatemia
+
+Sheet 2 (`assets/source/sprite-sheet-2.png`) delivered most of this brief and is
+now in the app. The gaps that remain are covered by the **follow-up prompt** at
+the end of this file.
 
 Paste the prompt below into the image generator, together with the existing
 sprite sheet (`assets/source/sprite-sheet.png`) as the style reference. Each
@@ -70,3 +74,23 @@ Save each sheet into `assets/source/`, add the rectangles to `RECTS` in
 run `python3 tools/kids/cut-sprites.py`. With a flat #FF00FF background, change
 `clean()` to key out magenta instead of relying on the alpha channel. Once real
 queen sprites exist, delete the derived-queen step.
+
+## Follow-up prompt (what sheet 2 did not deliver)
+
+```
+STYLE REFERENCE: match the two attached sprite sheets exactly (same owl teacher, same ivory/charcoal chess characters, thick dark-brown outlines, soft cel shading). No text anywhere.
+
+TECHNICAL: transparent sprites on ONE flat solid #FF00FF magenta background, at least 40 px of empty magenta between items, nothing touching. Each sprite at least 400 px tall.
+
+1. Owl teacher bust, gently sad / "oops": small sympathetic frown, one wing on its cheek. Kind, never upset. Same framing as the existing busts.
+2. Owl teacher bust, sleepy / waiting: one eye half closed, small yawn, a tiny "z".
+3. Queen face sticker: the ivory queen character's face in a round die-cut sticker with a thick white border, matching the existing pawn/rook/bishop/knight/king face stickers. Her crown has ball tips and NO cross.
+
+SEPARATE IMAGES (not on magenta, delivered as their own files at full size):
+4. The three backgrounds again (castle academy, winding lesson path, owl classroom) at 2048 × 1536 px each, landscape, soft and low-contrast, calm and empty in the middle.
+5. The app icon again at 1024 × 1024 px, square, owl head with the knight peeking in, important details inside the central 80 %.
+```
+
+These need their own files because sheet 2 squeezed the backgrounds and icon
+into a 1536 × 1024 canvas (about 390 px wide each). They are used now, but they
+look soft on large screens.

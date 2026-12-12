@@ -86,7 +86,7 @@ const Tutor = {
   express(x){
     const owl = this.ui && this.ui.owl;
     if (!owl) return;
-    const src = 'assets/sprites/owl-' + (Dialogue.EXPRESSIONS.indexOf(x) >= 0 ? x : 'teach') + '.png';
+    const src = 'assets/sprites/owl-' + (Dialogue.EXPRESSIONS.indexOf(x) >= 0 ? x : 'neutral') + '.png';
     if (!owl.src.endsWith(src)) owl.src = src;
     owl.classList.remove('is-bob'); void owl.offsetWidth; owl.classList.add('is-bob');
   },

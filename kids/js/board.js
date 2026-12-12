@@ -112,7 +112,7 @@ KidsBoard.prototype = {
       const want = p || '';
       if (c.dataset.p !== want){
         c.dataset.p = want;
-        c.innerHTML = (p ? '<img class="kb__pc" alt="" draggable="false" src="' + PIECE_SRC(p) + '">' : '') +
+        c.innerHTML = (p ? '<img class="kb__pc kb__pc--' + p.toLowerCase() + '" alt="" draggable="false" src="' + PIECE_SRC(p) + '">' : '') +
                       '<i class="kb__dot"></i>';
       }
       if (this.stars.has(i) && !c.querySelector('.kb__star')){
@@ -259,15 +259,16 @@ KidsBoard.prototype = {
       this.busy = true;
       const fly = img.cloneNode();
       fly.className = 'kb__pc kb__fly';
-      const size = a.offsetWidth;
-      fly.style.width = fly.style.height = size + 'px';
-      fly.style.transform = 'translate(' + a.offsetLeft + 'px,' + a.offsetTop + 'px)';
+      /* keep the piece's own size (pawns are drawn smaller than kings) */
+      const ox = img.offsetLeft, oy = img.offsetTop;
+      fly.style.width = img.offsetWidth + 'px'; fly.style.height = img.offsetHeight + 'px';
+      fly.style.transform = 'translate(' + (a.offsetLeft + ox) + 'px,' + (a.offsetTop + oy) + 'px)';
       this.fx.appendChild(fly);
       img.style.visibility = 'hidden';
       const ms = opts.slow ? 650 : 360;
       fly.style.transition = 'transform ' + ms + 'ms cubic-bezier(.3,1.35,.5,1)';
       requestAnimationFrame(() => requestAnimationFrame(() => {
-        fly.style.transform = 'translate(' + b.offsetLeft + 'px,' + b.offsetTop + 'px)';
+        fly.style.transform = 'translate(' + (b.offsetLeft + ox) + 'px,' + (b.offsetTop + oy) + 'px)';
       }));
       setTimeout(() => {
         fly.remove();
@@ -298,13 +299,13 @@ KidsBoard.prototype = {
       if (!img || this.reduced()){ this.flash('demo', [mv.to], 1500); resolve(); return; }
       const g = img.cloneNode();
       g.className = 'kb__pc kb__demo';
-      const size = a.offsetWidth;
-      g.style.width = g.style.height = size + 'px';
-      g.style.transform = 'translate(' + a.offsetLeft + 'px,' + a.offsetTop + 'px)';
+      const ox = img.offsetLeft, oy = img.offsetTop;
+      g.style.width = img.offsetWidth + 'px'; g.style.height = img.offsetHeight + 'px';
+      g.style.transform = 'translate(' + (a.offsetLeft + ox) + 'px,' + (a.offsetTop + oy) + 'px)';
       this.fx.appendChild(g);
       this.arrows([{ from: mv.from, to: mv.to, color: 'yellow', dashed: true }]);
       requestAnimationFrame(() => requestAnimationFrame(() => {
-        g.style.transform = 'translate(' + b.offsetLeft + 'px,' + b.offsetTop + 'px)';
+        g.style.transform = 'translate(' + (b.offsetLeft + ox) + 'px,' + (b.offsetTop + oy) + 'px)';
       }));
       setTimeout(() => { g.classList.add('is-out'); }, 1100);
       setTimeout(() => { g.remove(); this.arrows([]); resolve(); }, 1700);

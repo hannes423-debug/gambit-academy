@@ -19,7 +19,7 @@
 "use strict";
 const LESSONS = [
   {
-    id: 'board', title: 'Shakkilauta', icon: 'map', sticker: 'map', color: '#3B82F6',
+    id: 'board', title: 'Shakkilauta', icon: 'map', cheer: 'owl-party', sticker: 'map', color: '#3B82F6',
     steps: [
       { type: 'talk', fen: '8/8/8/8/8/8/8/8 w - - 0 1', say: 'l1_intro' },
       { type: 'talk', fen: '8/8/8/8/8/8/8/8 w - - 0 1', say: 'l1_squares' },
@@ -30,7 +30,7 @@ const LESSONS = [
     ]
   },
   {
-    id: 'pawn', title: 'Sotilas', icon: 'char-pawn', piece: 'p', sticker: 'char-pawn', color: '#22C55E',
+    id: 'pawn', title: 'Sotilas', icon: 'face-pawn', cheer: 'cel-pawn', piece: 'p', sticker: 'char-pawn', color: '#22C55E',
     steps: [
       { type: 'meet', char: 'char-pawn', name: 'Sotilas', say: 'l2_meet' },
       { type: 'demo', fen: '8/8/8/8/8/8/4P3/8 w - - 0 1', moves: ['e2e4', 'e4e5', 'e5e6'], say: 'l2_demo' },
@@ -40,7 +40,7 @@ const LESSONS = [
     ]
   },
   {
-    id: 'rook', title: 'Torni', icon: 'char-rook', piece: 'r', sticker: 'char-rook', color: '#F97316',
+    id: 'rook', title: 'Torni', icon: 'face-rook', cheer: 'cel-rook', piece: 'r', sticker: 'char-rook', color: '#F97316',
     steps: [
       { type: 'meet', char: 'char-rook', name: 'Torni', say: 'l3_meet' },
       { type: 'demo', fen: '8/8/8/8/8/8/8/R7 w - - 0 1', moves: ['a1a6', 'a6f6', 'f6f1'], say: 'l3_demo' },
@@ -50,9 +50,9 @@ const LESSONS = [
     ]
   },
   {
-    id: 'bishop', title: 'Lähetti', icon: 'wB', piece: 'b', sticker: 'wB', color: '#A855F7',
+    id: 'bishop', title: 'Lähetti', icon: 'face-bishop', cheer: 'cel-bishop', piece: 'b', sticker: 'char-bishop', color: '#A855F7',
     steps: [
-      { type: 'meet', char: 'wB', name: 'Lähetti', say: 'l4_meet' },
+      { type: 'meet', char: 'char-bishop', name: 'Lähetti', say: 'l4_meet' },
       { type: 'demo', fen: '8/8/8/8/8/8/8/2B5 w - - 0 1', moves: ['c1f4', 'f4c7', 'c7a5'], say: 'l4_demo' },
       { type: 'stars', fen: '8/8/8/8/8/8/8/2B5 w - - 0 1', piece: 'c1', stars: ['e3', 'g5', 'd8'], say: 'l4_try' },
       { type: 'stars', fen: '8/8/8/8/8/8/3P4/2B5 w - - 0 1', piece: 'c1', stars: ['a3', 'e7'], say: 'l4_blocked' },
@@ -60,7 +60,7 @@ const LESSONS = [
     ]
   },
   {
-    id: 'knight', title: 'Ratsu', icon: 'char-knight', piece: 'n', sticker: 'char-knight', color: '#EAB308',
+    id: 'knight', title: 'Ratsu', icon: 'face-knight', cheer: 'cel-knight', piece: 'n', sticker: 'char-knight', color: '#EAB308',
     steps: [
       { type: 'meet', char: 'char-knight', name: 'Ratsu', say: 'l5_meet' },
       { type: 'demo', fen: '8/8/8/8/3N4/8/8/8 w - - 0 1', moves: ['d4f5', 'f5e7', 'e7c6'], say: 'l5_demo', lshape: true },
@@ -70,7 +70,7 @@ const LESSONS = [
     ]
   },
   {
-    id: 'queen', title: 'Kuningatar', icon: 'char-queen', piece: 'q', sticker: 'char-queen', color: '#EC4899',
+    id: 'queen', title: 'Kuningatar', icon: 'char-queen', cheer: 'cel-queen', piece: 'q', sticker: 'char-queen', color: '#EC4899',
     steps: [
       { type: 'meet', char: 'char-queen', name: 'Kuningatar', say: 'l6_meet' },
       { type: 'demo', fen: '8/8/8/8/8/8/8/3Q4 w - - 0 1', moves: ['d1d5', 'd5h1', 'h1a8'], say: 'l6_demo' },
@@ -79,7 +79,7 @@ const LESSONS = [
     ]
   },
   {
-    id: 'king', title: 'Kuningas', icon: 'char-king', piece: 'k', sticker: 'char-king', color: '#0EA5E9',
+    id: 'king', title: 'Kuningas', icon: 'face-king', cheer: 'cel-king', piece: 'k', sticker: 'char-king', color: '#0EA5E9',
     steps: [
       { type: 'meet', char: 'char-king', name: 'Kuningas', say: 'l7_meet' },
       { type: 'demo', fen: '8/8/8/8/8/8/8/4K3 w - - 0 1', moves: ['e1e2', 'e2f3', 'f3e4'], say: 'l7_demo' },
@@ -92,13 +92,13 @@ const LESSONS = [
 
 /* Shown on the map, not yet playable. */
 const LESSONS_SOON = [
-  { title: 'Syöminen', icon: 'ic-cross' },
-  { title: 'Shakki', icon: 'ic-alert' },
-  { title: 'Shakkimatti', icon: 'ic-crown' },
-  { title: 'Linnoitus', icon: 'shield' },
-  { title: 'Korotus', icon: 'star' },
-  { title: 'Ohestalyönti', icon: 'paw' },
-  { title: 'Koko peli', icon: 'ic-trophy' }
+  { title: 'Syöminen', icon: 'les-capture' },
+  { title: 'Shakki', icon: 'les-check' },
+  { title: 'Shakkimatti', icon: 'les-mate' },
+  { title: 'Linnoitus', icon: 'les-castle' },
+  { title: 'Korotus', icon: 'les-promo' },
+  { title: 'Ohestalyönti', icon: 'les-ep' },
+  { title: 'Koko peli', icon: 'les-game' }
 ];
 
 /* Stickers you can collect. */
@@ -106,13 +106,16 @@ const STICKERS = [
   { id: 'map', title: 'Lautakartta', from: 'lesson' },
   { id: 'char-pawn', title: 'Sotilas', from: 'lesson' },
   { id: 'char-rook', title: 'Torni', from: 'lesson' },
-  { id: 'wB', title: 'Lähetti', from: 'lesson' },
+  { id: 'char-bishop', title: 'Lähetti', from: 'lesson' },
   { id: 'char-knight', title: 'Ratsu', from: 'lesson' },
   { id: 'char-queen', title: 'Kuningatar', from: 'lesson' },
   { id: 'char-king', title: 'Kuningas', from: 'lesson' },
-  { id: 'coin', title: 'Ensimmäinen peli', from: 'game' },
-  { id: 'medal', title: 'Ensimmäinen matti', from: 'win' },
-  { id: 'chest', title: 'Viisi peliä', from: 'games5' },
-  { id: 'char-crown', title: 'Shakkimestari', from: 'all' }
+  { id: 'st-owl', title: 'Pöllö-ope', from: 'first lesson' },
+  { id: 'st-coin', title: 'Ensimmäinen peli', from: 'game' },
+  { id: 'st-medal', title: 'Ensimmäinen matti', from: 'win' },
+  { id: 'st-chest', title: 'Viisi peliä', from: 'games5' },
+  { id: 'st-crown', title: 'Shakkimestari', from: 'all' }
 ];
-if (typeof module !== 'undefined') module.exports = { LESSONS, LESSONS_SOON, STICKERS };
+/* Sticker ids renamed when the second art sheet arrived: old saves are migrated. */
+const STICKER_RENAMES = { coin: 'st-coin', medal: 'st-medal', chest: 'st-chest', 'char-crown': 'st-crown', wB: 'char-bishop' };
+if (typeof module !== 'undefined') module.exports = { LESSONS, LESSONS_SOON, STICKERS, STICKER_RENAMES };

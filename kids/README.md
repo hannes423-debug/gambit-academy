@@ -107,10 +107,20 @@ npm test                      # the whole repository, including the above
 The brief for the missing art is in [`ART-PROMPT.md`](ART-PROMPT.md).
 
 
-The supplied sheet has a real alpha channel, with faint glow noise in its empty
+Two sheets are cut by the same script. **Sheet 2** (flat magenta, keyed with
+soft edges) supplies the queens and kings, the bishop character, the black-team
+characters (the computer opponent), the celebrating poses, five more owl busts
+(neutral, explain, listen, celebrate, giggle) plus the full-body party owl, the
+lesson icons, stickers, face stickers, three backgrounds and the app icon. The
+fire "streak" stickers are cut but not used yet.
+
+Board pieces are drawn at real chess proportions (a pawn is shorter than a
+king): see `.kb__pc--p` … `.kb__pc--k` in the CSS. Old saves keep their
+stickers through `STICKER_RENAMES`.
+
+**Sheet 1** has a real alpha channel, with faint glow noise in its empty
 areas. `cut-sprites.py` crops each sprite, removes that noise and any slivers
 of neighbouring sprites, and trims without scaling. The sheet has **no queen
 piece** (its fifth piece is a king with crown and cross), so `wQ`/`bQ` are
-made from the king by removing the cross and adding a top ball in the sheet's
-own colours. It also has no bishop *character*, so the bishop lesson uses the
-bishop piece. Re-cutting needs Pillow, NumPy and SciPy.
+made from the king by removing the cross and adding a top ball, but only when
+sheet 2 is missing. Re-cutting needs Pillow, NumPy and SciPy.

@@ -33,7 +33,7 @@ const Dialogue = (function(){
     'star_collected', 'stars_done', 'tap_right', 'tap_wrong',
     'lesson_done', 'lesson', 'sticker', 'game_over'
   ];
-  const EXPRESSIONS = ['teach', 'happy', 'wow', 'think', 'wink'];
+  const EXPRESSIONS = ['teach', 'neutral', 'explain', 'listen', 'happy', 'celebrate', 'giggle', 'wow', 'think', 'wink'];
 
   const store = {};            /* language → entries */
   const recent = [];           /* last ids spoken, to avoid repeats */
@@ -42,7 +42,7 @@ const Dialogue = (function(){
 
   function register(language, entries){
     store[language] = (store[language] || []).concat(entries.map(e => Object.assign({
-      language, piece: null, reason: null, priority: 2, audio: null, expression: 'teach'
+      language, piece: null, reason: null, priority: 2, audio: null, expression: 'neutral'
     }, e)));
   }
   function all(language){ return (store[language || lang] || []).slice(); }

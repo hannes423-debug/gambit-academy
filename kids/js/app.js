@@ -16,6 +16,9 @@ const Store = {
   load(){
     try { this.d = JSON.parse(localStorage.getItem(this.KEY)) || null; } catch(e){ this.d = null; }
     this.d = Object.assign({ stars: 0, lessons: {}, stickers: [], newStickers: [], games: 0, wins: 0, sound: true, visits: 0 }, this.d || {});
+    const ren = id => STICKER_RENAMES[id] || id;
+    this.d.stickers = Array.from(new Set(this.d.stickers.map(ren)));
+    this.d.newStickers = Array.from(new Set(this.d.newStickers.map(ren)));
     this.d.visits++;
     this.save();
   },
@@ -95,6 +98,7 @@ const Home = {
   greeted: false,
   enter(){
     Tutor.unbind();
+    const owl = $('#home [data-owl]');
     if (!this.greeted){
       this.greeted = true;
       Tutor.say(Store.d.visits > 1 ? Dialogue.line('welcome_2') : Dialogue.line('welcome_1'), { sticky: true, force: true });
@@ -272,7 +276,7 @@ const Game = {
     const friend = mode === 'friend';
     $('#gmTitle').textContent = friend ? 'Kaveripeli' : (mode === 'easy' ? 'Helppo peli' : 'Vähän vaikeampi');
     $('#gmOppName').textContent = friend ? 'Musta' : 'Tietokone';
-    $('#gmOppAv').src = SPR(friend ? 'av-girl' : 'av-owl');
+    $('#gmOppAv').src = SPR(friend ? 'av-girl' : (mode === 'easy' ? 'char-opp' : 'char-bking'));
     $('#gmMeName').textContent = friend ? 'Valkoinen' : 'Sinä';
     this.board.last = null; this.board.marks = {}; this.board.stars = new Set();
     this.board.interactive = true;
@@ -360,24 +364,24 @@ const Game = {
     const friend = this.mode === 'friend';
     const whiteWon = st.mate && pos.turn === 'b';
     const stickers = [];
-    if (Store.giveSticker('coin')) stickers.push('coin');
-    if (Store.d.games >= 5 && Store.giveSticker('chest')) stickers.push('chest');
+    if (Store.giveSticker('st-coin')) stickers.push('st-coin');
+    if (Store.d.games >= 5 && Store.giveSticker('st-chest')) stickers.push('st-chest');
     let o;
     if (st.mate){
       this.markCheck(pos);
       if (friend){
         Tutor.sayT('checkmate_win', { reason: 'friend' }, { force: true });
-        o = { pic: 'ic-trophy', title: 'Shakkimatti!', text: (whiteWon ? 'Valkoinen' : 'Musta') + ' voitti. Hyvä peli molemmille!', stars: 2 };
+        o = { pic: 'owl-party', title: 'Shakkimatti!', text: (whiteWon ? 'Valkoinen' : 'Musta') + ' voitti. Hyvä peli molemmille!', stars: 2 };
         Store.addStars(2);
       } else if (whiteWon){
         Store.d.wins++;
-        if (Store.giveSticker('medal')) stickers.push('medal');
+        if (Store.giveSticker('st-medal')) stickers.push('st-medal');
         Tutor.sayT('checkmate_win', {}, { force: true });
-        o = { pic: 'ic-trophy', title: 'Voitit!', text: 'Shakkimatti! Olet oikea shakkisankari.', stars: 3 };
+        o = { pic: 'owl-party', title: 'Voitit!', text: 'Shakkimatti! Olet oikea shakkisankari.', stars: 3 };
         Store.addStars(3);
       } else {
         Tutor.sayT('checkmate_loss', {}, { force: true });
-        o = { pic: 'owl-wink', title: 'Hyvä peli!', text: 'Tällä kertaa tietokone voitti. Harjoitellaan lisää!', stars: 1 };
+        o = { pic: 'char-opp', title: 'Hyvä peli!', text: 'Tällä kertaa tietokone voitti. Harjoitellaan lisää!', stars: 1 };
         Store.addStars(1);
       }
     } else {
@@ -636,11 +640,12 @@ const Lesson = {
     const first = Store.completeLesson(l.id, 3);
     Store.addStars(first ? 3 : 1);
     const got = Store.giveSticker(l.sticker);
+    Store.giveSticker('st-owl');
     let crown = false;
-    if (LESSONS.every(x => Store.d.lessons[x.id] && Store.d.lessons[x.id].done)) crown = Store.giveSticker('char-crown');
+    if (LESSONS.every(x => Store.d.lessons[x.id] && Store.d.lessons[x.id].done)) crown = Store.giveSticker('st-crown');
     Tutor.sayId('lesson_done_1', {}, { sticky: true, force: true });
     const v = await Party.open({
-      pic: l.sticker, title: 'Hienoa!',
+      pic: l.cheer || l.sticker, title: 'Hienoa!',
       text: l.title + ' on opittu!' + (got ? ' Uusi tarra tarrakirjaan.' : '') + (crown ? ' Ja kaikki nappulat osattu: Shakkimestari-tarra!' : ''),
       stars: 3,
       buttons: [{ label: 'Seuraava', cls: 'btn--green', value: 'map' }, { label: 'Pelaa peli', cls: 'btn--ghost', value: 'play' }]

@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#8ED2FF">
 <meta name="description" content="Gambit-akatemia: lasten shakkikoulu, jossa Pöllö-ope opettaa nappulat yksi kerrallaan.">
 <title>Gambit-akatemia – lasten shakkikoulu</title>
-<link rel="icon" href="assets/sprites/av-owl.png">
+<link rel="icon" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="css/kids.css">
@@ -15,7 +15,7 @@
 <div class="app" id="app">
 
   <!-- ================= HOME ================= -->
-  <section class="scr is-active" id="home" data-screen="home">
+  <section class="scr scr--scene is-active" id="home" data-screen="home">
     <header class="top">
       <button class="parents" data-act="parents" data-target="../" aria-label="Aikuisten alue">Aikuisille</button>
       <div style="flex:1"></div>
@@ -37,7 +37,7 @@
   </section>
 
   <!-- ================= LESSON MAP ================= -->
-  <section class="scr" id="map" data-screen="map">
+  <section class="scr scr--scene" id="map" data-screen="map">
     <header class="top">
       <button class="round" data-act="back" aria-label="Takaisin"><img src="assets/sprites/ic-home.png" alt=""></button>
       <div class="top__title">Oppitunnit</div>
@@ -55,12 +55,12 @@
     </header>
     <div class="choose">
       <button class="choice" data-play="easy">
-        <span class="choice__pics"><img src="assets/sprites/av-owl.png" alt=""></span>
+        <span class="choice__pics"><img src="assets/sprites/char-opp.png" alt="" style="object-fit:contain"></span>
         <span><span class="choice__t">Helppo peli</span><br><span class="choice__s">Tietokone pelaa mustilla</span>
           <span class="choice__lvl"><img src="assets/sprites/star.png" alt=""></span></span>
       </button>
       <button class="choice" data-play="medium">
-        <span class="choice__pics"><img src="assets/sprites/char-crown.png" alt="" style="object-fit:contain"></span>
+        <span class="choice__pics"><img src="assets/sprites/char-bking.png" alt="" style="object-fit:contain"></span>
         <span><span class="choice__t">Vähän vaikeampi</span><br><span class="choice__s">Tietokone pitää nappuloistaan huolta</span>
           <span class="choice__lvl"><img src="assets/sprites/star.png" alt=""><img src="assets/sprites/star.png" alt=""></span></span>
       </button>
@@ -80,13 +80,13 @@
     </header>
     <div class="stage">
       <div class="stage__main">
-      <div class="strip"><img class="av" id="gmOppAv" src="assets/sprites/av-owl.png" alt=""><span id="gmOppName">Musta</span><span class="strip__caps" id="gmOppCaps"></span><span class="turn" id="gmTurnB" hidden>Vuoro</span></div>
+      <div class="strip"><img class="av" id="gmOppAv" src="assets/sprites/char-opp.png" alt=""><span id="gmOppName">Musta</span><span class="strip__caps" id="gmOppCaps"></span><span class="turn" id="gmTurnB" hidden>Vuoro</span></div>
       <div class="stage__board"><div class="kb" id="gmBoard"></div></div>
       <div class="strip"><img class="av" src="assets/sprites/av-boy.png" alt="" id="gmMeAv"><span id="gmMeName">Sinä</span><span class="strip__caps" id="gmMeCaps"></span><span class="turn" id="gmTurnW">Sinun vuorosi</span></div>
       </div>
       <div class="stage__side">
         <div class="coach stage__coach">
-          <img class="owl" data-owl src="assets/sprites/owl-teach.png" alt="Pöllö-ope">
+          <img class="owl" data-owl src="assets/sprites/owl-neutral.png" alt="Pöllö-ope">
           <div class="bubble is-hidden" data-bubble role="status" aria-live="polite"><p data-bubble-text></p></div>
         </div>
         <div class="stage__bar">
@@ -112,7 +112,7 @@
       </div>
       <div class="stage__side">
         <div class="coach stage__coach">
-          <img class="owl" data-owl src="assets/sprites/owl-teach.png" alt="Pöllö-ope">
+          <img class="owl" data-owl src="assets/sprites/owl-neutral.png" alt="Pöllö-ope">
           <div class="bubble is-hidden" data-bubble role="status" aria-live="polite"><p data-bubble-text></p></div>
         </div>
         <div class="stage__bar">
@@ -126,7 +126,7 @@
   </section>
 
   <!-- ================= STICKER BOOK ================= -->
-  <section class="scr" id="stickers" data-screen="stickers">
+  <section class="scr scr--scene scr--scene-soft" id="stickers" data-screen="stickers">
     <header class="top">
       <button class="round" data-act="back" aria-label="Takaisin"><img src="assets/sprites/ic-home.png" alt=""></button>
       <div class="top__title">Tarrakirja</div>

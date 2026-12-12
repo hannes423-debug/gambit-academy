@@ -332,7 +332,6 @@ button:focus-visible, a:focus-visible{ outline:4px solid #fff; outline-offset:3p
 .kb__arrow.is-dashed{ stroke-dasharray: 3 2.4; animation: dash 1s linear infinite; }
 @keyframes dash{ to{ stroke-dashoffset: -10.8; } }
 .kb__fly, .kb__ghost, .kb__demo, .kb__poof, .kb__collect{ position:absolute; left:0; top:0; }
-.kb__fly, .kb__demo, .kb__ghost{ padding:5%; }
 .kb__fly{ z-index:7; filter: drop-shadow(0 10px 6px rgba(50,25,5,.35)); }
 .kb__ghost{ z-index:8; transition:none; filter: drop-shadow(0 14px 8px rgba(50,25,5,.4)); }
 .kb__demo{ z-index:7; opacity:.7; transition: transform .9s cubic-bezier(.4,1.3,.5,1), opacity .5s; filter: drop-shadow(0 0 10px rgba(255,214,60,.95)); }
@@ -391,3 +390,31 @@ button:focus-visible, a:focus-visible{ outline:4px solid #fff; outline-offset:3p
 .node--grad .node__pic{ background:var(--orange); }
 .gate .party__pic{ height:92px; top:-48px; animation:none; }
 .gate .party__card{ padding-top:50px; }
+
+/* Real chess proportions: a pawn is shorter than a king. Each sprite is
+   fitted to its own box, so the height is set per piece type. */
+.kb__pc--p{ height:76%; max-height:76%; }
+.kb__pc--n{ height:86%; max-height:86%; }
+.kb__pc--b{ height:88%; max-height:88%; }
+.kb__pc--r{ height:83%; max-height:83%; }
+.kb__pc--q{ height:93%; max-height:93%; }
+.kb__pc--k{ height:97%; max-height:97%; }
+.kb__pc{ align-self:end; margin-bottom:3%; }
+.kb__fly, .kb__ghost, .kb__demo{ align-self:auto; margin:0; max-width:none; max-height:none; }
+.kb__ghost{ padding:5%; }
+
+/* Scenery from the art sheet. The images are small (about 390 px wide), so
+   they sit as a soft band that fades into the sky instead of filling the page. */
+.scr--scene::before{
+  content:""; position:absolute; left:0; right:0; top:0; height:min(62vh, 72vw); z-index:-1; pointer-events:none;
+  background-position: center 70%; background-size: cover; background-repeat: no-repeat;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 45%, transparent 100%);
+          mask-image: linear-gradient(180deg, #000 0%, #000 45%, transparent 100%);
+  opacity:.9;
+}
+.scr--scene{ isolation:isolate; }
+#home::before{ background-image:url(../assets/sprites/bg-home.png); }
+#map::before{ background-image:url(../assets/sprites/bg-map.png); }
+#stickers::before{ background-image:url(../assets/sprites/bg-class.png); }
+#map.scr--scene::before{ opacity:.75; }
+.scr--scene-soft::before{ opacity:.35; filter: blur(1px); }
