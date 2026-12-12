@@ -143,6 +143,12 @@
     L('star_3', 'star_collected', 'Hienoa! Seuraava tähti!', 'wink', { priority: 1 }),
     L('stars_done_1', 'stars_done', 'Kaikki tähdet kerätty! Mahtavaa!', 'celebrate', { priority: 4 }),
     L('stars_done_2', 'stars_done', 'Huhuu! Teit sen!', 'celebrate', { priority: 4 }),
+    L('test_help_1', 'test_help', 'Autetaan vähän! Katso pisteitä: niihin nappula voi mennä.', 'explain', { priority: 4 }),
+    L('test_help_2', 'test_help', 'Ei haittaa! Näytän, minne nappula pääsee.', 'explain', { priority: 4 }),
+    L('test_done_1', 'test_done', 'Osasit kokeen ihan itse! Kolmas tähti on sinun!', 'celebrate', { priority: 5 }),
+    L('test_done_help', 'test_done', 'Koe tehty! Ensi kerralla osaat sen ehkä ihan itse.', 'happy', { priority: 5, reason: 'help' }),
+    L('test_idle_1', 'test_idle', 'Mieti rauhassa. Miten tämä nappula liikkuu?', 'think'),
+    L('test_idle_2', 'test_idle', 'Kokeile vain! Jos siirto ei käy, kerron miksi.', 'listen'),
     L('tap_right_1', 'tap_right', 'Oikein!', 'happy', { priority: 1 }),
     L('tap_right_2', 'tap_right', 'Jes!', 'giggle', { priority: 1 }),
     L('tap_wrong_1', 'tap_wrong', 'Melkein! Kokeile toista.', 'sad', { priority: 2 }),
@@ -199,6 +205,12 @@
     L('l7_demo', 'lesson', 'Kuningas voi astua mihin suuntaan tahansa, mutta vain yhden ruudun.', 'explain', { priority: 5 }),
     L('l7_try', 'lesson', 'Vie kuningas tähtien luo!', 'explain', { priority: 5 }),
     L('l7_danger', 'lesson', 'Kuningas ei saa mennä ruutuun, jota vastustaja uhkaa. Musta torni vartioi omaa linjaansa!', 'wow', { priority: 5 }),
-    L('l7_capture', 'lesson', 'Kuningaskin voi syödä, jos ruutu on turvallinen. Kokeile!', 'explain', { priority: 5 })
+    L('l7_capture', 'lesson', 'Kuningaskin voi syödä, jos ruutu on turvallinen. Kokeile!', 'explain', { priority: 5 }),
+    L('l2_test', 'lesson', 'Koe! Nyt en näytä pisteitä. Muistatko, miten sotilas liikkuu ja syö?', 'teach', { priority: 5 }),
+    L('l3_test', 'lesson', 'Koe! Kerää tähdet tornilla. Pisteitä ei näytetä, mutta sinä osaat!', 'teach', { priority: 5 }),
+    L('l4_test', 'lesson', 'Koe! Lähetti kulkee vinottain. Löydätkö tien tähtien luo ilman pisteitä?', 'teach', { priority: 5 }),
+    L('l5_test', 'lesson', 'Koe! Ratsu hyppää L-kirjaimen muotoisesti. Kerää tähdet ilman pisteitä!', 'teach', { priority: 5 }),
+    L('l6_test', 'lesson', 'Koe! Kuningatar liikkuu suoraan ja vinottain. Kerää tähdet ilman pisteitä!', 'teach', { priority: 5 }),
+    L('l7_test', 'lesson', 'Koe! Vie kuningas tähtien luo, mutta varo ruutuja, joita vastustaja uhkaa!', 'teach', { priority: 5 })
   ]);
 })();

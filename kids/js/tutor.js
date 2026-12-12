@@ -40,7 +40,11 @@ const Tutor = {
     }
   },
   /** cfg: { mode:'game'|'lesson', verbosity, myColor:'w'|'b'|null (null = whoever is to move),
-             restrict: () => square|-1, canHint: () => bool, quiet } */
+             restrict: () => square|-1, canHint: () => bool, quiet,
+             quiz: () => bool      true while a quiz hides the legal squares: the tutor
+                                   then explains refusals but never points at a legal move
+             onMistake: ()         a refused move (the controller counts them)
+             onStall: (nudges)     an idle nudge happened } */
   bind(board, cfg){
     this.board = board;
     this.cfg = Object.assign({ mode: 'game', verbosity: 1, myColor: 'w' }, cfg || {});
@@ -109,6 +113,7 @@ const Tutor = {
     return e.kind;
   },
   chance(p){ return Math.random() < p; },
+  quiz(){ return !!(this.cfg && this.cfg.quiz && this.cfg.quiz()); },
   movable(){
     const pos = this.pos();
     let list = Diagnose.movable(pos);
@@ -188,8 +193,9 @@ const Tutor = {
     this.showReason(e, from);
     this.board.shake(from);
     this.sayT('illegal', { reason: this.reasonKey(e), piece: e.piece }, { force: true });
-    this.setHint(true);
+    if (!this.quiz()) this.setHint(true);
     this.hintSel = from; this.hintPresses = 0;
+    if (this.cfg.onMistake) this.cfg.onMistake();
   },
   /** Draw the reason for a refusal on the board. */
   showReason(e, from){
@@ -203,7 +209,7 @@ const Tutor = {
       if (target != null) e.attackers.slice(0, 2).forEach(a => arrows.push({ from: a, to: target, color: 'red' }));
       if (e.king != null) blockers.push(e.king);
     }
-    if (e.kind === 'wrong_pattern' && e.piece === 'n'){
+    if (e.kind === 'wrong_pattern' && e.piece === 'n' && !this.quiz()){
       const legal = Rules.moves(this.pos(), from);
       if (legal.length){ const to = legal[0]; arrows.push({ from, to, color: 'green', via: [this.lCorner(from, to)] }); }
     }
@@ -308,6 +314,11 @@ const Tutor = {
     if (Date.now() < this.speakUntil) return;
     this.nudges++;
     this.lastActivity = Date.now();
+    if (this.quiz()){
+      this.sayT('test_idle');
+      if (this.cfg.onStall) this.cfg.onStall(this.nudges);
+      return;
+    }
     this.setHint(true);
     const pos = this.pos();
     const sel = this.board.sel;

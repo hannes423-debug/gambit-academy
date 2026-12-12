@@ -173,8 +173,18 @@ if (hasDialogue){
 
   section('5. Every lesson exercise can be completed');
   for (const l of LESSONS){
+    if (!l.piece) continue;
+    const last = l.steps[l.steps.length - 1];
+    ok(last.type === 'test', l.id + ': the lesson ends with a quiz');
+    l.steps.filter(s => s.type === 'test').forEach(s => {
+      const p = P(s.fen).board[I(s.piece)];
+      ok(p && p === l.piece.toUpperCase(), l.id + ' quiz moves a white ' + l.piece);
+      ok(s.stars.indexOf(s.piece) < 0, l.id + ' quiz: no star under the piece');
+    });
+  }
+  for (const l of LESSONS){
     l.steps.forEach((s, n) => {
-      if (s.type !== 'stars') return;
+      if (s.type !== 'stars' && s.type !== 'test') return;
       const pos = P(s.fen);
       const from = I(s.piece);
       const goals = s.stars.map(I);
