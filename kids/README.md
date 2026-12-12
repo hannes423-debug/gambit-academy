@@ -1,5 +1,9 @@
 # Gambit-akatemia: the children's chess academy
 
+**A separate app from Gambit Academy** (the adult trainer in the repository
+root). It has its own name, screens, storage, icon and web-app manifest, so it
+installs as its own app. It never loads a file from the adult app at runtime.
+
 A Finnish chess school for ages 4–8, served at `/kids/`. Pöllö-ope (the owl
 teacher) stays with the child in lessons and in real games. The owl names
 pieces, explains moves, and explains *why* a move is not allowed.
@@ -40,6 +44,20 @@ attacked king squares, the squares a pinned piece cannot leave to). It never
 marks every impossible square. `tools/kids.test.js` checks the diagnosis
 against `Rules` on about 1.6 million (position, from, to) pairs from random
 games, and requires zero disagreements.
+
+## Connections with the adult app (deliberately few)
+
+| Direction | What | How |
+|---|---|---|
+| kids → adult | "Aikuisille" button (top left) | Goes through the **parent gate** (hold 2.5 s), then `../` |
+| kids → adult | "Isompaan akatemiaan" card after all 7 lessons | Parent gate, then `../#academy` (opens the adult Academy screen) |
+| adult → kids | Blue banner at the top of the learning path | Plain link to `kids/` |
+| adult reads kids | The banner shows the child's lessons, stars and games | Reads localStorage key `gambit-kids-v1` (read-only, same site) |
+| shared code | Chess rules | `js/rules.js` is a generated snapshot of the adult app's Rules layer; `tools/kids.test.js` fails if they drift |
+
+The progress record `gambit-kids-v1` is the only shared data. Its shape is
+`{ stars, lessons: { <id>: { done, stars } }, stickers: [], games, wins, sound }`.
+Add fields freely, but don't rename these: the adult app reads them.
 
 ## Dialogue and voice (ready for ElevenLabs)
 
@@ -85,6 +103,9 @@ npm test                      # the whole repository, including the above
 ```
 
 ## Artwork notes
+
+The brief for the missing art is in [`ART-PROMPT.md`](ART-PROMPT.md).
+
 
 The supplied sheet has a real alpha channel, with faint glow noise in its empty
 areas. `cut-sprites.py` crops each sprite, removes that noise and any slivers

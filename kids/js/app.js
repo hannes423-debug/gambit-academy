@@ -117,6 +117,10 @@ const MapView = {
         '<span class="node__body"><span class="node__num">Oppitunti ' + (n + 1) + '</span><br><span class="node__title">' + l.title + '</span>' +
         '<span class="node__stars">' + stars + '</span></span></button>';
     }).join('') +
+    (LESSONS.every(l => Store.d.lessons[l.id] && Store.d.lessons[l.id].done)
+      ? '<button class="node node--grad" data-act="parents" data-target="../#academy"><span class="node__pic"><img src="' + SPR('ic-trophy') + '" alt=""></span>' +
+        '<span class="node__body"><span class="node__num">Kaikki nappulat osattu!</span><br><span class="node__title">Isompaan akatemiaan</span>' +
+        '<br><span class="node__soon">Yhdessä aikuisen kanssa</span></span></button>' : '') +
     '<div class="map__head">Tulossa pian</div>' +
     LESSONS_SOON.map(l => '<div class="node is-soon"><span class="node__pic"><img src="' + SPR(l.icon) + '" alt=""></span>' +
       '<span class="node__body"><span class="node__title">' + l.title + '</span><br><span class="node__soon">Pian!</span></span></div>').join('');
@@ -174,6 +178,37 @@ const Party = {
       r.appendChild(img);
       setTimeout(() => img.remove(), 4600);
     }
+  }
+};
+
+/* ---------------------------------------------------------------------------
+   PARENT GATE — the only ways out to the adult app go through here.
+   Hold for 2.5 s: easy for a grown-up, unlikely by accident.
+   ------------------------------------------------------------------------- */
+const Gate = {
+  target: '../', t0: 0, raf: 0, HOLD: 2500,
+  open(target){
+    this.target = target || '../';
+    this.reset();
+    $('#gate').classList.add('is-open');
+  },
+  close(){ this.reset(); $('#gate').classList.remove('is-open'); },
+  reset(){ cancelAnimationFrame(this.raf); this.t0 = 0; $('#gateRing').style.strokeDashoffset = 276.5; },
+  start(){
+    this.t0 = performance.now();
+    const tick = now => {
+      const k = Math.min(1, (now - this.t0) / this.HOLD);
+      $('#gateRing').style.strokeDashoffset = 276.5 * (1 - k);
+      if (k >= 1){ Voice.stop(); location.href = this.target; return; }
+      this.raf = requestAnimationFrame(tick);
+    };
+    this.raf = requestAnimationFrame(tick);
+  },
+  bind(){
+    const h = $('#gateHold');
+    h.addEventListener('pointerdown', e => { e.preventDefault(); try { h.setPointerCapture(e.pointerId); } catch(err){} this.start(); });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => h.addEventListener(ev, () => this.reset()));
+    h.addEventListener('contextmenu', e => e.preventDefault());
   }
 };
 
@@ -625,6 +660,8 @@ document.addEventListener('click', e => {
   if (t.dataset.play) return Game.start(t.dataset.play);
   switch (t.dataset.act){
     case 'back': return App.back();
+    case 'parents': return Gate.open(t.dataset.target);
+    case 'gate-close': return Gate.close();
     case 'sound':
       Store.d.sound = !Store.d.sound; Store.save(); App.refreshSound();
       if (Store.d.sound && Tutor.speaking) Voice.speak(Tutor.speaking);
@@ -658,4 +695,5 @@ App.refreshStars();
 App.refreshSound();
 Game.init();
 Lesson.init();
+Gate.bind();
 App.enter('home');

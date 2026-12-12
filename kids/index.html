@@ -7,7 +7,8 @@
 <meta name="description" content="Gambit-akatemia: lasten shakkikoulu, jossa Pöllö-ope opettaa nappulat yksi kerrallaan.">
 <title>Gambit-akatemia – lasten shakkikoulu</title>
 <link rel="icon" href="assets/sprites/av-owl.png">
-<link rel="apple-touch-icon" href="assets/sprites/av-owl.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="css/kids.css">
 </head>
 <body>
@@ -16,7 +17,7 @@
   <!-- ================= HOME ================= -->
   <section class="scr is-active" id="home" data-screen="home">
     <header class="top">
-      <a class="parents" href="../" title="Aikuisten Gambit Academy">Aikuisille</a>
+      <button class="parents" data-act="parents" data-target="../" aria-label="Aikuisten alue">Aikuisille</button>
       <div style="flex:1"></div>
       <div class="starcount" aria-label="Tähdet"><img src="assets/sprites/star.png" alt=""><span data-stars>0</span></div>
       <button class="round" data-act="sound" aria-label="Ääni päälle tai pois"><img src="assets/sprites/ic-sound.png" alt=""></button>
@@ -135,6 +136,20 @@
   </section>
 
   <!-- ================= CELEBRATION ================= -->
+  <!-- ================= PARENT GATE ================= -->
+  <div class="party gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+    <div class="party__card gate__card">
+      <img class="party__pic" src="assets/sprites/lock.png" alt="">
+      <div class="party__title" id="gateTitle">Aikuisten alue</div>
+      <p class="party__text">Pidä nappia pohjassa, kunnes rengas täyttyy.</p>
+      <button class="gate__hold" id="gateHold" aria-label="Pidä pohjassa avataksesi">
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="gate__track"/><circle cx="50" cy="50" r="44" class="gate__ring" id="gateRing"/></svg>
+        <img src="assets/sprites/lock.png" alt="">
+      </button>
+      <div class="party__btns"><button class="btn btn--ghost" data-act="gate-close">Takaisin</button></div>
+    </div>
+  </div>
+
   <div class="party" id="party" role="dialog" aria-modal="true">
     <div class="rain" id="rain"></div>
     <div class="party__card">
