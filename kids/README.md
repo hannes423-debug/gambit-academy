@@ -8,6 +8,13 @@ A Finnish chess school for ages 4–8, served at `/kids/`. Pöllö-ope (the owl
 teacher) stays with the child in lessons and in real games. The owl names
 pieces, explains moves, and explains *why* a move is not allowed.
 
+Each piece lesson ends with a **quiz** (*Koe*): the child collects the stars
+without the legal-move dots and without the hint button. Help appears only if
+the child keeps getting it wrong: 3 refused moves in a row (or 2 idle nudges).
+Then the dots and the hint button come back until the next correct move. A
+quiz finished without help gives the lesson's third star. To change the
+thresholds, edit `Lesson.TEST_MISTAKES` and `Lesson.TEST_STALLS` in `js/app.js`.
+
 It is plain HTML, CSS and JS with no build step. It also works from `file://`,
 because nothing is fetched at runtime.
 

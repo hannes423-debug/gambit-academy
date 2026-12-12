@@ -23,6 +23,7 @@ function KidsBoard(el, opts){
   this.pos = null;
   this.sel = -1;
   this.legal = [];
+  this.showDests = true;          /* false in quizzes: legal squares still work, but are not drawn */
   this.flip = false;
   this.interactive = true;
   this.squareMode = false;
@@ -103,7 +104,7 @@ KidsBoard.prototype = {
       const light = ((i >> 3) + (i % 8)) % 2 === 0;
       let cls = 'kb__sq ' + (light ? 'is-light' : 'is-dark');
       if (i === this.sel) cls += ' is-sel';
-      if (this.legal.indexOf(i) >= 0) cls += p ? ' is-dest is-capture' : ' is-dest';
+      if (this.showDests && this.legal.indexOf(i) >= 0) cls += p ? ' is-dest is-capture' : ' is-dest';
       if (this.last && (i === this.last.from || i === this.last.to)) cls += ' is-last';
       for (const m in this.marks) if (this.marks[m].has(i)) cls += ' is-' + m;
       if (this.stars.has(i)) cls += ' is-star';

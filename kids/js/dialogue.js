@@ -30,7 +30,7 @@ const Dialogue = (function(){
     'promotion', 'castle', 'illegal', 'stuck',
     'hint_select', 'hint_selected', 'hint_illegal', 'hint_demo',
     'idle_none', 'idle_selected', 'idle_after_illegal',
-    'star_collected', 'stars_done', 'tap_right', 'tap_wrong',
+    'star_collected', 'stars_done', 'test_help', 'test_done', 'test_idle', 'tap_right', 'tap_wrong',
     'lesson_done', 'lesson', 'sticker', 'game_over'
   ];
   const EXPRESSIONS = ['teach', 'neutral', 'explain', 'listen', 'happy', 'celebrate', 'giggle', 'wow', 'think', 'wink', 'sad', 'sleepy'];
