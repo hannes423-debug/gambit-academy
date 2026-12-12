@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8ED2FF">
+<meta name="description" content="Gambit-akatemia: lasten shakkikoulu, jossa Pöllö-ope opettaa nappulat yksi kerrallaan.">
+<title>Gambit-akatemia – lasten shakkikoulu</title>
+<link rel="icon" href="assets/sprites/av-owl.png">
+<link rel="apple-touch-icon" href="assets/sprites/av-owl.png">
+<link rel="stylesheet" href="css/kids.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ================= HOME ================= -->
+  <section class="scr is-active" id="home" data-screen="home">
+    <header class="top">
+      <a class="parents" href="../" title="Aikuisten Gambit Academy">Aikuisille</a>
+      <div style="flex:1"></div>
+      <div class="starcount" aria-label="Tähdet"><img src="assets/sprites/star.png" alt=""><span data-stars>0</span></div>
+      <button class="round" data-act="sound" aria-label="Ääni päälle tai pois"><img src="assets/sprites/ic-sound.png" alt=""></button>
+    </header>
+    <div class="home">
+      <h1 class="logo">Gambit<small>akatemia</small></h1>
+      <div class="home__hero coach">
+        <img class="owl" data-owl src="assets/sprites/owl-teach.png" alt="Pöllö-ope">
+        <div class="bubble is-hidden" data-bubble role="status" aria-live="polite"><p data-bubble-text>Hei!</p></div>
+      </div>
+      <div class="home__btns">
+        <button class="bigbtn bigbtn--learn" data-go="map"><img src="assets/sprites/char-pawn.png" alt=""><span>Opi</span></button>
+        <button class="bigbtn bigbtn--play" data-go="setup"><img src="assets/sprites/char-knight.png" alt=""><span>Pelaa</span></button>
+        <button class="bigbtn bigbtn--stickers" data-go="stickers"><img src="assets/sprites/chest.png" alt=""><span>Tarrat</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LESSON MAP ================= -->
+  <section class="scr" id="map" data-screen="map">
+    <header class="top">
+      <button class="round" data-act="back" aria-label="Takaisin"><img src="assets/sprites/ic-home.png" alt=""></button>
+      <div class="top__title">Oppitunnit</div>
+      <div class="starcount"><img src="assets/sprites/star.png" alt=""><span data-stars>0</span></div>
+    </header>
+    <div class="scroll"><div class="map" id="mapList"></div></div>
+  </section>
+
+  <!-- ================= CHOOSE A GAME ================= -->
+  <section class="scr" id="setup" data-screen="setup">
+    <header class="top">
+      <button class="round" data-act="back" aria-label="Takaisin"><img src="assets/sprites/ic-home.png" alt=""></button>
+      <div class="top__title">Pelaa</div>
+      <div style="width:54px"></div>
+    </header>
+    <div class="choose">
+      <button class="choice" data-play="easy">
+        <span class="choice__pics"><img src="assets/sprites/av-owl.png" alt=""></span>
+        <span><span class="choice__t">Helppo peli</span><br><span class="choice__s">Tietokone pelaa mustilla</span>
+          <span class="choice__lvl"><img src="assets/sprites/star.png" alt=""></span></span>
+      </button>
+      <button class="choice" data-play="medium">
+        <span class="choice__pics"><img src="assets/sprites/char-crown.png" alt="" style="object-fit:contain"></span>
+        <span><span class="choice__t">Vähän vaikeampi</span><br><span class="choice__s">Tietokone pitää nappuloistaan huolta</span>
+          <span class="choice__lvl"><img src="assets/sprites/star.png" alt=""><img src="assets/sprites/star.png" alt=""></span></span>
+      </button>
+      <button class="choice" data-play="friend">
+        <span class="choice__pics"><img src="assets/sprites/av-boy.png" alt=""><img src="assets/sprites/av-girl.png" alt=""></span>
+        <span><span class="choice__t">Kaveripeli</span><br><span class="choice__s">Kaksi pelaajaa, yksi laite</span></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= GAME ================= -->
+  <section class="scr" id="game" data-screen="game">
+    <header class="top">
+      <button class="round" data-act="back" aria-label="Lopeta peli"><img src="assets/sprites/ic-home.png" alt=""></button>
+      <div class="top__title" id="gmTitle">Peli</div>
+      <button class="round" data-act="sound" aria-label="Ääni päälle tai pois"><img src="assets/sprites/ic-sound.png" alt=""></button>
+    </header>
+    <div class="stage">
+      <div class="stage__main">
+      <div class="strip"><img class="av" id="gmOppAv" src="assets/sprites/av-owl.png" alt=""><span id="gmOppName">Musta</span><span class="strip__caps" id="gmOppCaps"></span><span class="turn" id="gmTurnB" hidden>Vuoro</span></div>
+      <div class="stage__board"><div class="kb" id="gmBoard"></div></div>
+      <div class="strip"><img class="av" src="assets/sprites/av-boy.png" alt="" id="gmMeAv"><span id="gmMeName">Sinä</span><span class="strip__caps" id="gmMeCaps"></span><span class="turn" id="gmTurnW">Sinun vuorosi</span></div>
+      </div>
+      <div class="stage__side">
+        <div class="coach stage__coach">
+          <img class="owl" data-owl src="assets/sprites/owl-teach.png" alt="Pöllö-ope">
+          <div class="bubble is-hidden" data-bubble role="status" aria-live="polite"><p data-bubble-text></p></div>
+        </div>
+        <div class="stage__bar">
+          <button class="ctl" data-act="undo" id="gmUndo" aria-label="Peru siirto"><img src="assets/sprites/btn-back.png" alt=""></button>
+          <button class="hintbtn" data-hint data-act="hint" aria-label="Vinkki">?</button>
+          <button class="ctl" data-act="newgame" aria-label="Uusi peli"><img src="assets/sprites/btn-retry.png" alt=""></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LESSON ================= -->
+  <section class="scr" id="lesson" data-screen="lesson">
+    <header class="top">
+      <button class="round" data-act="back" aria-label="Takaisin karttaan"><img src="assets/sprites/ic-home.png" alt=""></button>
+      <div class="dots" id="lsDots"></div>
+      <button class="round" data-act="sound" aria-label="Ääni päälle tai pois"><img src="assets/sprites/ic-sound.png" alt=""></button>
+    </header>
+    <div class="stage">
+      <div class="stage__board" id="lsArea">
+        <div class="kb" id="lsBoard"></div>
+        <div class="charstage" id="lsChar" hidden><img id="lsCharImg" src="" alt=""><div class="charstage__name" id="lsCharName"></div></div>
+      </div>
+      <div class="stage__side">
+        <div class="coach stage__coach">
+          <img class="owl" data-owl src="assets/sprites/owl-teach.png" alt="Pöllö-ope">
+          <div class="bubble is-hidden" data-bubble role="status" aria-live="polite"><p data-bubble-text></p></div>
+        </div>
+        <div class="stage__bar">
+          <button class="ctl" data-act="replay" id="lsReplay" aria-label="Katso uudelleen" hidden><img src="assets/sprites/btn-retry.png" alt=""></button>
+          <button class="hintbtn" data-hint data-act="hint" id="lsHint" aria-label="Vinkki">?</button>
+          <button class="btn btn--green" data-act="next" id="lsNext" hidden>Jatka
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STICKER BOOK ================= -->
+  <section class="scr" id="stickers" data-screen="stickers">
+    <header class="top">
+      <button class="round" data-act="back" aria-label="Takaisin"><img src="assets/sprites/ic-home.png" alt=""></button>
+      <div class="top__title">Tarrakirja</div>
+      <div class="starcount"><img src="assets/sprites/star.png" alt=""><span data-stars>0</span></div>
+    </header>
+    <div class="scroll"><div class="album" id="album"></div></div>
+  </section>
+
+  <!-- ================= CELEBRATION ================= -->
+  <div class="party" id="party" role="dialog" aria-modal="true">
+    <div class="rain" id="rain"></div>
+    <div class="party__card">
+      <img class="party__pic" id="partyPic" src="assets/sprites/chest.png" alt="">
+      <div class="party__title" id="partyTitle">Hienoa!</div>
+      <p class="party__text" id="partyText"></p>
+      <div class="party__stars" id="partyStars"></div>
+      <div class="party__btns" id="partyBtns"></div>
+    </div>
+  </div>
+</div>
+
+<script src="js/rules.js"></script>
+<script src="js/diagnose.js"></script>
+<script src="js/dialogue.js"></script>
+<script src="js/dialogue-fi.js"></script>
+<script src="js/lessons.js"></script>
+<script src="js/board.js"></script>
+<script src="js/tutor.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
