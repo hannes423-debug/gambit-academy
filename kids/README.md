@@ -8,6 +8,19 @@ A Finnish chess school for ages 4–8, served at `/kids/`. Pöllö-ope (the owl
 teacher) stays with the child in lessons and in real games. The owl names
 pieces, explains moves, and explains *why* a move is not allowed.
 
+**When a child is stuck** in a lesson exercise (wrong tries in a row, or a pause),
+help comes in two steps. After 2 wrong tries or the first pause, a **picture card**
+shows what to look for: the crosses on the kings' crowns, glowing light or dark
+squares, or a little board with green dots where the piece can go. The owl says
+the task again. After 4 wrong tries or a second pause, the board shows it: the
+target squares glow, or a ghost piece makes the next move toward a star. If a
+piece can no longer reach a star (a pawn walked past it), the owl says so kindly
+and the exercise starts again, so a child is never left without a way forward.
+The thresholds are `Lesson.HELP1` and `Lesson.HELP2` in `js/app.js`.
+
+The owl's speech bubble has a fixed size on the play and lesson screens.
+Longer lines get a smaller font, so the board and the buttons never move.
+
 Each piece lesson ends with a **quiz** (*Koe*): the child collects the stars
 without the legal-move dots and without the hint button. Help appears only if
 the child keeps getting it wrong: 3 refused moves in a row (or 2 idle nudges).

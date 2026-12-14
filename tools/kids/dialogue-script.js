@@ -34,7 +34,7 @@ const GROUPS = [
   ]],
   ['Touching pieces', [
     ['piece_touched', 'The child picks up one of their own pieces: the owl names it. In lessons only the first time; in games less often as the child gets more experienced. Also when the child taps the big piece picture on a lesson\'s "meet" screen.'],
-    ['piece_moves', 'Explains how the selected piece moves: after the hint button with a piece selected, and sometimes in games instead of just the name.'],
+    ['piece_moves', 'Explains how the selected piece moves: after the hint button with a piece selected, sometimes in games instead of just the name, and in lesson exercises together with the picture card of how the piece moves (after 2 wrong tries or a pause).'],
     ['opponent_touched', 'The child taps an opponent\'s piece while it is their turn.'],
     ['not_your_turn', 'The child taps or asks for a hint while the computer is thinking.'],
     ['lesson_wrong_piece', 'In a lesson exercise, the child tries to move a different piece than the one being practised.']
@@ -61,12 +61,12 @@ const GROUPS = [
   ]],
   ['The hint button', [
     ['hint_select', 'Hint pressed with no piece selected: the movable pieces glow.'],
-    ['hint_demo', 'Hint pressed a second time: a ghost piece shows one possible move.'],
+    ['hint_demo', 'Hint pressed a second time, or a lesson exercise after 4 wrong tries (or a long pause): a ghost piece shows one possible move.'],
     ['hint_selected', 'Not used yet (the piece_moves lines are used instead).'],
     ['hint_illegal', 'Not used yet (the illegal lines are used instead).']
   ]],
   ['When the child has not done anything for a while', [
-    ['idle_none', 'About 13–20 seconds without a move, no piece selected. At most 3 nudges, further apart each time.'],
+    ['idle_none', 'In games: about 13–20 seconds without a move, no piece selected. At most 3 nudges, further apart each time. (Lessons give their own help instead: see the lesson exercises.)'],
     ['idle_selected', 'The same, but a piece is selected.'],
     ['idle_after_illegal', 'The same, shortly after a move that was not allowed.']
   ]],
@@ -74,13 +74,13 @@ const GROUPS = [
     ['star_collected', 'A star is collected in a lesson exercise.'],
     ['stars_done', 'All stars of an exercise are collected (when the exercise has no line of its own).'],
     ['tap_right', 'Lesson 1 tap exercises: the right kind of square.'],
-    ['tap_wrong', 'Lesson 1 tap exercises: the wrong kind of square.'],
+    ['tap_wrong', 'Lesson 1 tap exercises: the wrong kind of square. Also when a piece can no longer reach a star (a pawn walked past it) and the exercise starts again.'],
     ['lesson_done', 'A lesson is finished (with the reward screen).'],
     ['sticker', 'Not used yet (the reward screen shows the sticker text).']
   ]],
   ['Quizzes (the last step of each piece lesson, with no dots)', [
     ['test_help', 'The child made 3 wrong tries in a row (or sat still through 2 nudges): the dots come back.'],
-    ['test_idle', 'Idle nudge during a quiz while the dots are still hidden.'],
+    ['test_idle', 'During a quiz while the dots are still hidden: after 2 wrong tries or a pause, with the picture card of how the piece moves.'],
     ['test_done', 'The quiz is finished. The first line when done without help (3rd star), the "help" line when the dots had to be shown.']
   ]]
 ];
@@ -138,7 +138,7 @@ GROUPS.forEach(([title, triggers]) => {
 
 w('## Lessons, step by step');
 w('');
-w('In the order the child hears them. Lines said at the start of a step stay on screen; "done" lines are said when the step is completed.');
+w('In the order the child hears them. Lines said at the start of a step stay on screen; "done" lines are said when the step is completed. A tap exercise\'s line is said again, with a picture of what to look for, when the child is stuck (2 wrong taps or a pause).');
 w('');
 LESSONS.forEach((l, n) => {
   w('### Lesson ' + (n + 1) + ': ' + l.title);

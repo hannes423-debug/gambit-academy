@@ -175,7 +175,14 @@ button:focus-visible, a:focus-visible{ outline:4px solid #fff; outline-offset:3p
 .stage__main{ flex:1; min-height:0; display:flex; flex-direction:column; gap:4px; }
 .kb{ flex:none; }
 .stage__board{ flex:1; min-height:0; display:flex; align-items:center; justify-content:center; position:relative; }
-.stage__bar{ display:flex; align-items:center; justify-content:center; gap:12px; padding-top:4px; }
+.stage__bar{ display:flex; align-items:center; justify-content:center; gap:12px; padding-top:4px; min-height:84px; }
+/* The speech bubble has a FIXED height on the play and lesson screens, so the
+   board and buttons never move when the owl starts a longer line. Long lines
+   get a smaller font instead (Tutor.fit). */
+.stage .bubble{ height:150px; min-height:0; flex:none; overflow:hidden; display:flex; align-items:center; }
+.stage__coach .owl{ aspect-ratio: 1 / 1.05; object-fit:contain; object-position:50% 100%; }   /* every expression takes the same space */
+.stage__coach{ flex:none; }
+.stage .bubble p{ width:100%; }
 .stage__side{ display:contents; }
 .strip{ display:flex; align-items:center; gap:8px; min-height:34px; padding:0 6px; font-weight:900; font-size:18px; }
 .strip img.av{ width:34px; height:34px; }
@@ -240,7 +247,8 @@ button:focus-visible, a:focus-visible{ outline:4px solid #fff; outline-offset:3p
 /* phone portrait: give the board every pixel we can */
 @media (max-aspect-ratio: 5/4), (max-width: 639px){
   .stage .owl{ width:68px; }
-  .stage .bubble{ min-height:54px; padding:9px 13px; font-size:clamp(17px, 4.4vw, 21px); margin-bottom:10px; }
+  .stage .bubble{ flex:1; height:100px; padding:8px 13px; font-size:clamp(17px, 4.4vw, 21px); margin-bottom:10px; }
+  .stage__bar{ min-height:78px; }
   .stage .hintbtn{ width:74px; height:74px; line-height:74px; font-size:48px; }
   .stage .ctl{ width:58px; height:58px; }
   .stage .ctl img{ width:44px; height:44px; }
@@ -258,7 +266,8 @@ button:focus-visible, a:focus-visible{ outline:4px solid #fff; outline-offset:3p
   .stage__side{ gap:8px; }
   .stage__coach{ flex-direction:row !important; align-items:flex-end !important; }
   .stage__coach .owl{ width:60px !important; order:0 !important; }
-  .stage__coach .bubble{ order:1 !important; font-size:16px; padding:8px 12px; min-height:0; margin-bottom:8px !important; }
+  .stage__coach .bubble{ flex:1; order:1 !important; font-size:16px; padding:8px 12px; height:140px; min-height:0; margin-bottom:8px !important; }
+  .stage__bar{ min-height:62px; }
   .stage__coach .bubble::before{ left:-14px !important; bottom:14px !important; transform: rotate(45deg) skew(10deg,10deg) !important; }
   .hintbtn, .stage .hintbtn{ width:60px; height:60px; line-height:60px; font-size:40px; }
   .ctl, .stage .ctl{ width:50px; height:50px; }
@@ -422,3 +431,27 @@ button:focus-visible, a:focus-visible{ outline:4px solid #fff; outline-offset:3p
 #stickers::before{ background-image:url(../assets/sprites/bg-class.png); }
 #map.scr--scene::before{ opacity:.75; }
 .scr--scene-soft::before{ opacity:.35; filter: blur(1px); }
+
+/* ---------- picture hints (a stuck child gets a picture of what to look for) ---------- */
+.pic{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:6; background:rgba(255,251,240,.97);
+  border:4px solid var(--yellow); border-radius:28px; padding:16px 18px; box-shadow:0 10px 30px rgba(60,40,10,.35);
+  display:flex; flex-direction:column; align-items:center; gap:10px; cursor:pointer; max-width:88%; }
+.pic.is-pop{ animation: picIn .45s cubic-bezier(.3,1.6,.5,1) both; }
+@keyframes picIn{ from{ transform:translate(-50%,-50%) scale(.6); opacity:0; } to{ transform:translate(-50%,-50%); opacity:1; } }
+.pic__row{ display:flex; gap:22px; align-items:flex-end; }
+.pic__king{ position:relative; width:clamp(64px, 20vw, 110px); }
+.pic__king img{ width:100%; display:block; }
+.pic__ring{ position:absolute; left:50%; top:10%; width:58%; aspect-ratio:1; transform:translate(-50%,-50%); border:5px solid #F59E0B;
+  border-radius:50%; box-shadow:0 0 0 4px rgba(255,255,255,.8), 0 0 18px #FACC15; animation: ring 1.1s ease-in-out infinite; }
+@keyframes ring{ 0%,100%{ transform:translate(-50%,-50%) scale(1); } 50%{ transform:translate(-50%,-50%) scale(1.22); } }
+.pic__grid{ display:grid; border-radius:12px; overflow:hidden; box-shadow:0 0 0 4px #8B5A2B; }
+.pic__grid i{ position:relative; overflow:hidden; width:clamp(30px, 8.5vw, 46px); height:clamp(30px, 8.5vw, 46px); display:grid; place-items:center; background:#F3DDB5; }
+.pic__grid i.d{ background:#C89A64; }
+.pic__grid i.t{ box-shadow: inset 0 0 0 4px #F59E0B; animation: tgt 1s ease-in-out infinite; }
+@keyframes tgt{ 50%{ box-shadow: inset 0 0 0 7px #FACC15; } }
+.pic__grid img{ position:absolute; left:5%; top:5%; width:90%; height:90%; object-fit:contain; }
+.pic__grid b{ width:34%; aspect-ratio:1; border-radius:50%; background:#22C55E; box-shadow:0 0 0 3px rgba(255,255,255,.85);
+  animation: dot 1.4s ease-in-out infinite; animation-delay: calc(var(--k) * 90ms); }
+.pic__grid b.x{ position:absolute; inset:8%; width:auto; border-radius:50%; background:none; box-shadow: inset 0 0 0 4px #22C55E; }
+.pic__grid b.soft{ opacity:.55; }
+@keyframes dot{ 0%,100%{ transform:scale(.8); } 40%{ transform:scale(1.15); } }

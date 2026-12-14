@@ -62,7 +62,7 @@ king_touched_1	Tässä on kuningas. Hänestä täytyy pitää erityisen hyvää 
 king_touched_2	Kuningas! Hän on koko pelin tärkein nappula.   [king (kuningas)]
 ```
 
-**piece_moves**: Explains how the selected piece moves: after the hint button with a piece selected, and sometimes in games instead of just the name.
+**piece_moves**: Explains how the selected piece moves: after the hint button with a piece selected, sometimes in games instead of just the name, and in lesson exercises together with the picture card of how the piece moves (after 2 wrong tries or a pause).
 
 ```
 pawn_moves	Sotilas kulkee suoraan eteenpäin, yhden ruudun kerrallaan. Mutta ensimmäisellä siirrollaan se saa halutessaan hypätä kaksi ruutua!   [pawn (sotilas)]
@@ -235,7 +235,7 @@ hint_select_2	Katso! Nämä hohtavat nappulat voivat liikkua. Kosketa yhtä ja k
 hint_select_check	Voi ei, kuninkaasi on shakissa! Vain tietyt siirrot voivat pelastaa sen. Hohtavat nappulat näyttävät vaihtoehdot!   [when: check]
 ```
 
-**hint_demo**: Hint pressed a second time: a ghost piece shows one possible move.
+**hint_demo**: Hint pressed a second time, or a lesson exercise after 4 wrong tries (or a long pause): a ghost piece shows one possible move.
 
 ```
 hint_demo_1	Katso tarkkaan! Näin tämä nappula voisi liikkua!
@@ -256,7 +256,7 @@ hint_illegal_1	Punaiset ruudut näyttävät, minne ei voi mennä. Katsotaanpa, m
 
 ## When the child has not done anything for a while
 
-**idle_none**: About 13–20 seconds without a move, no piece selected. At most 3 nudges, further apart each time.
+**idle_none**: In games: about 13–20 seconds without a move, no piece selected. At most 3 nudges, further apart each time. (Lessons give their own help instead: see the lesson exercises.)
 
 ```
 idle_none_1	Hmm... mietitkö seuraavaa siirtoa? Kosketa jotakin omaa nappulaasi, niin katsotaan yhdessä!
@@ -305,7 +305,7 @@ tap_right_1	Oikein! Löysit sen!
 tap_right_2	Jes! Juuri oikea ruutu!
 ```
 
-**tap_wrong**: Lesson 1 tap exercises: the wrong kind of square.
+**tap_wrong**: Lesson 1 tap exercises: the wrong kind of square. Also when a piece can no longer reach a star (a pawn walked past it) and the exercise starts again.
 
 ```
 tap_wrong_1	Melkein! Ei haittaa. Kokeillaan vielä kerran!
@@ -332,7 +332,7 @@ test_help_1	Autetaanpa vähän! Katso vihreitä pisteitä. Niihin tämä nappula
 test_help_2	Ei hätää! Näytän sinulle, mihin nappula pääsee.
 ```
 
-**test_idle**: Idle nudge during a quiz while the dots are still hidden.
+**test_idle**: During a quiz while the dots are still hidden: after 2 wrong tries or a pause, with the picture card of how the piece moves.
 
 ```
 test_idle_1	Mieti ihan rauhassa. Miten tämä nappula liikkuikaan?
@@ -348,7 +348,7 @@ test_done_help	Koe suoritettu! Hienosti tehty. Ensi kerralla osaat tämän ehkä
 
 ## Lessons, step by step
 
-In the order the child hears them. Lines said at the start of a step stay on screen; "done" lines are said when the step is completed.
+In the order the child hears them. Lines said at the start of a step stay on screen; "done" lines are said when the step is completed. A tap exercise's line is said again, with a picture of what to look for, when the child is stuck (2 wrong taps or a pause).
 
 ### Lesson 1: Shakkilauta
 

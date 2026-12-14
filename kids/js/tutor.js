@@ -44,7 +44,8 @@ const Tutor = {
              quiz: () => bool      true while a quiz hides the legal squares: the tutor
                                    then explains refusals but never points at a legal move
              onMistake: ()         a refused move (the controller counts them)
-             onStall: (nudges)     an idle nudge happened } */
+             onIdle: (nudges)      an idle nudge is due; return true if the controller
+                                   handled it (lessons show their own help) } */
   bind(board, cfg){
     this.board = board;
     this.cfg = Object.assign({ mode: 'game', verbosity: 1, myColor: 'w' }, cfg || {});
@@ -76,6 +77,7 @@ const Tutor = {
     this.speakUntil = now + Math.max(Math.min(read, 4000), voiced);
     const t = this.ui.text;
     t.textContent = entry.text;
+    this.fit();
     const b = this.ui.bubble;
     b.classList.remove('is-hidden', 'is-pop'); void b.offsetWidth; b.classList.add('is-pop');
     this.express(entry.expression);
@@ -86,6 +88,19 @@ const Tutor = {
   },
   sayT(trigger, ctx, opts){ return this.say(Dialogue.pick(trigger, ctx), opts); },
   sayId(id, ctx, opts){ return this.say(Dialogue.line(id, ctx), opts); },
+  /** Shrink the font until the line fits the bubble (its height is fixed on
+      the play and lesson screens, so nothing around it moves). */
+  fit(){
+    const b = this.ui && this.ui.bubble;
+    if (!b) return;
+    const t = this.ui.text;
+    b.style.fontSize = '';
+    const cs = getComputedStyle(b);
+    const room = b.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    if (!t || room <= 0 || cs.overflow !== 'hidden') return;      /* only the fixed-height bubbles */
+    let size = parseFloat(cs.fontSize) || 18;
+    while (t.offsetHeight > room + 1 && size > 12){ size -= 1; b.style.fontSize = size + 'px'; }
+  },
   replay(){ if (this.speaking) Voice.speak(this.speaking); this.activity(); },
   quietBubble(){ if (this.ui && this.ui.bubble) this.ui.bubble.classList.add('is-dim'); setTimeout(() => this.ui && this.ui.bubble && this.ui.bubble.classList.remove('is-dim'), 10); },
   express(x){
@@ -315,11 +330,7 @@ const Tutor = {
     if (Date.now() < this.speakUntil) return;
     this.nudges++;
     this.lastActivity = Date.now();
-    if (this.quiz()){
-      this.sayT('test_idle');
-      if (this.cfg.onStall) this.cfg.onStall(this.nudges);
-      return;
-    }
+    if (this.cfg.onIdle && this.cfg.onIdle(this.nudges)) return;   /* the lesson gives its own help */
     this.setHint(true);
     const pos = this.pos();
     const sel = this.board.sel;
