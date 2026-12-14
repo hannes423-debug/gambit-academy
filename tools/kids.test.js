@@ -170,6 +170,9 @@ if (hasDialogue){
   LESSONS.forEach(l => l.steps.forEach(s => { (s.say ? [].concat(s.say) : []).forEach(id => lessonRefs.push(id)); if (s.done) lessonRefs.push(s.done); }));
   const missing = lessonRefs.filter(id => ids.indexOf(id) < 0);
   ok(!missing.length, 'every lesson line exists: ' + missing.join(', '));
+  /* only the owl speaks: no line may introduce itself as a chess piece */
+  const pieceVoice = entries.filter(e => /\b(minä olen|olen)\s+(sotilas|torni|lähetti|ratsu|kuningatar|kuningas)\b/i.test(e.text));
+  ok(!pieceVoice.length, 'no piece speaks for itself: ' + pieceVoice.map(e => e.id).join(', '));
 
   section('5. Every lesson exercise can be completed');
   for (const l of LESSONS){

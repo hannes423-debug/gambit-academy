@@ -1,5 +1,7 @@
 /* ============================================================================
    FINNISH DIALOGUE — Pöllö-ope's lines.
+   Only the owl speaks. The pieces never talk: the owl introduces them
+   ("Tässä on torni! Se kulkee…"), so every line suits the owl's face and voice.
    Data only. Each line has a unique id so that a recorded voice file can be
    attached later (Dialogue.audioManifest[id] = 'fi/<id>.mp3') without
    changing anything else. Keep lines short: a child of 4–8 should be able to
@@ -30,7 +32,7 @@
     /* ---------- touching a piece: its name, and what it does ---------- */
     L('pawn_touched_1', 'piece_touched', 'Tämä on sotilas!', 'happy', P('p')),
     L('pawn_touched_2', 'piece_touched', 'Sotilas! Se kävelee eteenpäin.', 'explain', P('p')),
-    L('knight_touched_1', 'piece_touched', 'Hei! Minä olen ratsu!', 'happy', P('n')),
+    L('knight_touched_1', 'piece_touched', 'Hei, tämä on ratsu!', 'happy', P('n')),
     L('knight_touched_2', 'piece_touched', 'Ratsu! Se hyppää L-kirjaimen muotoisesti.', 'explain', P('n')),
     L('bishop_touched_1', 'piece_touched', 'Tämä on lähetti!', 'happy', P('b')),
     L('bishop_touched_2', 'piece_touched', 'Lähetti! Se liukuu vinottain.', 'explain', P('b')),
@@ -167,41 +169,41 @@
     L('l1_kings_done', 'lesson', 'Löysit kuninkaat! Ne ovat pelin tärkeimmät nappulat.', 'celebrate', { priority: 5 }),
 
     /* ---------- LESSON 2: the pawn ---------- */
-    L('l2_meet', 'lesson', 'Hei! Minä olen sotilas. Kävelen aina eteenpäin, en koskaan taaksepäin.', 'happy', { priority: 5 }),
+    L('l2_meet', 'lesson', 'Tässä on sotilas! Se kävelee aina eteenpäin, ei koskaan taaksepäin.', 'happy', { priority: 5 }),
     L('l2_demo', 'lesson', 'Ensimmäisellä siirrolla sotilas voi hypätä kaksi ruutua. Sen jälkeen yhden kerrallaan.', 'explain', { priority: 5 }),
     L('l2_try', 'lesson', 'Nyt sinä! Vie sotilas tähtien luo.', 'explain', { priority: 5 }),
     L('l2_capture_demo', 'lesson', 'Sotilas syö vinottain: yksi ruutu eteenpäin ja sivulle.', 'explain', { priority: 5 }),
     L('l2_capture_try', 'lesson', 'Syö tähdillä merkityt nappulat! Suoraan edessä oleva on tiellä.', 'explain', { priority: 5 }),
 
     /* ---------- LESSON 3: the rook ---------- */
-    L('l3_meet', 'lesson', 'Minä olen torni! Kuljen suoraan: ylös, alas ja sivuille.', 'happy', { priority: 5 }),
+    L('l3_meet', 'lesson', 'Tässä on torni! Se kulkee suoraan: ylös, alas ja sivuille.', 'happy', { priority: 5 }),
     L('l3_demo', 'lesson', 'Torni voi liukua pitkän matkan yhdellä siirrolla.', 'explain', { priority: 5 }),
     L('l3_try', 'lesson', 'Kerää tähdet tornilla!', 'explain', { priority: 5 }),
     L('l3_blocked', 'lesson', 'Torni ei voi hypätä. Jos oma nappula on tiellä, matka pysähtyy. Kerää tähdet!', 'think', { priority: 5 }),
     L('l3_capture', 'lesson', 'Torni syö samalla tavalla kuin kulkee. Syö kaikki tähtinappulat!', 'explain', { priority: 5 }),
 
     /* ---------- LESSON 4: the bishop ---------- */
-    L('l4_meet', 'lesson', 'Minä olen lähetti. Liu\'un vinottain, kuin liukumäessä!', 'happy', { priority: 5 }),
+    L('l4_meet', 'lesson', 'Tässä on lähetti. Se liukuu vinottain, kuin liukumäessä!', 'happy', { priority: 5 }),
     L('l4_demo', 'lesson', 'Huomaa: lähetti pysyy aina samanvärisillä ruuduilla.', 'explain', { priority: 5 }),
     L('l4_try', 'lesson', 'Kerää tähdet lähetillä!', 'explain', { priority: 5 }),
     L('l4_blocked', 'lesson', 'Oma sotilas on yhdellä reitillä tiellä. Löydätkö toisen reitin?', 'think', { priority: 5 }),
     L('l4_capture', 'lesson', 'Syö tähtinappulat lähetillä!', 'explain', { priority: 5 }),
 
     /* ---------- LESSON 5: the knight ---------- */
-    L('l5_meet', 'lesson', 'Minä olen ratsu! Hyppään kuin hevonen: kaksi suoraan ja yksi sivulle.', 'happy', { priority: 5 }),
+    L('l5_meet', 'lesson', 'Tässä on ratsu! Se hyppää kuin hevonen: kaksi suoraan ja yksi sivulle.', 'happy', { priority: 5 }),
     L('l5_demo', 'lesson', 'Katso: hyppy on L-kirjaimen muotoinen.', 'explain', { priority: 5 }),
     L('l5_try', 'lesson', 'Kerää tähdet ratsulla!', 'explain', { priority: 5 }),
     L('l5_jump', 'lesson', 'Ratsu on ainoa, joka osaa hypätä muiden nappuloiden yli!', 'wow', { priority: 5 }),
     L('l5_capture', 'lesson', 'Ratsu syö sinne, minne se hyppää. Syö tähtinappulat!', 'explain', { priority: 5 }),
 
     /* ---------- LESSON 6: the queen ---------- */
-    L('l6_meet', 'lesson', 'Minä olen kuningatar, laudan vahvin! Kuljen suoraan ja vinottain.', 'happy', { priority: 5 }),
+    L('l6_meet', 'lesson', 'Tässä on kuningatar, laudan vahvin nappula! Se kulkee suoraan ja vinottain.', 'happy', { priority: 5 }),
     L('l6_demo', 'lesson', 'Kuningatar on kuin torni ja lähetti yhdessä.', 'explain', { priority: 5 }),
     L('l6_try', 'lesson', 'Kerää tähdet kuningattarella!', 'explain', { priority: 5 }),
     L('l6_capture', 'lesson', 'Syö kaikki tähtinappulat!', 'explain', { priority: 5 }),
 
     /* ---------- LESSON 7: the king ---------- */
-    L('l7_meet', 'lesson', 'Minä olen kuningas, pelin tärkein nappula. Otan yhden askeleen kerrallaan.', 'happy', { priority: 5 }),
+    L('l7_meet', 'lesson', 'Tässä on kuningas, pelin tärkein nappula. Se ottaa yhden askeleen kerrallaan.', 'happy', { priority: 5 }),
     L('l7_demo', 'lesson', 'Kuningas voi astua mihin suuntaan tahansa, mutta vain yhden ruudun.', 'explain', { priority: 5 }),
     L('l7_try', 'lesson', 'Vie kuningas tähtien luo!', 'explain', { priority: 5 }),
     L('l7_danger', 'lesson', 'Kuningas ei saa mennä ruutuun, jota vastustaja uhkaa. Musta torni vartioi omaa linjaansa!', 'wow', { priority: 5 }),
