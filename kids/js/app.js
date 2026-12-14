@@ -60,15 +60,20 @@ const App = {
   },
   leave(id){
     if (id === 'game' || id === 'lesson') Tutor.unbind();
-    if (id === 'lesson') Lesson.stop();
+    if (id === 'lesson'){ Lesson.stop(); Picture.hide(); }
     Voice.stop();
   },
   enter(id){
     const scr = $('#' + id);
     Tutor.mount(scr);
     if (id === 'home') Home.enter();
-    if (id === 'map') MapView.render();
-    if (id === 'stickers') Album.render();
+    if (id === 'map'){ MapView.render(); Tutor.sayT('map', {}, { force: true }); }
+    if (id === 'setup') Tutor.sayT('setup', {}, { force: true });
+    if (id === 'stickers'){
+      Album.render();
+      const empty = !Store.d.stickers.length;
+      Tutor.sayT('album', { reason: empty ? 'empty' : null }, { force: true });
+    }
     requestAnimationFrame(fitBoards);
   },
   refreshStars(){ $$('[data-stars]').forEach(e => e.textContent = Store.d.stars); },
@@ -126,7 +131,7 @@ const MapView = {
         '<span class="node__body"><span class="node__num">Kaikki nappulat osattu!</span><br><span class="node__title">Isompaan akatemiaan</span>' +
         '<br><span class="node__soon">Yhdessä aikuisen kanssa</span></span></button>' : '') +
     '<div class="map__head">Tulossa pian</div>' +
-    LESSONS_SOON.map(l => '<div class="node is-soon"><span class="node__pic"><img src="' + SPR(l.icon) + '" alt=""></span>' +
+    LESSONS_SOON.map(l => '<div class="node is-soon" data-act="soon"><span class="node__pic"><img src="' + SPR(l.icon) + '" alt=""></span>' +
       '<span class="node__body"><span class="node__title">' + l.title + '</span><br><span class="node__soon">Pian!</span></span></div>').join('');
   }
 };
@@ -314,12 +319,13 @@ const Game = {
     const after = await this.board.play(mv);
     this.plies++;
     if (captured) this.caps[Rules.isW(before.board[mv.from]) ? 'w' : 'b'].push(captured);
-    Tutor.moved({ mv, before, after, captured });
+    const said = Tutor.moved({ mv, before, after, captured });
     this.paint();
     if (this.checkEnd(after)) return;
     if (this.mode === 'friend'){
       const st = Diagnose.status(after);
       if (st.check){ this.markCheck(after); Tutor.sayT('check_received', {}, { force: true }); Tutor.setHint(true); }
+      else if (!said) Tutor.sayT('your_turn', { reason: after.turn }, { force: true });   /* "Mustan vuoro." */
       return;
     }
     this.board.interactive = false;
@@ -410,12 +416,78 @@ const Game = {
 /* ---------------------------------------------------------------------------
    LESSON RUNNER
    ------------------------------------------------------------------------- */
+/* ---------------------------------------------------------------------------
+   PICTURE HINTS — a card over the board showing what to look for.
+   ------------------------------------------------------------------------- */
+const Picture = {
+  timer: 0,
+  el(){ return $('#lsPic'); },
+  show(html, ms){
+    const el = this.el();
+    if (!el) return;
+    el.innerHTML = html;
+    el.hidden = false;
+    el.classList.remove('is-pop'); void el.offsetWidth; el.classList.add('is-pop');
+    clearTimeout(this.timer);
+    this.timer = setTimeout(() => this.hide(), ms || 7000);
+  },
+  hide(){ clearTimeout(this.timer); const el = this.el(); if (el) el.hidden = true; },
+  /** Both kings, with a glowing ring around the cross on their crowns. */
+  kings(){
+    return '<div class="pic__row">' + ['K', 'k'].map(p =>
+      '<div class="pic__king"><img src="' + PIECE_SRC(p) + '" alt=""><i class="pic__ring"></i></div>').join('') + '</div>';
+  },
+  /** A little board where the light (or dark) squares glow. */
+  squares(which){
+    let h = '<div class="pic__grid" style="grid-template-columns:repeat(4,auto)">';
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++){
+      const light = (r + c) % 2 === 0;
+      h += '<i class="' + (light ? '' : 'd') + ((which === 'light' && light) || (which === 'dark' && !light) ? ' t' : '') + '"></i>';
+    }
+    return h + '</div>';
+  },
+  /** How a piece moves: the piece in the middle of a little board, green dots
+      where it can go. Pawn: forward (the 2-square first step paler), or its
+      diagonal capture when the exercise is about capturing. */
+  pattern(t, capture){
+    const n = (t === 'n' || t === 'k' || t === 'p') ? 5 : 7, c = (n - 1) / 2;
+    const pr = t === 'p' ? n - 2 : c;                       /* the pawn stands near the bottom */
+    const dots = {}, enemy = {};
+    const add = (r, f, cls) => { if (r >= 0 && r < n && f >= 0 && f < n && !(r === pr && f === c)) dots[r + ',' + f] = cls || ''; };
+    const ray = (dr, df) => { for (let k = 1; k < n; k++) add(pr + dr * k, c + df * k); };
+    if (t === 'n') [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]].forEach(([a, b]) => add(pr + a, c + b));
+    if (t === 'k') for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) add(pr + a, c + b);
+    if (t === 'r' || t === 'q') [[1,0],[-1,0],[0,1],[0,-1]].forEach(([a, b]) => ray(a, b));
+    if (t === 'b' || t === 'q') [[1,1],[1,-1],[-1,1],[-1,-1]].forEach(([a, b]) => ray(a, b));
+    if (t === 'p'){
+      if (capture){ enemy[(pr - 1) + ',' + (c - 1)] = 1; enemy[(pr - 1) + ',' + (c + 1)] = 1; add(pr - 1, c - 1, 'x'); add(pr - 1, c + 1, 'x'); }
+      else { add(pr - 1, c); add(pr - 2, c, 'soft'); }
+    }
+    let h = '<div class="pic__grid" style="grid-template-columns:repeat(' + n + ',auto)">', k = 0;
+    for (let r = 0; r < n; r++) for (let f = 0; f < n; f++){
+      const key = r + ',' + f;
+      h += '<i class="' + ((r + f) % 2 ? 'd' : '') + '">';
+      if (r === pr && f === c) h += '<img src="' + PIECE_SRC(t.toUpperCase()) + '" alt="">';
+      else if (enemy[key]) h += '<img src="' + PIECE_SRC('p') + '" alt="">';
+      if (key in dots) h += '<b class="' + dots[key] + '" style="--k:' + (k++) + '"></b>';
+      h += '</i>';
+    }
+    return h + '</div>';
+  }
+};
+
 const Lesson = {
   board: null, lesson: null, i: 0, step: null, token: 0, pieceSq: -1, finished: false, tapped: null,
   /* quiz ('test' step) state: legal squares stay hidden until the child keeps missing */
   TEST_MISTAKES: 3,          /* wrong tries in a row before the dots appear */
   TEST_STALLS: 2,            /* …or this many idle nudges without a move */
   mistakes: 0, revealed: false, testHelped: false,
+  /* Help for a child who is stuck, in two steps (consecutive wrong tries, or idle nudges):
+       1  a picture card of what to look for (the crosses on the kings, a light or
+          dark square, how the piece moves) while the owl repeats the task
+       2  the board shows it: the target squares glow, or a ghost piece makes the
+          next move toward a star. In a quiz, step 2 is bringing the dots back. */
+  HELP1: 2, HELP2: 4,
   isMoveStep(s){ s = s || this.step; return !!s && (s.type === 'stars' || s.type === 'test'); },
   isQuiz(){ return !!this.step && this.step.type === 'test' && !this.revealed && !this.finished; },
   init(){
@@ -448,6 +520,7 @@ const Lesson = {
     const s = this.step = this.lesson.steps[this.i];
     this.finished = false;
     this.mistakes = 0; this.revealed = false;
+    Picture.hide();
     this.dots();
     $('#lsDots').classList.toggle('is-quiz', s.type === 'test');
     const b = this.board;
@@ -468,7 +541,7 @@ const Lesson = {
       canHint: () => this.isMoveStep() && !this.finished && !this.isQuiz(),
       quiz: () => this.isQuiz(),
       onMistake: () => this.mistake(),
-      onStall: n => { if (this.isQuiz() && n >= this.TEST_STALLS) this.reveal(); },
+      onIdle: n => this.idle(n),
       towards: (from, legal) => this.towards(from, legal),
       quiet: !this.isMoveStep(s) && s.type !== 'tap'
     });
@@ -580,6 +653,8 @@ const Lesson = {
       this.tapped.add(sq);
       this.board.setMarks('good', Array.from(this.tapped));
       this.board.collect(sq);
+      this.mistakes = 0;
+      Picture.hide();
       if (this.tapped.size >= this.step.count){
         this.finished = true;
         this.board.interactive = false;
@@ -592,6 +667,7 @@ const Lesson = {
       this.board.flash('bad', [sq], 1200);
       Tutor.sayT('tap_wrong', {}, { force: true });
       Tutor.setHint(true);
+      this.mistake();
     }
   },
   hintTap(){
@@ -614,6 +690,7 @@ const Lesson = {
     Tutor.activity();
     Tutor.setHint(false);
     this.conceal();                                  /* a correct move: back to no dots in a quiz */
+    Picture.hide();
     this.board.clearMarks();
     if (this.board.stars.has(mv.to)){
       this.board.stars.delete(mv.to);
@@ -633,12 +710,77 @@ const Lesson = {
     } else if (captured){
       Tutor.sayT('capture');
     }
+    if (this.towards(this.pieceSq, Rules.moves(this.board.pos, this.pieceSq)) == null) this.deadEnd();
+  },
+  /** The piece can no longer reach a star (a pawn walked past it): say so
+      kindly and start the exercise again, instead of leaving the child stuck. */
+  deadEnd(){
+    const tok = this.token;
+    this.finished = true;
+    this.board.interactive = false;
+    this.board.flash('bad', Array.from(this.board.stars), 2600);
+    setTimeout(() => {
+      if (tok !== this.token) return;
+      const p = this.board.pos.board[this.pieceSq];
+      Tutor.sayT('dead_end', { piece: p ? p.toLowerCase() : null }, { force: true });
+      const wait = Math.max(3200, Tutor.speakUntil - Date.now() + 400);
+      setTimeout(() => { if (tok === this.token) this.render(); }, wait);
+    }, 1400);
   },
   /* quiz help */
   mistake(){
-    if (!this.isQuiz()) return;
+    if (this.finished || !this.step) return;
     this.mistakes++;
-    if (this.mistakes >= this.TEST_MISTAKES) this.reveal();
+    const n = this.mistakes;
+    if (this.isQuiz()){
+      if (n >= this.TEST_MISTAKES) return this.reveal();
+      if (n === this.HELP1) this.helpLater(1);
+      return;
+    }
+    if (n >= this.HELP1 && n % 2 === 0) this.helpLater(n >= this.HELP2 ? 2 : 1);
+  },
+  /** An idle nudge is due (Tutor counts them: 1, 2, 3). */
+  idle(n){
+    if (!this.step || this.finished || !(this.isMoveStep() || this.step.type === 'tap')) return false;
+    if (this.isQuiz()){
+      if (n >= this.TEST_STALLS) this.reveal(); else this.help(1);
+      return true;
+    }
+    this.help(Math.min(n, 2));
+    return true;
+  },
+  /** Wait until the owl has finished explaining the mistake, then help. */
+  helpLater(level){
+    const tok = this.token, at = this.mistakes;
+    setTimeout(() => { if (tok === this.token && !this.finished && this.mistakes >= at) this.help(level); },
+      Math.max(700, Tutor.speakUntil - Date.now() + 300));
+  },
+  help(level){
+    const s = this.step, b = this.board;
+    if (!s || this.finished) return;
+    Tutor.activity();
+    if (s.type === 'tap'){
+      if (level >= 2) return this.hintTap();
+      Picture.show(this.tapPicture());
+      return Tutor.sayId(s.say, {}, { sticky: true, force: true });
+    }
+    const t = (b.pos.board[this.pieceSq] || 'P').toLowerCase();
+    if (level >= 2 && !this.isQuiz()){
+      const mv = Tutor.suggest(this.pieceSq);
+      if (!mv) return;
+      Tutor.sayT('hint_demo', {}, { force: true });
+      return b.ghost(mv);
+    }
+    const capture = t === 'p' && Array.from(b.stars).some(sq => b.pos.board[sq]);
+    Picture.show(Picture.pattern(t, capture));
+    if (this.isQuiz()) Tutor.sayId('test_idle_1', {}, { force: true });
+    else Tutor.sayT('piece_moves', { piece: t, reason: capture ? 'capture' : null }, { force: true });
+  },
+  tapPicture(){
+    const t = this.step.target;
+    if (t === 'light' || t === 'dark') return Picture.squares(t);
+    const kings = t.map(Rules.idx).every(sq => (Rules.parse(this.step.fen).board[sq] || '').toLowerCase() === 'k');
+    return kings ? Picture.kings() : Picture.squares(null);
   },
   reveal(){
     if (!this.isQuiz()) return;
@@ -663,20 +805,23 @@ const Lesson = {
     this.board.el.classList.add('is-quiz');
     $('#lsHint').hidden = true;
   },
-  /** First step of a shortest route to the nearest star (opponent still). */
+  /** First step of a shortest route to the nearest star (opponent still), or
+      null if no star can be reached (the piece is not allowed to promote on the way). */
   towards(from, legal){
     const stars = this.board.stars;
     if (!stars.size) return null;
     const step = (pos, a, b) => { const n = Rules.apply(pos, { from: a, to: b }); n.turn = 'w'; n.ep = -1; return n; };
+    const kind = (this.board.pos.board[from] || '').toLowerCase();
+    const same = n => (n.pos.board[n.sq] || '').toLowerCase() === kind;   /* no detours through promotion */
     const seen = new Set([from]);
-    let frontier = legal.map(to => ({ sq: to, first: to, pos: step(this.board.pos, from, to) }));
+    let frontier = legal.map(to => ({ sq: to, first: to, pos: step(this.board.pos, from, to) })).filter(same);
     for (let depth = 0; depth < 10 && frontier.length; depth++){
       const next = [];
       for (const n of frontier){
         if (stars.has(n.sq)) return n.first;
         if (seen.has(n.sq)) continue;
         seen.add(n.sq);
-        for (const t of Rules.moves(n.pos, n.sq)) next.push({ sq: t, first: n.first, pos: step(n.pos, n.sq, t) });
+        for (const t of Rules.moves(n.pos, n.sq)){ const m = { sq: t, first: n.first, pos: step(n.pos, n.sq, t) }; if (same(m)) next.push(m); }
       }
       frontier = next;
     }
@@ -692,7 +837,7 @@ const Lesson = {
     Store.giveSticker('st-owl');
     let crown = false;
     if (LESSONS.every(x => Store.d.lessons[x.id] && Store.d.lessons[x.id].done)) crown = Store.giveSticker('st-crown');
-    Tutor.sayId('lesson_done_1', {}, { sticky: true, force: true });
+    Tutor.sayId(crown ? 'master_1' : 'lesson_done_1', {}, { sticky: true, force: true });
     const v = await Party.open({
       pic: l.cheer || l.sticker, title: 'Hienoa!',
       text: l.title + ' on opittu!' + (got ? ' Uusi tarra tarrakirjaan.' : '') + (crown ? ' Ja kaikki nappulat osattu: Shakkimestari-tarra!' : ''),
@@ -725,10 +870,12 @@ document.addEventListener('click', e => {
       return Tutor.hint();
     case 'undo': return Game.undo();
     case 'newgame': return Game.start(Game.mode);
+    case 'soon': return Tutor.sayT('map_soon', {}, { force: true });
     case 'next': return Lesson.next();
     case 'replay': return Lesson.replay();
   }
 });
+$('#lsPic').addEventListener('click', () => Picture.hide());
 $('#lsCharImg').addEventListener('click', () => {
   const s = Lesson.step;
   if (!s) return;

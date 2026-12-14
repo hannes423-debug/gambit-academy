@@ -219,6 +219,7 @@ if (hasDialogue){
           for (const to of Rules.moves(node.pos, node.at)){
             let after = Rules.apply(node.pos, { from: node.at, to });
             after.turn = 'w'; after.ep = -1;
+            if (after.board[to].toLowerCase() !== node.pos.board[node.at].toLowerCase()) continue;   /* no promotion detours, as in the app */
             const left = node.left.filter(g => g !== to);
             if (!left.length){ solved = true; break; }
             const k = to + '|' + left.join(',') + '|' + Rules.toFEN(after);
