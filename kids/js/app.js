@@ -412,16 +412,22 @@ const Game = {
    ------------------------------------------------------------------------- */
 const Lesson = {
   board: null, lesson: null, i: 0, step: null, token: 0, pieceSq: -1, finished: false, tapped: null,
+  /* quiz ('test' step) state: legal squares stay hidden until the child keeps missing */
+  TEST_MISTAKES: 3,          /* wrong tries in a row before the dots appear */
+  TEST_STALLS: 2,            /* …or this many idle nudges without a move */
+  mistakes: 0, revealed: false, testHelped: false,
+  isMoveStep(s){ s = s || this.step; return !!s && (s.type === 'stars' || s.type === 'test'); },
+  isQuiz(){ return !!this.step && this.step.type === 'test' && !this.revealed && !this.finished; },
   init(){
     this.board = new KidsBoard($('#lsBoard'), {
-      onPress: sq => { if (this.step && this.step.type === 'stars') Tutor.pressed(sq); },
+      onPress: sq => { if (this.isMoveStep()) Tutor.pressed(sq); },
       onSelect: sq => Tutor.selected(sq),
       onMove: mv => this.move(mv),
       onIllegal: (f, t) => Tutor.illegal(f, t),
       onSquare: sq => this.square(sq),
       canSelect: sq => {
         if (this.finished) return false;
-        if (sq !== this.pieceSq){ Tutor.sayT('lesson_wrong_piece', {}, { force: true }); this.board.flash('movable', [this.pieceSq], 2500); return false; }
+        if (sq !== this.pieceSq){ Tutor.sayT('lesson_wrong_piece', {}, { force: true }); this.board.flash('movable', [this.pieceSq], 2500); this.mistake(); return false; }
         return true;
       }
     });
@@ -429,6 +435,7 @@ const Lesson = {
   start(id){
     this.lesson = LESSONS.find(l => l.id === id);
     this.i = 0;
+    this.testHelped = false;
     App.show('lesson');
     this.render();
   },
@@ -440,23 +447,30 @@ const Lesson = {
     const tok = ++this.token;
     const s = this.step = this.lesson.steps[this.i];
     this.finished = false;
+    this.mistakes = 0; this.revealed = false;
     this.dots();
+    $('#lsDots').classList.toggle('is-quiz', s.type === 'test');
     const b = this.board;
     b.el.classList.remove('is-setup');
     b.marks = {}; b.stars = new Set(); b.last = null; b.arrows([]);
     b.squareMode = false; b.interactive = false;
+    b.showDests = s.type !== 'test';
+    b.el.classList.toggle('is-quiz', s.type === 'test');
     $('#lsNext').hidden = true; $('#lsNext').classList.remove('is-go');
     $('#lsReplay').hidden = true;
-    $('#lsHint').hidden = !(s.type === 'stars' || s.type === 'tap');
+    $('#lsHint').hidden = !(s.type === 'stars' || s.type === 'tap');   /* quizzes: only after repeated mistakes */
     const isChar = s.type === 'meet' || (s.type === 'talk' && s.char);
     $('#lsChar').hidden = !isChar;
     b.el.hidden = isChar;
     Tutor.bind(b, {
       mode: 'lesson', verbosity: 1, myColor: 'w',
-      restrict: () => (this.step && this.step.type === 'stars') ? this.pieceSq : -1,
-      canHint: () => this.step && this.step.type === 'stars' && !this.finished,
+      restrict: () => this.isMoveStep() ? this.pieceSq : -1,
+      canHint: () => this.isMoveStep() && !this.finished && !this.isQuiz(),
+      quiz: () => this.isQuiz(),
+      onMistake: () => this.mistake(),
+      onStall: n => { if (this.isQuiz() && n >= this.TEST_STALLS) this.reveal(); },
       towards: (from, legal) => this.towards(from, legal),
-      quiet: s.type !== 'stars' && s.type !== 'tap'
+      quiet: !this.isMoveStep(s) && s.type !== 'tap'
     });
     const say = () => Tutor.sayId(s.say, {}, { sticky: true, force: true });
     if (isChar){
@@ -476,7 +490,7 @@ const Lesson = {
       this.tapped = new Set();
       say();
     }
-    else if (s.type === 'stars'){
+    else if (s.type === 'stars' || s.type === 'test'){
       const pos = Rules.parse(s.fen);
       b.set(pos);
       this.pieceSq = Rules.idx(s.piece);
@@ -484,12 +498,13 @@ const Lesson = {
       b.interactive = true;
       b.render();
       say();
-      Tutor.setHint(true);                           /* help is there from the start */
+      if (s.type === 'stars') Tutor.setHint(true);  /* help is there from the start */
       b.flash('movable', [this.pieceSq], 3000);
     }
   },
   ready(ms){
-    setTimeout(() => { if (this.step) { $('#lsNext').hidden = false; $('#lsNext').classList.add('is-go'); } }, ms || 0);
+    const tok = this.token;                          /* a step that has been left must not show its button */
+    setTimeout(() => { if (this.step && tok === this.token) { $('#lsNext').hidden = false; $('#lsNext').classList.add('is-go'); } }, ms || 0);
   },
   next(){
     Voice.stop();
@@ -598,6 +613,7 @@ const Lesson = {
     this.pieceSq = mv.to;
     Tutor.activity();
     Tutor.setHint(false);
+    this.conceal();                                  /* a correct move: back to no dots in a quiz */
     this.board.clearMarks();
     if (this.board.stars.has(mv.to)){
       this.board.stars.delete(mv.to);
@@ -607,7 +623,9 @@ const Lesson = {
         this.finished = true;
         this.board.interactive = false;
         $('#lsHint').hidden = true;
-        Tutor.say(Dialogue.line(s.done) || Dialogue.pick('stars_done'), { sticky: true, force: true });
+        const done = Dialogue.line(s.done) ||
+          (s.type === 'test' ? Dialogue.pick('test_done', { reason: this.testHelped ? 'help' : null }) : Dialogue.pick('stars_done'));
+        Tutor.say(done, { sticky: true, force: true });
         this.ready(800);
         return;
       }
@@ -615,6 +633,35 @@ const Lesson = {
     } else if (captured){
       Tutor.sayT('capture');
     }
+  },
+  /* quiz help */
+  mistake(){
+    if (!this.isQuiz()) return;
+    this.mistakes++;
+    if (this.mistakes >= this.TEST_MISTAKES) this.reveal();
+  },
+  reveal(){
+    if (!this.isQuiz()) return;
+    this.revealed = true;
+    this.testHelped = true;
+    const b = this.board;
+    b.showDests = true;
+    b.el.classList.remove('is-quiz');
+    b.render();
+    $('#lsHint').hidden = false;
+    Tutor.setHint(true);
+    setTimeout(() => {
+      Tutor.sayT('test_help', {}, { force: true });
+      if (b.sel >= 0) b.wiggleDests(); else b.flash('movable', [this.pieceSq], 3000);
+    }, 1200);                                      /* let the "why not" explanation be read first */
+  },
+  conceal(){
+    this.mistakes = 0;
+    if (!this.step || this.step.type !== 'test' || !this.revealed) return;
+    this.revealed = false;
+    this.board.showDests = false;
+    this.board.el.classList.add('is-quiz');
+    $('#lsHint').hidden = true;
   },
   /** First step of a shortest route to the nearest star (opponent still). */
   towards(from, legal){
@@ -637,7 +684,9 @@ const Lesson = {
   },
   async finish(){
     const l = this.lesson;
-    const first = Store.completeLesson(l.id, 3);
+    const hasQuiz = l.steps.some(x => x.type === 'test');
+    const earned = hasQuiz && this.testHelped ? 2 : 3;   /* the third star = the quiz without help */
+    const first = Store.completeLesson(l.id, earned);
     Store.addStars(first ? 3 : 1);
     const got = Store.giveSticker(l.sticker);
     Store.giveSticker('st-owl');
@@ -647,7 +696,7 @@ const Lesson = {
     const v = await Party.open({
       pic: l.cheer || l.sticker, title: 'Hienoa!',
       text: l.title + ' on opittu!' + (got ? ' Uusi tarra tarrakirjaan.' : '') + (crown ? ' Ja kaikki nappulat osattu: Shakkimestari-tarra!' : ''),
-      stars: 3,
+      stars: earned,
       buttons: [{ label: 'Seuraava', cls: 'btn--green', value: 'map' }, { label: 'Pelaa peli', cls: 'btn--ghost', value: 'play' }]
     });
     if (v === 'play') Game.start('easy'); else App.show('map', { noPush: true });

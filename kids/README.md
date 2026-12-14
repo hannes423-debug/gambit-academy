@@ -8,6 +8,13 @@ A Finnish chess school for ages 4–8, served at `/kids/`. Pöllö-ope (the owl
 teacher) stays with the child in lessons and in real games. The owl names
 pieces, explains moves, and explains *why* a move is not allowed.
 
+Each piece lesson ends with a **quiz** (*Koe*): the child collects the stars
+without the legal-move dots and without the hint button. Help appears only if
+the child keeps getting it wrong: 3 refused moves in a row (or 2 idle nudges).
+Then the dots and the hint button come back until the next correct move. A
+quiz finished without help gives the lesson's third star. To change the
+thresholds, edit `Lesson.TEST_MISTAKES` and `Lesson.TEST_STALLS` in `js/app.js`.
+
 It is plain HTML, CSS and JS with no build step. It also works from `file://`,
 because nothing is fetched at runtime.
 
@@ -65,7 +72,7 @@ Every line is an entry:
 
 ```js
 { id: 'knight_touched_1', language: 'fi', trigger: 'piece_touched', piece: 'n',
-  text: 'Hei! Minä olen ratsu!', expression: 'happy', priority: 2, audio: null }
+  text: 'Hei, tämä on ratsu!', expression: 'happy', priority: 2, audio: null }
 ```
 
 `Voice.speak(entry)` plays, in order:
@@ -75,13 +82,36 @@ Every line is an entry:
 2. otherwise the device's own Finnish speech voice, if it has one;
 3. otherwise nothing (the speech bubble always shows).
 
-To add recorded voices, generate one file per id (for example
-`assets/audio/fi/knight_touched_1.mp3`), then register them without touching
-the game logic:
+Browsers do not allow sound before the first tap. A line refused for that
+reason (usually the welcome) plays on the child's first tap. All clips use one
+shared audio element, which that tap unlocks, so iPhone and iPad Safari also
+play the lines that come after animations.
 
-```js
-Dialogue.audioManifest = { knight_touched_1: 'fi/knight_touched_1.mp3', /* … */ };
-```
+All 166 lines are recorded (ElevenLabs, one voice). Each line is its own clip in
+`assets/audio/fi/<id>.mp3`, listed in `js/audio-fi.js` together with the text it
+was recorded for. If you edit a line in `dialogue-fi.js`, its old clip stops
+playing and the device voice reads the new text until that line is recorded
+again. `npm run kids` lists the lines that need a new recording.
+
+To record (or re-record) lines:
+
+1. Generate the speech in ElevenLabs in the order of `DIALOGUE-FI.md`, as one
+   file. Bracketed delivery notes are fine; they are not spoken.
+2. Find each line in it. This transcribes the recording with Whisper and
+   matches the words to the script:
+   `pip install faster-whisper` and then
+   `python3 tools/kids/align-voice.py voice.mp3 cuts.json`
+   (lines it could not match well are printed: listen to those).
+3. Cut the clips and write the manifest:
+   `python3 tools/kids/split-voice.py voice.mp3 cuts.json`
+
+For only a few lines, put their files in `assets/audio/fi/` by hand and add
+them to `js/audio-fi.js`.
+
+Only the owl speaks; the pieces are introduced by the owl, never in their own
+voice. [`DIALOGUE-FI.md`](DIALOGUE-FI.md) lists every line with its id and when
+it is said: it is the recording script. It is generated, so after editing the
+lines run `node tools/kids/dialogue-script.js` (`npm run kids` checks it is up to date).
 
 A list of every id and its text is `Dialogue.all('fi')`. Another language is a
 new `dialogue-<lang>.js` that calls `Dialogue.register('<lang>', [...])` with

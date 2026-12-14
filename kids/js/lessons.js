@@ -14,7 +14,13 @@
      stars  { fen, piece, stars:[sq], say, done? }
             Move `piece` (others stay still, the opponent never moves) to every
             star. A star on an enemy piece means: capture it.
-   tools/kids.test.js proves every `stars` exercise can be completed legally.
+     test   { fen, piece, stars:[sq], say, done? }
+            A quiz: like `stars`, but the legal squares are NOT shown and the
+            hint button is off. Help appears only if the child keeps making
+            mistakes (Lesson.TEST_MISTAKES wrong tries in a row, or a long
+            stall); it hides again after the next correct move. Finishing a
+            quiz without help gives the lesson's third star.
+   tools/kids.test.js proves every `stars` and `test` exercise can be completed legally.
    ========================================================================== */
 "use strict";
 const LESSONS = [
@@ -36,7 +42,8 @@ const LESSONS = [
       { type: 'demo', fen: '8/8/8/8/8/8/4P3/8 w - - 0 1', moves: ['e2e4', 'e4e5', 'e5e6'], say: 'l2_demo' },
       { type: 'stars', fen: '8/8/8/8/8/8/4P3/8 w - - 0 1', piece: 'e2', stars: ['e4', 'e6'], say: 'l2_try' },
       { type: 'demo', fen: '8/8/8/4p3/3P4/8/8/8 w - - 0 1', moves: ['d4e5'], say: 'l2_capture_demo' },
-      { type: 'stars', fen: '8/8/8/5p2/3pp3/3P4/8/8 w - - 0 1', piece: 'd3', stars: ['e4', 'f5'], say: 'l2_capture_try' }
+      { type: 'stars', fen: '8/8/8/5p2/3pp3/3P4/8/8 w - - 0 1', piece: 'd3', stars: ['e4', 'f5'], say: 'l2_capture_try' },
+      { type: 'test', fen: '8/8/8/3p4/8/1pp5/1P6/8 w - - 0 1', piece: 'b2', stars: ['c3', 'd5'], say: 'l2_test' }
     ]
   },
   {
@@ -46,7 +53,8 @@ const LESSONS = [
       { type: 'demo', fen: '8/8/8/8/8/8/8/R7 w - - 0 1', moves: ['a1a6', 'a6f6', 'f6f1'], say: 'l3_demo' },
       { type: 'stars', fen: '8/8/8/8/3R4/8/8/8 w - - 0 1', piece: 'd4', stars: ['d7', 'g7', 'g2'], say: 'l3_try' },
       { type: 'stars', fen: '8/8/8/8/P7/8/8/R2P4 w - - 0 1', piece: 'a1', stars: ['a3', 'c3', 'c8'], say: 'l3_blocked' },
-      { type: 'stars', fen: '1n6/8/8/1n2n3/8/8/8/4R3 w - - 0 1', piece: 'e1', stars: ['e5', 'b5', 'b8'], say: 'l3_capture' }
+      { type: 'stars', fen: '1n6/8/8/1n2n3/8/8/8/4R3 w - - 0 1', piece: 'e1', stars: ['e5', 'b5', 'b8'], say: 'l3_capture' },
+      { type: 'test', fen: '8/1n6/8/8/7P/8/8/7R w - - 0 1', piece: 'h1', stars: ['h3', 'b3', 'b7'], say: 'l3_test' }
     ]
   },
   {
@@ -56,7 +64,8 @@ const LESSONS = [
       { type: 'demo', fen: '8/8/8/8/8/8/8/2B5 w - - 0 1', moves: ['c1f4', 'f4c7', 'c7a5'], say: 'l4_demo' },
       { type: 'stars', fen: '8/8/8/8/8/8/8/2B5 w - - 0 1', piece: 'c1', stars: ['e3', 'g5', 'd8'], say: 'l4_try' },
       { type: 'stars', fen: '8/8/8/8/8/8/3P4/2B5 w - - 0 1', piece: 'c1', stars: ['a3', 'e7'], say: 'l4_blocked' },
-      { type: 'stars', fen: '8/6p1/8/4p3/8/8/1B6/8 w - - 0 1', piece: 'b2', stars: ['e5', 'g7', 'h8'], say: 'l4_capture' }
+      { type: 'stars', fen: '8/6p1/8/4p3/8/8/1B6/8 w - - 0 1', piece: 'b2', stars: ['e5', 'g7', 'h8'], say: 'l4_capture' },
+      { type: 'test', fen: '2p5/8/8/8/8/8/4P3/5B2 w - - 0 1', piece: 'f1', stars: ['h3', 'c8', 'a6'], say: 'l4_test' }
     ]
   },
   {
@@ -66,7 +75,8 @@ const LESSONS = [
       { type: 'demo', fen: '8/8/8/8/3N4/8/8/8 w - - 0 1', moves: ['d4f5', 'f5e7', 'e7c6'], say: 'l5_demo', lshape: true },
       { type: 'stars', fen: '8/8/8/8/8/8/8/1N6 w - - 0 1', piece: 'b1', stars: ['c3', 'd5', 'f6'], say: 'l5_try' },
       { type: 'stars', fen: '8/8/8/8/8/8/PPPP4/1N6 w - - 0 1', piece: 'b1', stars: ['c3', 'e4'], say: 'l5_jump' },
-      { type: 'stars', fen: '8/3p4/8/4p3/8/5p2/8/6N1 w - - 0 1', piece: 'g1', stars: ['f3', 'e5', 'd7'], say: 'l5_capture' }
+      { type: 'stars', fen: '8/3p4/8/4p3/8/5p2/8/6N1 w - - 0 1', piece: 'g1', stars: ['f3', 'e5', 'd7'], say: 'l5_capture' },
+      { type: 'test', fen: '8/8/4p3/8/8/8/8/N7 w - - 0 1', piece: 'a1', stars: ['b3', 'c5', 'e6'], say: 'l5_test' }
     ]
   },
   {
@@ -75,7 +85,8 @@ const LESSONS = [
       { type: 'meet', char: 'char-queen', name: 'Kuningatar', say: 'l6_meet' },
       { type: 'demo', fen: '8/8/8/8/8/8/8/3Q4 w - - 0 1', moves: ['d1d5', 'd5h1', 'h1a8'], say: 'l6_demo' },
       { type: 'stars', fen: '8/8/8/8/8/8/8/3Q4 w - - 0 1', piece: 'd1', stars: ['d6', 'a3', 'h3'], say: 'l6_try' },
-      { type: 'stars', fen: '4r3/8/8/r7/8/8/8/Q3b3 w - - 0 1', piece: 'a1', stars: ['a5', 'e1', 'e8'], say: 'l6_capture' }
+      { type: 'stars', fen: '4r3/8/8/r7/8/8/8/Q3b3 w - - 0 1', piece: 'a1', stars: ['a5', 'e1', 'e8'], say: 'l6_capture' },
+      { type: 'test', fen: '8/r7/8/8/3Q4/8/8/7b w - - 0 1', piece: 'd4', stars: ['h8', 'h1', 'a7'], say: 'l6_test' }
     ]
   },
   {
@@ -85,7 +96,8 @@ const LESSONS = [
       { type: 'demo', fen: '8/8/8/8/8/8/8/4K3 w - - 0 1', moves: ['e1e2', 'e2f3', 'f3e4'], say: 'l7_demo' },
       { type: 'stars', fen: '8/8/8/8/8/8/8/4K3 w - - 0 1', piece: 'e1', stars: ['e3', 'g3'], say: 'l7_try' },
       { type: 'stars', fen: '3r4/8/8/8/8/8/8/4K3 w - - 0 1', piece: 'e1', stars: ['e3', 'e5'], say: 'l7_danger' },
-      { type: 'stars', fen: '8/8/8/8/3p4/3K4/8/8 w - - 0 1', piece: 'd3', stars: ['d4', 'e5'], say: 'l7_capture' }
+      { type: 'stars', fen: '8/8/8/8/3p4/3K4/8/8 w - - 0 1', piece: 'd3', stars: ['d4', 'e5'], say: 'l7_capture' },
+      { type: 'test', fen: '3r4/8/8/5p2/8/8/8/4K3 w - - 0 1', piece: 'e1', stars: ['f3', 'f5'], say: 'l7_test' }
     ]
   }
 ];

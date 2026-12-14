@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "test": "node tools/validate.js && node tools/play.test.js && node tools/academy.test.js && node tools/import.test.js && node tools/playthrough.js && node tools/subsystems.js && node tools/academy-ui.js && node tools/kids.test.js",
-    "kids": "node tools/build-kids.js --check && node tools/kids.test.js",
+    "kids": "node tools/build-kids.js --check && node tools/kids/dialogue-script.js --check && node tools/kids.test.js",
     "build:kids": "node tools/build-kids.js",
     "validate": "node tools/validate.js",
     "playthrough": "node tools/playthrough.js",
