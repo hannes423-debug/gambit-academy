@@ -72,7 +72,7 @@ Every line is an entry:
 
 ```js
 { id: 'knight_touched_1', language: 'fi', trigger: 'piece_touched', piece: 'n',
-  text: 'Hei! Minä olen ratsu!', expression: 'happy', priority: 2, audio: null }
+  text: 'Hei, tämä on ratsu!', expression: 'happy', priority: 2, audio: null }
 ```
 
 `Voice.speak(entry)` plays, in order:
@@ -89,6 +89,11 @@ the game logic:
 ```js
 Dialogue.audioManifest = { knight_touched_1: 'fi/knight_touched_1.mp3', /* … */ };
 ```
+
+Only the owl speaks; the pieces are introduced by the owl, never in their own
+voice. [`DIALOGUE-FI.md`](DIALOGUE-FI.md) lists every line with its id and when
+it is said: it is the recording script. It is generated, so after editing the
+lines run `node tools/kids/dialogue-script.js` (`npm run kids` checks it is up to date).
 
 A list of every id and its text is `Dialogue.all('fi')`. Another language is a
 new `dialogue-<lang>.js` that calls `Dialogue.register('<lang>', [...])` with
