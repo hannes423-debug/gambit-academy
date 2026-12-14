@@ -9,6 +9,10 @@ each cut is put in the silence between two lines. The result is a JSON list
 
     pip install faster-whisper
     python3 tools/kids/align-voice.py voice.mp3 cuts.json [--model small] [--words words.json]
+                                      [--from <id>] [--to <id>]
+
+--from/--to: the recording holds only part of the script (for example a
+re-recording of a few lines), from line <id> to line <id> in script order.
 
 --words reuses a transcript saved by an earlier run (it is written next to
 cuts.json as <cuts>.words.json). `match` is the share of the line's words the
@@ -115,6 +119,10 @@ def main():
     heard_k = [heard[k] for k in keep]
 
     lines = lines_in_order()
+    ids = [l[0] for l in lines]
+    lo = ids.index(args[args.index('--from') + 1]) if '--from' in args else 0
+    hi = ids.index(args[args.index('--to') + 1]) + 1 if '--to' in args else len(lines)
+    lines = lines[lo:hi]
     exp, owner = [], []
     for li, (_, text) in enumerate(lines):
         for w in text.split():

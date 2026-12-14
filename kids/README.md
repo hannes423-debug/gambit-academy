@@ -82,6 +82,11 @@ Every line is an entry:
 2. otherwise the device's own Finnish speech voice, if it has one;
 3. otherwise nothing (the speech bubble always shows).
 
+Browsers do not allow sound before the first tap. A line refused for that
+reason (usually the welcome) plays on the child's first tap. All clips use one
+shared audio element, which that tap unlocks, so iPhone and iPad Safari also
+play the lines that come after animations.
+
 All 166 lines are recorded (ElevenLabs, one voice). Each line is its own clip in
 `assets/audio/fi/<id>.mp3`, listed in `js/audio-fi.js` together with the text it
 was recorded for. If you edit a line in `dialogue-fi.js`, its old clip stops

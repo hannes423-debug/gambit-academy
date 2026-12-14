@@ -4,6 +4,8 @@
     python3 tools/kids/split-voice.py voice.mp3 cuts.json
 
 cuts.json comes from tools/kids/align-voice.py: [{id, start, end}, ...].
+Lines already in the manifest that are not in cuts.json are kept, so a
+recording of a few lines only adds or replaces those.
 Writes kids/assets/audio/fi/<id>.mp3 (silence trimmed, short fades, mono)
 and kids/js/audio-fi.js, the manifest the app reads. Each manifest entry
 stores the text the clip was recorded for. The app plays a clip only while
@@ -33,6 +35,9 @@ def main():
     os.makedirs(OUT_DIR, exist_ok=True)
     tx = texts()
     manifest = {}
+    if os.path.exists(MANIFEST):
+        old = open(MANIFEST, encoding='utf8').read()
+        manifest = json.loads(old[old.index('(Dialogue.audioManifest, ') + 25:old.rindex(')')])
     trim = ('silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,'
             'areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.08,areverse,'
             'afade=t=in:d=0.015,areverse,afade=t=in:d=0.04,areverse,adelay=40|40,apad=pad_dur=0.06')
@@ -47,9 +52,11 @@ def main():
                 '   dialogue-fi.js still equals `text` below; otherwise the device voice is used. */\n'
                 '"use strict";\n')
         f.write('Dialogue.audioManifest = Object.assign(Dialogue.audioManifest, ')
+        order = list(tx)                                  # script order
+        manifest = {k: manifest[k] for k in sorted(manifest, key=lambda k: order.index(k) if k in order else 1e9)}
         f.write(json.dumps(manifest, ensure_ascii=False, indent=1))
         f.write(');\n')
-    print('wrote %d clips and js/audio-fi.js' % len(manifest))
+    print('wrote %d clips; js/audio-fi.js now lists %d' % (len(cuts), len(manifest)))
 
 
 if __name__ == '__main__':

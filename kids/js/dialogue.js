@@ -112,7 +112,15 @@ const Voice = {
   base: 'assets/audio/',
   current: null,
   voice: null,
+  el: null,              /* ONE audio element for every line: once a tap has unlocked it,
+                            iOS/Safari let it play later lines too (after animations, timers) */
+  unlocked: false,
+  pending: null,         /* a line the browser refused to play before the first tap */
   init(){
+    if (typeof document !== 'undefined'){
+      const unlock = () => this.unlock();
+      ['pointerdown', 'touchend', 'keydown'].forEach(t => document.addEventListener(t, unlock, { capture: true, passive: true }));
+    }
     if (typeof window === 'undefined' || !window.speechSynthesis) return;
     const choose = () => {
       const vs = window.speechSynthesis.getVoices() || [];
@@ -122,19 +130,46 @@ const Voice = {
     window.speechSynthesis.onvoiceschanged = choose;
   },
   get canSpeak(){ return !!this.voice; },
+  audio(){
+    if (!this.el){ this.el = new Audio(); this.el.preload = 'auto'; }
+    return this.el;
+  },
+  /** First tap anywhere: play the line that was refused, or a moment of
+      silence, so the browser trusts this audio element from now on. */
+  unlock(){
+    if (this.unlocked || typeof Audio === 'undefined') return;
+    this.unlocked = true;
+    const p = this.pending;
+    this.pending = null;
+    if (p && this.enabled) return this.play(p);
+    const el = this.audio();
+    if (this.current === el) return;
+    el.src = this.base + 'silence.mp3';
+    const r = el.play();
+    if (r && r.catch) r.catch(() => { this.unlocked = false; });
+  },
   stop(){
+    this.pending = null;
     if (this.current){ try { this.current.pause(); } catch(e){} this.current = null; }
     if (typeof window !== 'undefined' && window.speechSynthesis) window.speechSynthesis.cancel();
   },
   speak(entry){
     this.stop();
     if (!this.enabled || !entry || typeof window === 'undefined') return;
-    if (entry.audio){
-      const src = /^(https?:|\/|\.)/.test(entry.audio) ? entry.audio : this.base + entry.audio;
-      try { this.current = new Audio(src); this.current.play().catch(() => this.say(entry)); return; }
-      catch(e){ /* fall through to speech */ }
-    }
+    if (entry.audio && typeof Audio !== 'undefined') return this.play(entry);
     this.say(entry);
+  },
+  play(entry){
+    const el = this.audio();
+    el.src = /^(https?:|\/|\.)/.test(entry.audio) ? entry.audio : this.base + entry.audio;
+    this.current = el;
+    const r = el.play();
+    if (r && r.catch) r.catch(err => {
+      if (this.current !== el) return;                       /* a newer line took over */
+      const name = err && err.name;
+      if (name === 'NotAllowedError'){ this.unlocked = false; this.pending = entry; }   /* plays on the next tap */
+      else if (name !== 'AbortError') this.say(entry);       /* missing or unplayable file: device voice */
+    });
   },
   say(entry){
     if (!this.tts || !this.voice || !window.speechSynthesis) return;

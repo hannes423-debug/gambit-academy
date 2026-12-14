@@ -742,5 +742,95 @@ Dialogue.audioManifest = Object.assign(Dialogue.audioManifest, {
   "file": "fi/l4_capture.mp3",
   "text": "Nyt napataan tähtinappulat! Lähetti liukuu vinottain ja nappaa matkallaan!",
   "dur": 5.46
+ },
+ "l4_test": {
+  "file": "fi/l4_test.mp3",
+  "text": "Lähetin koe alkaa! Löydätkö tien tähtien luo ilman vihreitä pisteitä? Minä uskon sinuun!",
+  "dur": 7.21
+ },
+ "l5_meet": {
+  "file": "fi/l5_meet.mp3",
+  "text": "Tässä on ratsu! Se on shakin melkoinen hyppymestari!",
+  "dur": 4.18
+ },
+ "l5_demo": {
+  "file": "fi/l5_demo.mp3",
+  "text": "Katso tuota hyppyä! Kaksi ruutua suoraan ja yksi sivulle. Näin syntyy L-kirjain!",
+  "dur": 6.56
+ },
+ "l5_try": {
+  "file": "fi/l5_try.mp3",
+  "text": "Nyt ratsu pääsee tositoimiin! Kerää kaikki tähdet!",
+  "dur": 4.05
+ },
+ "l5_jump": {
+  "file": "fi/l5_jump.mp3",
+  "text": "Tiesitkö, että ratsu on ainoa nappula, joka osaa hypätä muiden nappuloiden yli? Hups vaan, esteistä viis!",
+  "dur": 7.5
+ },
+ "l5_capture": {
+  "file": "fi/l5_capture.mp3",
+  "text": "Ratsu nappaa siellä, minne se hyppää! Hypi tähtinappuloiden luo ja nappaa ne!",
+  "dur": 5.64
+ },
+ "l5_test": {
+  "file": "fi/l5_test.mp3",
+  "text": "Ratsun koe! Muistatko L-kirjaimen muotoisen hypyn? Kerää tähdet ilman vihreitä pisteitä!",
+  "dur": 6.87
+ },
+ "l6_meet": {
+  "file": "fi/l6_meet.mp3",
+  "text": "Tässä on kuningatar! Hän on koko laudan vahvin nappula!",
+  "dur": 4.41
+ },
+ "l6_demo": {
+  "file": "fi/l6_demo.mp3",
+  "text": "Kuningatar on melkoinen supernappula. Se osaa kulkea sekä suoraan että vinottain, aivan kuin torni ja lähetti yhdessä!",
+  "dur": 8.36
+ },
+ "l6_try": {
+  "file": "fi/l6_try.mp3",
+  "text": "Nyt kuningatar lähtee keräämään tähtiä! Katsotaan, miten pitkälle hän pääsee!",
+  "dur": 5.04
+ },
+ "l6_capture": {
+  "file": "fi/l6_capture.mp3",
+  "text": "Kuningatar osaa napata nappuloita sekä suoraan että vinottain. Kerää kaikki tähtinappulat!",
+  "dur": 6.35
+ },
+ "l6_test": {
+  "file": "fi/l6_test.mp3",
+  "text": "Kuningattaren koe alkaa! Muista: suoraan ja vinottain. Löydätkö kaikki tähdet ilman apua?",
+  "dur": 7.0
+ },
+ "l7_meet": {
+  "file": "fi/l7_meet.mp3",
+  "text": "Tässä on kuningas! Hän on koko pelin tärkein nappula, joten hänestä täytyy pitää hyvää huolta.",
+  "dur": 6.74
+ },
+ "l7_demo": {
+  "file": "fi/l7_demo.mp3",
+  "text": "Kuningas voi astua mihin suuntaan tahansa, mutta vain yhden ruudun kerrallaan. Pienin askelin!",
+  "dur": 6.27
+ },
+ "l7_try": {
+  "file": "fi/l7_try.mp3",
+  "text": "Nyt on kuninkaan vuoro! Vie hänet tähtien luo ja pidä hänet turvassa.",
+  "dur": 5.09
+ },
+ "l7_danger": {
+  "file": "fi/l7_danger.mp3",
+  "text": "Katso tarkkaan! Kuningas ei saa mennä ruutuun, jota vastustaja uhkaa. Musta torni vartioi omaa linjaansa. Meidän täytyy löytää turvallinen reitti!",
+  "dur": 10.4
+ },
+ "l7_capture": {
+  "file": "fi/l7_capture.mp3",
+  "text": "Kuningaskin osaa napata nappuloita! Mutta vain silloin, kun ruutu on turvallinen. Kokeilepa!",
+  "dur": 6.24
+ },
+ "l7_test": {
+  "file": "fi/l7_test.mp3",
+  "text": "Viimeinen koe! Vie kuningas tähtien luo, mutta varo vastustajan uhkaamia ruutuja. Sinä pystyt siihen!",
+  "dur": 7.6
  }
 });
