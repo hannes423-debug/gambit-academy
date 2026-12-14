@@ -82,13 +82,26 @@ Every line is an entry:
 2. otherwise the device's own Finnish speech voice, if it has one;
 3. otherwise nothing (the speech bubble always shows).
 
-To add recorded voices, generate one file per id (for example
-`assets/audio/fi/knight_touched_1.mp3`), then register them without touching
-the game logic:
+All 166 lines are recorded (ElevenLabs, one voice). Each line is its own clip in
+`assets/audio/fi/<id>.mp3`, listed in `js/audio-fi.js` together with the text it
+was recorded for. If you edit a line in `dialogue-fi.js`, its old clip stops
+playing and the device voice reads the new text until that line is recorded
+again. `npm run kids` lists the lines that need a new recording.
 
-```js
-Dialogue.audioManifest = { knight_touched_1: 'fi/knight_touched_1.mp3', /* … */ };
-```
+To record (or re-record) lines:
+
+1. Generate the speech in ElevenLabs in the order of `DIALOGUE-FI.md`, as one
+   file. Bracketed delivery notes are fine; they are not spoken.
+2. Find each line in it. This transcribes the recording with Whisper and
+   matches the words to the script:
+   `pip install faster-whisper` and then
+   `python3 tools/kids/align-voice.py voice.mp3 cuts.json`
+   (lines it could not match well are printed: listen to those).
+3. Cut the clips and write the manifest:
+   `python3 tools/kids/split-voice.py voice.mp3 cuts.json`
+
+For only a few lines, put their files in `assets/audio/fi/` by hand and add
+them to `js/audio-fi.js`.
 
 Only the owl speaks; the pieces are introduced by the owl, never in their own
 voice. [`DIALOGUE-FI.md`](DIALOGUE-FI.md) lists every line with its id and when

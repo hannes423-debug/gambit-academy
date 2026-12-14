@@ -71,8 +71,9 @@ const Tutor = {
     const now = Date.now();
     if (!opts.force && this.speaking && now < this.speakUntil && (entry.priority || 2) < (this.speaking.priority || 2)) return false;
     this.speaking = entry;
-    const read = Math.min(9000, 1800 + entry.text.length * 65);
-    this.speakUntil = now + Math.min(read, 4000);
+    const voiced = entry.dur ? entry.dur * 1000 + 300 : 0;     /* a recorded line is not cut off */
+    const read = Math.max(Math.min(9000, 1800 + entry.text.length * 65), voiced + 1500);
+    this.speakUntil = now + Math.max(Math.min(read, 4000), voiced);
     const t = this.ui.text;
     t.textContent = entry.text;
     const b = this.ui.bubble;
