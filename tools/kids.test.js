@@ -174,6 +174,23 @@ if (hasDialogue){
   const pieceVoice = entries.filter(e => /\b(minä olen|olen)\s+(sotilas|torni|lähetti|ratsu|kuningatar|kuningas)\b/i.test(e.text));
   ok(!pieceVoice.length, 'no piece speaks for itself: ' + pieceVoice.map(e => e.id).join(', '));
 
+  /* recorded voice: every line has a clip, recorded for its current text */
+  if (fs.existsSync(K('audio-fi.js'))){
+    load('audio-fi.js');
+    const man = get('Dialogue.audioManifest');
+    const stale = entries.filter(e => man[e.id] && man[e.id].text !== e.text).map(e => e.id);
+    ok(!stale.length, 'every recording matches its line\'s current text (re-record: ' + stale.join(', ') + ')');
+    const unrecorded = entries.filter(e => !man[e.id]).map(e => e.id);
+    if (unrecorded.length) console.log('  note: ' + unrecorded.length + ' lines use the device voice until recorded: ' + unrecorded.join(', '));
+    const missingFile = Object.keys(man).filter(id => !fs.existsSync(path.join(__dirname, '..', 'kids', 'assets', 'audio', man[id].file)));
+    ok(!missingFile.length, 'every recording file exists: ' + missingFile.join(', '));
+    ok(Object.keys(man).every(id => ids.indexOf(id) >= 0), 'no recording for a line that no longer exists');
+    ok(Object.keys(man).every(id => man[id].dur > 0.3 && man[id].dur < 15), 'recordings have sensible lengths');
+    const e0 = Object.assign({}, Dialogue.byId('move_good_1'), { text: 'Muutettu teksti' });
+    ok(Dialogue.recording(e0) === null, 'an edited line does not play its old recording');
+    ok(Dialogue.line('move_good_1').audio === man.move_good_1.file, 'a line resolves to its recording');
+  }
+
   section('5. Every lesson exercise can be completed');
   for (const l of LESSONS){
     if (!l.piece) continue;
