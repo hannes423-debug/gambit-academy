@@ -196,7 +196,8 @@ const Tutor = {
     }
     if ((t === 'n' || t === 'b') && (mv.from >> 3) === (white ? 7 : 0) && this.chance(0.5 * v)) return this.sayT('move_explain', { reason: 'develop' });
     if ([27, 28, 35, 36].indexOf(mv.to) >= 0 && this.chance(0.4 * v)) return this.sayT('move_explain', { reason: 'center' });
-    if (this.chance(0.3 * v)) this.sayT('move_good');
+    if (this.chance(0.3 * v)) return this.sayT('move_good');
+    return false;
   },
   /** A move Rules refused. Explain it, show it, never scold. */
   illegal(from, to){

@@ -154,8 +154,20 @@
     L('tap_right_1', 'tap_right', 'Oikein! Löysit sen!', 'happy', { priority: 1 }),
     L('tap_right_2', 'tap_right', 'Jes! Juuri oikea ruutu!', 'giggle', { priority: 1 }),
     L('tap_wrong_1', 'tap_wrong', 'Melkein! Ei haittaa. Kokeillaan vielä kerran!', 'sad', { priority: 2 }),
+    L('deadend_pawn', 'dead_end', 'Hups, sotilas käveli tähden ohi! Sotilas ei voi palata takaisin, joten aloitetaan alusta.', 'think', { piece: 'p', priority: 3 }),
+    L('deadend_1', 'dead_end', 'Hups, tähteen ei enää pääse. Aloitetaan alusta!', 'think', { priority: 3 }),
     L('lesson_done_1', 'lesson_done', 'Oppitunti valmis! Katso, sait tähtiä ja uuden tarran! Hienoa työtä!', 'celebrate', { priority: 5 }),
     L('sticker_1', 'sticker', 'Huhuu! Uusi tarra tarrakirjaan! Siitä tulee vielä upea kokoelma!', 'celebrate', { priority: 4 }),
+
+    /* ---------- the menus: lesson map, game choice, sticker book ---------- */
+    L('map_1', 'map', 'Tässä on oppituntien kartta! Kosketa hohtavaa ympyrää, niin aloitetaan.', 'teach', { priority: 3 }),
+    L('map_2', 'map', 'Mihin seikkailuun lähdetään tänään? Valitse oppitunti!', 'happy', { priority: 3 }),
+    L('map_soon_1', 'map_soon', 'Tämä oppitunti on vielä tulossa. Kokeillaan ensin muita!', 'wink', { priority: 3 }),
+    L('setup_1', 'setup', 'Kenen kanssa pelataan? Voit pelata tietokonetta vastaan tai kaverin kanssa.', 'teach', { priority: 3 }),
+    L('album_1', 'album', 'Tässä on sinun tarrakirjasi! Katso, miten monta tarraa olet jo kerännyt!', 'happy', { priority: 3 }),
+    L('album_empty', 'album', 'Tarrakirja on vielä tyhjä. Oppitunneista saat tarroja!', 'wink', { priority: 3, reason: 'empty' }),
+    L('master_1', 'master', 'Osaat nyt kaikki nappulat! Sait Shakkimestari-tarran!', 'celebrate', { priority: 5 }),
+
 
     /* ---------- LESSON 1: the board ---------- */
     L('l1_intro', 'lesson', 'Tämä on shakkilauta! Sen päällä pelataan shakkia.', 'explain', { priority: 5 }),

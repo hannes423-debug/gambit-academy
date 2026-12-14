@@ -67,8 +67,13 @@ const App = {
     const scr = $('#' + id);
     Tutor.mount(scr);
     if (id === 'home') Home.enter();
-    if (id === 'map') MapView.render();
-    if (id === 'stickers') Album.render();
+    if (id === 'map'){ MapView.render(); Tutor.sayT('map', {}, { force: true }); }
+    if (id === 'setup') Tutor.sayT('setup', {}, { force: true });
+    if (id === 'stickers'){
+      Album.render();
+      const empty = !Store.d.stickers.length;
+      Tutor.sayT('album', { reason: empty ? 'empty' : null }, { force: true });
+    }
     requestAnimationFrame(fitBoards);
   },
   refreshStars(){ $$('[data-stars]').forEach(e => e.textContent = Store.d.stars); },
@@ -126,7 +131,7 @@ const MapView = {
         '<span class="node__body"><span class="node__num">Kaikki nappulat osattu!</span><br><span class="node__title">Isompaan akatemiaan</span>' +
         '<br><span class="node__soon">Yhdessä aikuisen kanssa</span></span></button>' : '') +
     '<div class="map__head">Tulossa pian</div>' +
-    LESSONS_SOON.map(l => '<div class="node is-soon"><span class="node__pic"><img src="' + SPR(l.icon) + '" alt=""></span>' +
+    LESSONS_SOON.map(l => '<div class="node is-soon" data-act="soon"><span class="node__pic"><img src="' + SPR(l.icon) + '" alt=""></span>' +
       '<span class="node__body"><span class="node__title">' + l.title + '</span><br><span class="node__soon">Pian!</span></span></div>').join('');
   }
 };
@@ -314,12 +319,13 @@ const Game = {
     const after = await this.board.play(mv);
     this.plies++;
     if (captured) this.caps[Rules.isW(before.board[mv.from]) ? 'w' : 'b'].push(captured);
-    Tutor.moved({ mv, before, after, captured });
+    const said = Tutor.moved({ mv, before, after, captured });
     this.paint();
     if (this.checkEnd(after)) return;
     if (this.mode === 'friend'){
       const st = Diagnose.status(after);
       if (st.check){ this.markCheck(after); Tutor.sayT('check_received', {}, { force: true }); Tutor.setHint(true); }
+      else if (!said) Tutor.sayT('your_turn', { reason: after.turn }, { force: true });   /* "Mustan vuoro." */
       return;
     }
     this.board.interactive = false;
@@ -715,8 +721,10 @@ const Lesson = {
     this.board.flash('bad', Array.from(this.board.stars), 2600);
     setTimeout(() => {
       if (tok !== this.token) return;
-      Tutor.say(Dialogue.line('tap_wrong_1'), { force: true });      /* "Melkein! Ei haittaa. Kokeillaan vielä kerran!" */
-      setTimeout(() => { if (tok === this.token) this.render(); }, 3200);
+      const p = this.board.pos.board[this.pieceSq];
+      Tutor.sayT('dead_end', { piece: p ? p.toLowerCase() : null }, { force: true });
+      const wait = Math.max(3200, Tutor.speakUntil - Date.now() + 400);
+      setTimeout(() => { if (tok === this.token) this.render(); }, wait);
     }, 1400);
   },
   /* quiz help */
@@ -829,7 +837,7 @@ const Lesson = {
     Store.giveSticker('st-owl');
     let crown = false;
     if (LESSONS.every(x => Store.d.lessons[x.id] && Store.d.lessons[x.id].done)) crown = Store.giveSticker('st-crown');
-    Tutor.sayId('lesson_done_1', {}, { sticky: true, force: true });
+    Tutor.sayId(crown ? 'master_1' : 'lesson_done_1', {}, { sticky: true, force: true });
     const v = await Party.open({
       pic: l.cheer || l.sticker, title: 'Hienoa!',
       text: l.title + ' on opittu!' + (got ? ' Uusi tarra tarrakirjaan.' : '') + (crown ? ' Ja kaikki nappulat osattu: Shakkimestari-tarra!' : ''),
@@ -862,6 +870,7 @@ document.addEventListener('click', e => {
       return Tutor.hint();
     case 'undo': return Game.undo();
     case 'newgame': return Game.start(Game.mode);
+    case 'soon': return Tutor.sayT('map_soon', {}, { force: true });
     case 'next': return Lesson.next();
     case 'replay': return Lesson.replay();
   }

@@ -9,7 +9,7 @@ Each line is `id<TAB>text`. The id is also the name for a recorded voice file
 at random and avoids repeating itself. Notes in [brackets] say which piece or
 situation a line is for.
 
-Total: 166 lines.
+Total: 175 lines.
 
 ## Greetings and starting a game
 
@@ -35,7 +35,7 @@ game_start_2	Uusi peli alkaa! Sinä saat aloittaa valkoisilla!
 game_start_friend	Kaveripeli! Nyt pelataan yhdessä. Valkoinen aloittaa, ja sitten vuorotellaan!   [when: friend]
 ```
 
-**your_turn**: Not used yet (reserved for announcing whose turn it is).
+**your_turn**: Two-player game (one device): after each move the owl says whose turn it is (white / black), unless it already said something about the move. The first line is not used yet.
 
 ```
 your_turn_1	Sinun vuorosi! Mietitäänpä hyvä siirto.
@@ -281,6 +281,34 @@ idle_sel_k	Kuningas ottaa vain yhden askeleen. Mikähän olisi turvallinen suunt
 idle_after_illegal_1	Ei se mitään! Kokeillaan uudestaan. Vinkkinappi auttaa sinua!
 ```
 
+## The menus
+
+**map**: The lesson map opens.
+
+```
+map_1	Tässä on oppituntien kartta! Kosketa hohtavaa ympyrää, niin aloitetaan.
+map_2	Mihin seikkailuun lähdetään tänään? Valitse oppitunti!
+```
+
+**map_soon**: The child taps a greyed-out lesson that is not ready yet.
+
+```
+map_soon_1	Tämä oppitunti on vielä tulossa. Kokeillaan ensin muita!
+```
+
+**setup**: The game-choice screen opens (computer or a friend).
+
+```
+setup_1	Kenen kanssa pelataan? Voit pelata tietokonetta vastaan tai kaverin kanssa.
+```
+
+**album**: The sticker book opens. The "empty" line when no stickers have been earned yet.
+
+```
+album_1	Tässä on sinun tarrakirjasi! Katso, miten monta tarraa olet jo kerännyt!
+album_empty	Tarrakirja on vielä tyhjä. Oppitunneista saat tarroja!   [when: empty]
+```
+
 ## Lesson exercises
 
 **star_collected**: A star is collected in a lesson exercise.
@@ -305,16 +333,29 @@ tap_right_1	Oikein! Löysit sen!
 tap_right_2	Jes! Juuri oikea ruutu!
 ```
 
-**tap_wrong**: Lesson 1 tap exercises: the wrong kind of square. Also when a piece can no longer reach a star (a pawn walked past it) and the exercise starts again.
+**tap_wrong**: Lesson 1 tap exercises: the wrong kind of square.
 
 ```
 tap_wrong_1	Melkein! Ei haittaa. Kokeillaan vielä kerran!
+```
+
+**dead_end**: A piece can no longer reach a star (a pawn walked past it): the remaining stars blink and the exercise starts again.
+
+```
+deadend_pawn	Hups, sotilas käveli tähden ohi! Sotilas ei voi palata takaisin, joten aloitetaan alusta.   [pawn (sotilas)]
+deadend_1	Hups, tähteen ei enää pääse. Aloitetaan alusta!
 ```
 
 **lesson_done**: A lesson is finished (with the reward screen).
 
 ```
 lesson_done_1	Oppitunti valmis! Katso, sait tähtiä ja uuden tarran! Hienoa työtä!
+```
+
+**master**: Instead of lesson_done, when the last unfinished lesson is completed and the Shakkimestari (chess master) sticker is earned.
+
+```
+master_1	Osaat nyt kaikki nappulat! Sait Shakkimestari-tarran!
 ```
 
 **sticker**: Not used yet (the reward screen shows the sticker text).

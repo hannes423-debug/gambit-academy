@@ -86,6 +86,11 @@ button:focus-visible, a:focus-visible{ outline:4px solid #fff; outline-offset:3p
 .bubble p{ margin:0; }
 .bubble.is-pop{ animation: pop .38s cubic-bezier(.3,1.6,.5,1); }
 @keyframes pop{ from{ transform: scale(.85); opacity:.3; } to{ transform:none; opacity:1; } }
+/* the owl on the map, game-choice and sticker screens: a strip under the header */
+.coach--dock{ flex:none; width:min(640px, calc(100% - 24px)); margin:0 auto; padding-top:2px; }
+.coach--dock .owl{ width:64px; }
+.coach--dock .bubble{ min-height:0; padding:8px 14px; margin-bottom:10px; font-size:clamp(16px, 4vw, 20px); }
+.coach--dock .bubble.is-hidden{ visibility:hidden; }
 .bubble__say{ position:absolute; right:8px; bottom:-14px; width:34px; height:34px; border-radius:50%; background:var(--blue);
   display:grid; place-items:center; box-shadow:0 3px 0 var(--blue-d); }
 .bubble__say svg{ width:20px; height:20px; }
@@ -152,7 +157,7 @@ button:focus-visible, a:focus-visible{ outline:4px solid #fff; outline-offset:3p
 .node.is-next{ box-shadow: 0 7px 0 rgba(0,0,0,.12), 0 0 0 5px var(--yellow), 0 0 26px 8px rgba(255,201,60,.8); animation: glowpulse 1.8s ease-in-out infinite; }
 @keyframes glowpulse{ 50%{ box-shadow: 0 7px 0 rgba(0,0,0,.12), 0 0 0 7px var(--yellow), 0 0 36px 14px rgba(255,201,60,.9); } }
 .node.is-done .node__pic::after{ content:""; position:absolute; left:64px; top:6px; width:34px; height:34px; background:url(../assets/sprites/ic-check.png) center/contain no-repeat; }
-.node.is-soon{ opacity:.6; background:rgba(255,255,255,.7); pointer-events:none; }
+.node.is-soon{ opacity:.6; background:rgba(255,255,255,.7); cursor:pointer; }
 .node.is-soon .node__pic{ background:#C9D3E0; }
 .node__soon{ font-size:15px; font-weight:900; color:var(--blue-d); }
 .map__head{ font-size:22px; font-weight:900; color:#fff; text-shadow:0 2px 0 var(--blue-d); margin:12px 0 0; }

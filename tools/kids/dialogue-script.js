@@ -30,7 +30,7 @@ const GROUPS = [
     ['welcome', 'Home screen, when the app opens. The first line on the very first visit, the second on later visits.'],
     ['home', 'Home screen, when the child comes back to it from another screen.'],
     ['game_start', 'A new game starts. The "friend" line is for two children playing on one device.'],
-    ['your_turn', 'Not used yet (reserved for announcing whose turn it is).']
+    ['your_turn', 'Two-player game (one device): after each move the owl says whose turn it is (white / black), unless it already said something about the move. The first line is not used yet.']
   ]],
   ['Touching pieces', [
     ['piece_touched', 'The child picks up one of their own pieces: the owl names it. In lessons only the first time; in games less often as the child gets more experienced. Also when the child taps the big piece picture on a lesson\'s "meet" screen.'],
@@ -70,12 +70,20 @@ const GROUPS = [
     ['idle_selected', 'The same, but a piece is selected.'],
     ['idle_after_illegal', 'The same, shortly after a move that was not allowed.']
   ]],
+  ['The menus', [
+    ['map', 'The lesson map opens.'],
+    ['map_soon', 'The child taps a greyed-out lesson that is not ready yet.'],
+    ['setup', 'The game-choice screen opens (computer or a friend).'],
+    ['album', 'The sticker book opens. The "empty" line when no stickers have been earned yet.']
+  ]],
   ['Lesson exercises', [
     ['star_collected', 'A star is collected in a lesson exercise.'],
     ['stars_done', 'All stars of an exercise are collected (when the exercise has no line of its own).'],
     ['tap_right', 'Lesson 1 tap exercises: the right kind of square.'],
-    ['tap_wrong', 'Lesson 1 tap exercises: the wrong kind of square. Also when a piece can no longer reach a star (a pawn walked past it) and the exercise starts again.'],
+    ['tap_wrong', 'Lesson 1 tap exercises: the wrong kind of square.'],
+    ['dead_end', 'A piece can no longer reach a star (a pawn walked past it): the remaining stars blink and the exercise starts again.'],
     ['lesson_done', 'A lesson is finished (with the reward screen).'],
+    ['master', 'Instead of lesson_done, when the last unfinished lesson is completed and the Shakkimestari (chess master) sticker is earned.'],
     ['sticker', 'Not used yet (the reward screen shows the sticker text).']
   ]],
   ['Quizzes (the last step of each piece lesson, with no dots)', [

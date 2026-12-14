@@ -533,6 +533,36 @@ Dialogue.audioManifest = Object.assign(Dialogue.audioManifest, {
   "text": "Ei se mitään! Kokeillaan uudestaan. Vinkkinappi auttaa sinua!",
   "dur": 4.68
  },
+ "map_1": {
+  "file": "fi/map_1.mp3",
+  "text": "Tässä on oppituntien kartta! Kosketa hohtavaa ympyrää, niin aloitetaan.",
+  "dur": 5.25
+ },
+ "map_2": {
+  "file": "fi/map_2.mp3",
+  "text": "Mihin seikkailuun lähdetään tänään? Valitse oppitunti!",
+  "dur": 4.05
+ },
+ "map_soon_1": {
+  "file": "fi/map_soon_1.mp3",
+  "text": "Tämä oppitunti on vielä tulossa. Kokeillaan ensin muita!",
+  "dur": 3.76
+ },
+ "setup_1": {
+  "file": "fi/setup_1.mp3",
+  "text": "Kenen kanssa pelataan? Voit pelata tietokonetta vastaan tai kaverin kanssa.",
+  "dur": 5.02
+ },
+ "album_1": {
+  "file": "fi/album_1.mp3",
+  "text": "Tässä on sinun tarrakirjasi! Katso, miten monta tarraa olet jo kerännyt!",
+  "dur": 4.75
+ },
+ "album_empty": {
+  "file": "fi/album_empty.mp3",
+  "text": "Tarrakirja on vielä tyhjä. Oppitunneista saat tarroja!",
+  "dur": 3.87
+ },
  "star_1": {
   "file": "fi/star_1.mp3",
   "text": "Tähti! Hienosti kerätty!",
@@ -573,10 +603,25 @@ Dialogue.audioManifest = Object.assign(Dialogue.audioManifest, {
   "text": "Melkein! Ei haittaa. Kokeillaan vielä kerran!",
   "dur": 3.55
  },
+ "deadend_pawn": {
+  "file": "fi/deadend_pawn.mp3",
+  "text": "Hups, sotilas käveli tähden ohi! Sotilas ei voi palata takaisin, joten aloitetaan alusta.",
+  "dur": 7.24
+ },
+ "deadend_1": {
+  "file": "fi/deadend_1.mp3",
+  "text": "Hups, tähteen ei enää pääse. Aloitetaan alusta!",
+  "dur": 4.05
+ },
  "lesson_done_1": {
   "file": "fi/lesson_done_1.mp3",
   "text": "Oppitunti valmis! Katso, sait tähtiä ja uuden tarran! Hienoa työtä!",
   "dur": 6.11
+ },
+ "master_1": {
+  "file": "fi/master_1.mp3",
+  "text": "Osaat nyt kaikki nappulat! Sait Shakkimestari-tarran!",
+  "dur": 3.94
  },
  "sticker_1": {
   "file": "fi/sticker_1.mp3",
